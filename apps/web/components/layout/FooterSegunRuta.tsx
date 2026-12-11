@@ -4,8 +4,9 @@ import type { ReactNode } from "react";
 import { usePathname } from "@/i18n/navigation";
 
 // Rutas sin pie de página. `/pases` es una ventana fija: el footer no tiene
-// dónde vivir ahí (y al final del recorrido de un pase tampoco se quiere).
-const SIN_FOOTER = new Set<string>(["/pases"]);
+// dónde vivir ahí (y al final del recorrido de un pase tampoco se quiere). El pase
+// final termina en la plaza, con su propio cierre.
+const SIN_FOOTER = new Set<string>(["/pases", "/mis-personajes/pase-final"]);
 
 export function FooterSegunRuta({ children }: { children: ReactNode }) {
   const pathname = usePathname();
