@@ -148,14 +148,7 @@
       "calendario": "Cuándo es",
       "sugeridos": "Sigue con otro pase",
       "paradas": "{n, plural, one {# parada} other {# paradas}}"
-    },
-    "recorrido_visual_titulo": "Recorre el pase",
-    "recorrido_visual_intro": "Desplázate para seguir el pase, parada por parada.",
-    "recorrido_visual_elemento_label": "Elemento del pase",
-    "recorrido_visual_personaje_label": "Personaje",
-    "recorrido_visual_fallback_nota": "Versión simplificada — activa el movimiento para la experiencia completa.",
-    "recorrido_visual_scroll_hint": "Desplázate para avanzar",
-    "ver_ficha_personaje": "Ver la ficha de {nombre}"
+    }
   },
   "error": {
     "404": "Página no encontrada",
@@ -260,12 +253,12 @@
     "certificado": "Certificado",
     "conseguir_iman": "Conseguir su imán",
     "meta": "Meta · la plaza",
-    "meta_texto": "Cuando los {total} bailen contigo, se abre el recorrido del pase en primera persona.",
-    "meta_texto_completa": "Tu comparsa llegó completa: el recorrido del pase en primera persona es tuyo.",
-    "ver_recorrido": "Ver el recorrido",
+    "meta_texto": "Cuando los {total} bailen contigo, se abre el pase final: tu comparsa sale a la calle.",
+    "meta_texto_completa": "Tu comparsa llegó completa: el pase final es tuyo.",
+    "ver_recorrido": "Ver el pase final",
     "meta_comparsa": "Tu comparsa completa",
     "meta_progreso": "{n} de {total} en tu comparsa",
-    "meta_premio": "Premio: el recorrido del pase en primera persona",
+    "meta_premio": "Premio: el pase final, con tu comparsa en la calle",
     "meta_conseguir": "{n, plural, one {Conseguir el que falta} other {Conseguir los # que faltan}}",
     "cert_guardian_boton": "Tu certificado de Guardián",
     "logros_titulo": "Tus logros",
@@ -285,8 +278,54 @@
     "origen_completo": "Maestro {origen}",
     "origen_completo_desc": "Reuniste todos los seres de origen {origen}.",
     "coleccion_completa": "Guardián del pase",
-    "coleccion_completa_desc": "Reuniste a los {total} seres del pase y abriste su recorrido en primera persona.",
+    "coleccion_completa_desc": "Reuniste a los {total} seres del pase y abriste el pase final.",
     "progreso_origen": "{n}/{total} {origen}"
+  },
+  "pase_final": {
+    "eyebrow": "Guardián del pase",
+    "titulo": "Tu comparsa sale a la calle",
+    "intro": "Reuniste a los seis. Ahora el pase es tuyo: camina la calle y mira cómo cada uno se une a tu comparsa.",
+    "desliza": "Desliza para empezar",
+    "cargando": "Preparando el pase…",
+    "avance": "Avance del pase",
+    "saltar": "Ir a la plaza",
+    "se_une": "Se une a tu comparsa",
+    "en_el_pase": "En el pase",
+    "ver_ficha": "Ver su ficha",
+    "cierre_titulo": "La comparsa está completa",
+    "cierre_texto": "Los {total} bailan contigo en la plaza.",
+    "certificado": "Tu certificado de Guardián",
+    "volver": "Volver a tu colección",
+    "otra_vez": "Recorrer otra vez",
+    "bloqueado_titulo": "El pase final te espera",
+    "bloqueado_texto": "Es el premio de la colección completa. {n, plural, one {Te falta # personaje} other {Te faltan # personajes}} de {total}.",
+    "bloqueado_conseguir": "{n, plural, one {Conseguir el que falta} other {Conseguir los # que faltan}}",
+    "elementos": {
+      "chamiza": {
+        "nombre": "Chamiza",
+        "texto": "La fogata de ramas secas que se enciende en las vísperas y abre la fiesta."
+      },
+      "banda": {
+        "nombre": "Banda de pueblo",
+        "texto": "Trompetas, bombo y platillos: marcan el paso de toda la comparsa."
+      },
+      "prioste": {
+        "nombre": "Prioste",
+        "texto": "Quien organiza y costea el pase. Comparte comida y bebida con todos."
+      },
+      "castillo": {
+        "nombre": "Castillo de fuegos",
+        "texto": "La torre de carrizo con ruedas de pólvora que ilumina la noche de la fiesta."
+      },
+      "vaca-loca": {
+        "nombre": "Vaca loca",
+        "texto": "Corre entre la gente con cohetes en los cuernos: el cierre más ruidoso del festejo."
+      }
+    },
+    "sonido_on": "Sonido",
+    "sonido_off": "Sin sonido",
+    "sonido_encender": "Activar el sonido del pase",
+    "sonido_apagar": "Silenciar el pase"
   },
   "login": {
     "eyebrow": "Tu colección",

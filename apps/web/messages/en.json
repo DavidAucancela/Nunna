@@ -148,14 +148,7 @@
       "calendario": "When it happens",
       "sugeridos": "Keep going with another one",
       "paradas": "{n, plural, one {# stop} other {# stops}}"
-    },
-    "recorrido_visual_titulo": "Walk the parade",
-    "recorrido_visual_intro": "Scroll to follow the parade, stop by stop.",
-    "recorrido_visual_elemento_label": "Parade element",
-    "recorrido_visual_personaje_label": "Character",
-    "recorrido_visual_fallback_nota": "Simplified version — enable motion for the full experience.",
-    "recorrido_visual_scroll_hint": "Scroll to move forward",
-    "ver_ficha_personaje": "See {nombre}'s profile"
+    }
   },
   "error": {
     "404": "Page not found",
@@ -260,12 +253,12 @@
     "certificado": "Certificate",
     "conseguir_iman": "Get their magnet",
     "meta": "Goal · the plaza",
-    "meta_texto": "When all {total} dance with you, the first-person walk of the pase opens.",
-    "meta_texto_completa": "Your comparsa arrived complete: the first-person walk of the pase is yours.",
-    "ver_recorrido": "See the walk",
+    "meta_texto": "When all {total} dance with you, the final pase opens: your troupe takes to the street.",
+    "meta_texto_completa": "Your troupe is complete: the final pase is yours.",
+    "ver_recorrido": "See the final pase",
     "meta_comparsa": "Your full comparsa",
     "meta_progreso": "{n} of {total} in your comparsa",
-    "meta_premio": "Reward: the first-person walk of the pase",
+    "meta_premio": "Reward: the final pase, with your troupe in the street",
     "meta_conseguir": "{n, plural, one {Get the one missing} other {Get the # missing}}",
     "cert_guardian_boton": "Your Guardian certificate",
     "logros_titulo": "Your achievements",
@@ -285,8 +278,54 @@
     "origen_completo": "{origen} Master",
     "origen_completo_desc": "You gathered every being of {origen} origin.",
     "coleccion_completa": "Guardian of the pase",
-    "coleccion_completa_desc": "You gathered all {total} beings of the pase and opened its first-person walk.",
+    "coleccion_completa_desc": "You gathered all {total} beings of the pase and opened the final pase.",
     "progreso_origen": "{n}/{total} {origen}"
+  },
+  "pase_final": {
+    "eyebrow": "Guardian of the pase",
+    "titulo": "Your troupe takes to the street",
+    "intro": "You gathered all six. Now the pase is yours: walk the street and watch each one join your troupe.",
+    "desliza": "Scroll to begin",
+    "cargando": "Getting the pase ready…",
+    "avance": "Parade progress",
+    "saltar": "Go to the plaza",
+    "se_une": "Joins your troupe",
+    "en_el_pase": "In the pase",
+    "ver_ficha": "See their profile",
+    "cierre_titulo": "The troupe is complete",
+    "cierre_texto": "All {total} dance with you in the plaza.",
+    "certificado": "Your Guardian certificate",
+    "volver": "Back to your collection",
+    "otra_vez": "Walk it again",
+    "bloqueado_titulo": "The final pase awaits",
+    "bloqueado_texto": "It is the reward for the full collection. {n, plural, one {You are missing # character} other {You are missing # characters}} of {total}.",
+    "bloqueado_conseguir": "{n, plural, one {Get the missing one} other {Get the # missing}}",
+    "elementos": {
+      "chamiza": {
+        "nombre": "Chamiza",
+        "texto": "The bonfire of dry branches lit on the eve that opens the celebration."
+      },
+      "banda": {
+        "nombre": "Village band",
+        "texto": "Trumpets, bass drum and cymbals set the pace for the whole troupe."
+      },
+      "prioste": {
+        "nombre": "Prioste",
+        "texto": "The host who organizes and pays for the pase, sharing food and drink with everyone."
+      },
+      "castillo": {
+        "nombre": "Fireworks castle",
+        "texto": "A cane tower with spinning firework wheels that lights up the festival night."
+      },
+      "vaca-loca": {
+        "nombre": "Vaca loca",
+        "texto": "The \"crazy cow\" runs through the crowd with rockets on its horns: the loudest finale."
+      }
+    },
+    "sonido_on": "Sound",
+    "sonido_off": "Muted",
+    "sonido_encender": "Turn on the parade sound",
+    "sonido_apagar": "Mute the parade"
   },
   "login": {
     "eyebrow": "Your collection",

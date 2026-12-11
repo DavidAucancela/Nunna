@@ -331,12 +331,12 @@ export function ColeccionSerpentina({
 
             {fullCollection ? (
               <div className="mt-6 flex flex-wrap justify-center gap-2">
-                <a
-                  href="#recorrido-premio"
+                <Link
+                  href="/mis-personajes/pase-final"
                   className="inline-flex h-11 items-center rounded-full bg-acento-dorado px-5 text-sm font-semibold text-fondo-oscuro"
                 >
                   {t("ver_recorrido")}
-                </a>
+                </Link>
                 <button
                   type="button"
                   onClick={onCertificadoColeccion}

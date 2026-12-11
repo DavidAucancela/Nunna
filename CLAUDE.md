@@ -131,6 +131,7 @@ apps/web/
 │   │   │                             (/mapa, /calendario y /pases/[slug] redirigen aquí)
 │   │   ├── login/page.tsx          → ingreso (Google + enlace mágico) — LoginForm/AuthOpciones
 │   │   ├── mis-personajes/page.tsx → ★ colección como serpentina de la comparsa (`ColeccionSerpentina`, 2026-10-29)
+│   │   ├── mis-personajes/pase-final/page.tsx → ★★ "El pase final": premio de la colección completa (diorama de papel 3D, 2026-12-10)
 │   │   └── sobre/page.tsx
 │   └── api/health/route.ts         → healthcheck Railway
 ├── components/                     → SOLO compartidos entre módulos
@@ -162,7 +163,12 @@ apps/web/
 │   ├── coleccion/components/       → ★ GuardarPersonaje (sello + modal "Guarda a {nombre}" + auto-guardado
 │   │                                 + CentinelaGuardar), ColeccionClient, CertificadoColeccion, DespertarAnimation
 │   ├── auth/components/            → LoginForm, AuthOpciones (Google + enlace mágico, compartido)
+│   ├── pase-final/                 → ★★ el pase final (R3F): papel.ts (arte de papel en canvas), components/
+│   │                                 (EscenaPaseFinal, CamaraPase, Calle, Publico, Figura, Chispas, Confeti,
+│   │                                 CapaRelato, PaseFinalExperiencia/SinWebgl/Cliente) — ver decisión técnica
 ├── lib/
+│   ├── pase-final/                 → ★ guion del desfile + línea de tiempo del scroll (escena.ts, con tests),
+│   │                                 calle (camino.ts), estado de la cámara (progreso.ts)
 │   ├── contacto/whatsapp.ts        → número (NEXT_PUBLIC_WHATSAPP_CONTACTO), mensajes de pedido/envío, wa.me, hrefContacto() (→ /personajes en modo compra)
 │   │                                 (+ precios.ts: $4 · 3×$10 · 6×$20; retiro.ts: coords del retiro)
 │   ├── qr-origen.ts                → ★ llegada por QR (`?origen=qr` → marca 24 h en localStorage)
@@ -1240,6 +1246,55 @@ quichua como opción de UI** y la **feature de glosario** por completo.
 - **No reintroducir** un botón ni ruta de búsqueda. Si en el futuro se quiere buscar, replantear desde cero.
 - Supabase/pgvector quedan sin uso real; si no aparece otro caso de Fase 3 que los necesite, considerar retirarlos.
 
+### El pase final — premio de la colección completa ★★ (2026-12-10)
+Decisión del autor (2026-12-10): **opción B, "diorama de papel"**, apuntando a reemplazar cada pieza por su modelo
+3D cuando exista (`docs/PLAN-RECORRIDO-3D.md`). Reemplaza al recorrido 3D de un pase real que vivía al pie de
+`/mis-personajes` (`PaseCamera*`, `lib/pase-camera/` — borrados; recuperables con git).
+- **Ruta propia** `/mis-personajes/pase-final` (en: `/my-characters/final-pase`), `noindex`, sin footer. Se entra
+  desde la plaza de la serpentina. Puerta: con Supabase activo hay que tener los 6 guardados (si no, "Te faltan n");
+  sin Supabase (dev) queda abierta.
+- **Un pase general, no uno real:** calle genérica que ondula hacia -Z (`lib/pase-final/camino.ts`, funciones
+  puras por metros `s`), casas coloniales de papel a los dos lados (dos filas → profundidad de diorama),
+  banderines, público en las aceras, plaza con iglesia y la cordillera con el Chimborazo al fondo.
+- **Guion** (`armarDesfile`): chamiza → banda → 2 personajes → prioste → 2 → castillo → 2 → vaca loca → plaza.
+  Personajes en orden de tarjeta. Los 6 están (el recorrido viejo solo tenía 4).
+- **Todo depende de la distancia figura–cámara** (reversible al volver el scroll): aparece con su entrada
+  (`brota` del suelo, `gira`, `cruza` desde detrás de las casas, `cae`), sale al centro, crece y baila mientras la
+  cámara está delante, y vuelve a la acera antes de que pase. Chamiza y castillo no caminan (`LATERAL_FIJO`); la
+  cámara mira el castillo desde 12 m (`DISTANCIA_PROPIA`). La vaca loca cruza la calle corriendo.
+- **Scroll — un gesto = una parada** (2026-12-10, a pedido del autor: un scroll rápido se saltaba figuras):
+  `anclasDelPase` pone un ancla en el medio de cada parada y otra en la plaza, y `usePasosAnclados` frena ahí (el
+  inicio no lleva ancla: el primer gesto va directo a la primera figura). "Ir a la plaza" es un clic → no se frena.
+- **Cámara** (`CamaraPase`, rehecha el 2026-12-10 porque "pateaba"): scroll normal de la página (pista alta +
+  `sticky`). La posición sigue una curva cúbica monótona por los nudos (`sEnProgreso`, sin frenar a cero en cada
+  nudo) y la cámara camina hacia ella con **amortiguado crítico + velocidad máxima** (`lib/pase-final/suavizado.ts`:
+  7 m/s, más rápido solo si el destino queda a >20 m): un salto de scroll nunca la teletransporta. La mirada
+  (yaw/pitch) también va amortiguada y se gira hacia **todas** las figuras cercanas ponderadas por su protagonismo
+  (no salta de una a otra); el campo de visión se cierra un poco al mirar a una figura; el balanceo de pasos
+  depende de la velocidad (quieta no se mueve). Estado compartido fuera de React (`lib/pase-final/progreso.ts`);
+  el cierre se muestra según la posición real de la cámara, no del scroll.
+- **Sonido** (`modules/pase-final/sonido.ts` + `useSonidoPase`): sintetizado con Web Audio, sin archivos — banda de
+  pueblo con ritmo de sanjuanito (trompetas a terceras, tuba, bombo, platillo), murmullo del público, chisporroteo
+  de la chamiza, cohetes del castillo y la vaca loca, campanita cuando se une un personaje y fanfarria en la plaza.
+  La mezcla sigue a la cámara. **Apagado por defecto**: botón "Sin sonido/Sonido" arriba; se pausa con la pestaña
+  oculta. Cuando haya grabaciones reales, se reemplazan las voces sin tocar la mezcla.
+- **Acabado de papel** (`texturaPapel`, `recortePapel`): grano y fibras, luz suave de arriba y el **canto** oscuro
+  del cartón asomando abajo a la derecha. Atardecer con estrellas y luna (`Firmamento`, pegado a la cámara),
+  faroles coloniales encendidos cada 12 m con resplandor y charco de luz, viñeta en los bordes. El personaje que
+  baila delante lleva un **halo de contraluz del color de su tarjeta** + charco de luz (`Halo`), también en la
+  plaza. La tarjeta de la figura activa imita la tarjeta impresa (café, doble filete, placa crema).
+- **Arte**: las figuras son la imagen con transparencia del personaje (`imagenIman ?? imagenPortada`) convertida
+  en recorte de papel (borde crema + dorso de cartón, `recortePapel`). Casas, gente, elementos del pase, adoquín,
+  cielo y montañas se **dibujan en canvas** (`modules/pase-final/papel.ts`) — provisionales, sin assets nuevos.
+- **Modelos 3D**: `ActorDesfile.modelo` (ruta a un `.glb`, 1 u = 1 m, pies en y=0). Si está, `Figura` carga el
+  modelo con la misma animación; si falta, dibuja el recorte. Se reemplaza pieza por pieza.
+- **Sin WebGL o con movimiento reducido** → `PaseFinalSinWebgl` (procesión de tarjetas + mismo cierre).
+- **Cierre**: los 6 se levantan uno tras otro en arco en la plaza, confeti, "La comparsa está completa" +
+  certificado de Guardián (mismo `CertificadoColeccion`; datos en `modules/coleccion/certificado-datos.ts`,
+  compartidos con `/mis-personajes`).
+- Pendiente: probar en teléfono real (iOS Safari: freno del scroll con momentum, audio) y medir FPS en un Android
+  de gama media; ilustraciones propias de los elementos del pase (o sus modelos); el imán del Danzante es de 250 px.
+
 ### /mis-personajes — la comparsa en serpentina ★ (2026-10-29)
 Elegida por el autor entre varias rondas de diseño (lienzo "Mis personajes": https://claude.ai/artifact/UaQL4E49x6kw9FR1WhyZ15,
 opción **F1 · Serpentina con imanes de pie**). `ColeccionSerpentina.tsx` reemplazó a la vitrina 3D (`ColeccionVitrina`, borrada).
@@ -1255,7 +1310,7 @@ opción **F1 · Serpentina con imanes de pie**). `ColeccionSerpentina.tsx` reemp
 - **La plaza es el gran final** (2026-10-29): tarjeta centrada y destacada (la última curva va al centro) con
   "Guardián del pase", los 6 imanes en fila (silueta los que faltan), barra n/6 y el premio. Incompleta: candado
   "Premio: el recorrido…" + "Conseguir los N que faltan" (`/personajes?personajes=…` → compra con esos elegidos).
-  Completa: brillo dorado, "Ver el recorrido" (ancla `#recorrido-premio`, el `PaseCameraSection`) y "Tu certificado
+  Completa: brillo dorado, "Ver el pase final" (`/mis-personajes/pase-final`, ver la sección siguiente) y "Tu certificado
   de Guardián".
 - **"Tus logros"**: una medalla por origen con sus imanes (silueta los que faltan); conseguida → "Ver certificado",
   si no → "Te falta: …".
