@@ -276,7 +276,7 @@
     "cert_completado": "Achieved on {fecha}",
     "cert_numero": "No. {n} of {total}",
     "cert_sello": "NUNNA · COLLECTION · ECUADOR · ",
-    "cert_sello_guardian": "GUARDIAN OF THE PASE · NUNNA · 12/12 · ",
+    "cert_sello_guardian": "GUARDIAN OF THE PASE · NUNNA · {total}/{total} · ",
     "meta_premio_bloqueado": "With {min} magnets your pase opens: {n, plural, one {# to go} other {# to go}}",
     "meta_premio_abierto": "Your pase goes out with {n, plural, one {# character} other {# characters}}. Every magnet you add joins the parade."
   },

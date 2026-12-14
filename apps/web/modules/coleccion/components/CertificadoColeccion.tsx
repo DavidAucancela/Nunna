@@ -373,7 +373,7 @@ export function CertificadoColeccion({ logro, onClose }: CertificadoColeccionPro
           ctx.fillStyle = "#F0D98A";
           ctx.font = `600 22px ${sans}`;
           espaciado(ctx, `NUNNA · ${t("cert_guardian_eyebrow").toUpperCase()}`, W / 2, 132, 6);
-          sello(ctx, W / 2, 262, 92, t("cert_sello_guardian"), "#0F0E0C", "#C89B3C", sans);
+          sello(ctx, W / 2, 262, 92, t("cert_sello_guardian", { total: logro.personajes.length }), "#0F0E0C", "#C89B3C", sans);
           ctx.fillStyle = "#F0D98A";
           ctx.font = `800 92px ${serif}`;
           ctx.fillText(logro.titulo, W / 2, 460);

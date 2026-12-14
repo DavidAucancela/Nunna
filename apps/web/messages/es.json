@@ -276,7 +276,7 @@
     "cert_completado": "Logrado el {fecha}",
     "cert_numero": "Nº {n} de {total}",
     "cert_sello": "NUNNA · COLECCIÓN · ECUADOR · ",
-    "cert_sello_guardian": "GUARDIÁN DEL PASE · NUNNA · 12/12 · ",
+    "cert_sello_guardian": "GUARDIÁN DEL PASE · NUNNA · {total}/{total} · ",
     "meta_premio_bloqueado": "Con {min} imanes se abre tu pase: {n, plural, one {te falta #} other {te faltan #}}",
     "meta_premio_abierto": "Tu pase sale con {n, plural, one {# personaje} other {# personajes}}. Cada imán que sumes se une al desfile."
   },

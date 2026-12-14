@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { hrefContacto } from "@/lib/contacto/whatsapp";
-import { MIN_PASE_FINAL, PROXIMOS, TOTAL_COLECCION, porSerieYOrden } from "@/lib/series";
+import { MIN_PASE_FINAL, PROXIMOS, porSerieYOrden } from "@/lib/series";
 import type { PersonajeLite } from "../types";
 
 export interface SerpentinaOrigen {
@@ -126,6 +126,8 @@ export function ColeccionSerpentina({
   const libres = personajes.filter((p) => !guardados.has(p.slug)).sort(porOrden);
   const paradas = [...conmigo, ...libres];
   const n = conmigo.length;
+  // La colección: los publicados más los que llegan pronto.
+  const totalColeccion = personajes.length + PROXIMOS.length;
   const puedeEntrar = n >= MIN_PASE_FINAL;
   // Los que ya tienen ficha y aún no están contigo (se pueden conseguir) vs. los que llegan pronto.
   const faltan = libres.length;
@@ -159,7 +161,7 @@ export function ColeccionSerpentina({
         >
           <span className="text-[10px] font-bold uppercase tracking-[0.22em]">{t("estandarte")}</span>
           <span className="font-serif text-4xl font-black leading-none">
-            {n}/{TOTAL_COLECCION}
+            {n}/{totalColeccion}
           </span>
           <span className="text-[11px] font-semibold">
             {fullCollection ? t("comparsa_completa") : t("bailan_contigo")}
@@ -336,7 +338,7 @@ export function ColeccionSerpentina({
               {tl("coleccion_completa")}
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-stone-300 sm:text-base">
-              {fullCollection ? t("meta_texto_completa") : t("meta_texto", { total: TOTAL_COLECCION, min: MIN_PASE_FINAL })}
+              {fullCollection ? t("meta_texto_completa") : t("meta_texto", { total: totalColeccion, min: MIN_PASE_FINAL })}
             </p>
 
             {/* La comparsa completa: los que bailan contigo y los puestos libres. */}
@@ -376,9 +378,9 @@ export function ColeccionSerpentina({
                 })}
             </ul>
             <div className="mx-auto mt-3 h-1.5 max-w-lg overflow-hidden rounded-full bg-stone-800">
-              <div className="h-full rounded-full bg-acento-dorado" style={{ width: `${(n / TOTAL_COLECCION) * 100}%` }} />
+              <div className="h-full rounded-full bg-acento-dorado" style={{ width: `${(n / totalColeccion) * 100}%` }} />
             </div>
-            <p className="mt-2 text-xs text-stone-400">{t("meta_progreso", { n, total: TOTAL_COLECCION })}</p>
+            <p className="mt-2 text-xs text-stone-400">{t("meta_progreso", { n, total: totalColeccion })}</p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               {puedeEntrar ? (
