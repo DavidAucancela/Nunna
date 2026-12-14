@@ -1,0 +1,376 @@
+[
+  {
+    "id": "rey-moro",
+    "slug": "rey-moro",
+    "experiencia": true,
+    "variantes": [],
+    "elementos": [],
+    "apariciones": [],
+    "testimonios": [],
+    "tags": [],
+    "publicadoEn": "2026-12-12T12:00:00",
+    "createdAt": "2026-12-12T12:00:00",
+    "updatedAt": "2026-12-12T12:00:00",
+    "nombre": "Rey Moro",
+    "nombresAlt": [],
+    "resumen": "El Rey Moro es uno de los cinco personajes principales de la fiesta de la Mama Negra de Latacunga. Monta a caballo con un traje vistoso —capa, tahalí cruzado al pecho, capirote y cetro— y pronuncia con solemnidad un discurso en honor a la Virgen de la Merced.\n\nQuién es se cuenta de varias maneras: para los folcloristas, alguien que tenía poder antes de la conquista; para otros, la influencia morisca o la herencia africana de los esclavos de la colonia.",
+    "resumenCorto": "A caballo, con capa, capirote y cetro, el Rey Moro pronuncia un discurso solemne a la Virgen de la Merced; y quién es, se cuenta de tres maneras.",
+    "descripcion": "<h2>Un rey con tres lecturas</h2><p>Germánico Alvear, de la Casa de la Cultura Núcleo Cotopaxi, dice que el Rey Moro simboliza al hombre respetuoso y bueno, de influencia morisca, que adquirió poder en la época de la conquista (El Comercio, 2018). Folcloristas citados por El Universo (2014) lo relacionan con quienes tenían poder antes de la conquista. Y Expreso (2024) ve en él la influencia africana en la cultura ecuatoriana, en recuerdo de los esclavos traídos durante la colonia.</p><h2>El traje</h2><p>Una capa vistosa, sobre todo roja o azul, con lentejuelas y bordados de colores; pantalón bombacho; un tahalí que cruza el pecho; un capirote parecido al de los orejones precolombinos, y un cetro que simboliza autoridad. Casi siempre lleva gafas oscuras y monta un caballo lleno de adornos (El Universo, 2014; El Comercio, 2018). Cada Rey Moro luce un traje distinto: en 2019 el intérprete vistió chaqueta blanca con cadenas, piedras preciosas y lentejuelas, y capa de terciopelo negro con grecas de colores (El Comercio).</p><h2>El discurso</h2><p>Pronuncia con solemnidad un discurso en honor a la Virgen de la Merced. Lo improvisa, y el público tiene la obligación de escucharlo con atención; lo interrumpe para pedirle a la banda las piezas que sugiere la gente (El Universo, 2014).</p><h2>Los exreyes se reúnen</h2><p>En octubre de 2018, por los 198 años de la Independencia de Latacunga, se juntaron por primera vez los hombres que habían interpretado al Rey Moro entre 1988 y 2017, y caminaron desde La Laguna hasta el parque Vicente León (El Comercio).</p>",
+    "simbolismo": "El Rey Moro junta lecturas que no se contradicen del todo: poder anterior a la conquista, influencia morisca y herencia africana. Su discurso a la Virgen de la Merced lo pone, además, al servicio de la devoción de la fiesta.",
+    "origen": "mixto",
+    "imagenPortada": "/personajes/rey-moro/rey-moro-hero-figura-frontal.webp",
+    "imagenBanner": "/personajes/rey-moro/rey-moro-pase-brazos-abiertos-capirote-rojo.webp",
+    "imagenBannerPosicion": "35% 30%",
+    "tarjeta": {
+      "nombre": "Rey Moro",
+      "serie": 2,
+      "orden": 4,
+      "ilustracion": "/personajes/rey-moro/rey-moro-tarjeta-ilustracion.png",
+      "icono": "/personajes/rey-moro/rey-moro-tarjeta-icono.png",
+      "color": "#A3262A"
+    },
+    "narrativa": {
+      "leyenda": "Un rey a caballo, de capa vistosa y cetro en la mano, improvisa su mensaje para la Virgen de la Merced, y todos deben escucharlo.",
+      "palabrasClave": [
+        "Rey Moro",
+        "capirote",
+        "cetro",
+        "Virgen de la Merced"
+      ],
+      "secreto": "Su discurso es improvisado y el público debe escucharlo con atención; cuando la gente pide música, el Rey Moro lo interrumpe para que la banda toque lo que sugieren (El Universo, 2014).",
+      "capitulos": [
+        {
+          "titulo": "Un rey con varias lecturas",
+          "texto": "Para unos simboliza al hombre respetuoso y bueno, de influencia morisca; para otros, a quienes tuvieron poder antes de la conquista; para Expreso, la influencia africana y el recuerdo de los esclavos de la colonia."
+        },
+        {
+          "titulo": "Capa, capirote y cetro",
+          "texto": "Su traje reúne una capa vistosa, un tahalí cruzado al pecho, un capirote parecido al de los orejones precolombinos y un cetro que simboliza autoridad. Cada intérprete lo viste distinto."
+        },
+        {
+          "titulo": "Los exreyes se reúnen",
+          "texto": "En octubre de 2018, por los 198 años de la Independencia de Latacunga, los antiguos Reyes Moros —que habían interpretado al personaje entre 1988 y 2017— se encontraron por primera vez y caminaron juntos de La Laguna al parque Vicente León."
+        }
+      ]
+    },
+    "hotspots": [
+      {
+        "id": "capirote",
+        "x": 58,
+        "y": 10,
+        "titulo": "El capirote o turbante",
+        "cuerpo": "Folcloristas lo comparan con el capirote de los orejones precolombinos, los que tenían poder antes de la conquista (El Universo, 2014). En este boceto del traje aparece como un turbante azul con joyas.",
+        "material": "Capirote o turbante con joyas"
+      },
+      {
+        "id": "capa",
+        "x": 33,
+        "y": 60,
+        "titulo": "La capa",
+        "cuerpo": "Una capa vistosa, sobre todo roja o azul, con lentejuelas y bordados de colores (El Universo y El Comercio). En el boceto, un manto azul con bordados dorados y otro rojo caen desde los hombros.",
+        "material": "Capa con bordados dorados"
+      },
+      {
+        "id": "casaca",
+        "x": 58,
+        "y": 56,
+        "titulo": "La casaca bordada",
+        "cuerpo": "Bajo la capa, la casaca va cubierta de bordados. En 2019, la del Rey Moro llevaba cadenas, piedras preciosas y lentejuelas (El Comercio).",
+        "material": "Casaca bordada con piedras y lentejuelas"
+      },
+      {
+        "id": "cetro",
+        "x": 24,
+        "y": 39,
+        "titulo": "El cetro",
+        "cuerpo": "El Rey Moro lleva en la mano un cetro dorado: simboliza la realeza y la autoridad (Expreso y El Comercio), y lo recibe de su antecesor en el cambio de insignias. El boceto no lo dibuja, pero las fotos de la fiesta sí lo muestran.",
+        "material": "Cetro dorado"
+      }
+    ],
+    "multimedia": [
+      {
+        "id": "rey-moro-pase-brazos-abiertos-capirote-rojo",
+        "tipo": "imagen",
+        "url": "/personajes/rey-moro/rey-moro-pase-brazos-abiertos-capirote-rojo.webp",
+        "titulo": "en-pase",
+        "altText": "El Rey Moro con los brazos abiertos, capirote rojo y dorado y casaca dorada con un escudo, entre la gente",
+        "descripcion": "Con los brazos abiertos, el Rey Moro saluda a la gente.",
+        "orden": 1
+      },
+      {
+        "id": "rey-moro-pase-traje-azul-a-caballo",
+        "tipo": "imagen",
+        "url": "/personajes/rey-moro/rey-moro-pase-traje-azul-a-caballo.webp",
+        "titulo": "en-pase",
+        "altText": "El Rey Moro a caballo, con traje azul y plata, gorro azul adornado y guantes blancos, saluda con la mano levantada",
+        "descripcion": "Cada Rey Moro lleva un traje distinto: este es azul con plata.",
+        "orden": 2
+      },
+      {
+        "id": "rey-moro-pase-sonrisa-cetro-dorado",
+        "tipo": "imagen",
+        "url": "/personajes/rey-moro/rey-moro-pase-sonrisa-cetro-dorado.webp",
+        "titulo": "en-pase",
+        "altText": "El Rey Moro sonriente, con turbante azul y una pluma blanca, casaca azul y dorada y un cetro dorado en la mano",
+        "descripcion": "El cetro dorado, símbolo de realeza y de autoridad.",
+        "orden": 3
+      },
+      {
+        "id": "rey-moro-proceso-boceto-del-traje",
+        "tipo": "imagen",
+        "url": "/personajes/rey-moro/rey-moro-proceso-boceto-del-traje.webp",
+        "titulo": "proceso",
+        "altText": "Boceto a color de un Rey Moro: turbante azul con joyas, capa azul con bordados dorados y manto rojo",
+        "descripcion": "Boceto del traje.",
+        "orden": 4
+      }
+    ]
+  },
+  {
+    "id": "capitan",
+    "slug": "capitan",
+    "experiencia": true,
+    "variantes": [],
+    "elementos": [],
+    "apariciones": [],
+    "testimonios": [],
+    "tags": [],
+    "publicadoEn": "2026-12-12T12:00:00",
+    "createdAt": "2026-12-12T12:00:00",
+    "updatedAt": "2026-12-12T12:00:00",
+    "nombre": "Capitán",
+    "nombresAlt": [
+      "Corregidor"
+    ],
+    "resumen": "El Capitán es la máxima autoridad de la fiesta de la Mama Negra de Latacunga: representa al Corregidor. Viste traje militar, con un tahalí que le cruza el pecho, charreteras en los hombros, una gran chistera en forma de media luna y un sable en la mano.\n\nLo acompañan sus escoltas, que llevan una escopeta al hombro con la que hacen disparos de salva. Es uno de los cinco personajes principales de la fiesta.",
+    "resumenCorto": "Con traje militar, chistera de media luna y sable en la mano, el Capitán representa al Corregidor, la máxima autoridad de la fiesta de la Mama Negra.",
+    "descripcion": "<h2>La máxima autoridad de la fiesta</h2><p>El Capitán representa al Corregidor, la máxima autoridad de la fiesta, según la Alcaldía de Latacunga. Por eso su atuendo es de traje militar.</p><h2>El traje</h2><p>Sobre el pecho cruza un tahalí, en los hombros lleva charreteras y en la cabeza una chistera grande, con forma de media luna. En la mano, un sable (Alcaldía de Latacunga). En 2019, el sombrero de estilo napoleónico del Capitán llevaba el escudo de su familia y hojas de laurel (El Comercio).</p><h2>Escoltas y salvas</h2><p>Lo acompañan sus escoltas, que llevan una escopeta al hombro y hacen disparos de salva (Alcaldía de Latacunga).</p><h2>El sable</h2><p>El sable simboliza el poder militar y el papel del Capitán como defensor de la festividad; lo recibe de su antecesor en el cambio de insignias (Expreso, 2024). Según la crónica de Expreso sobre la edición 60, el sable que portó el Capitán pertenece al general Miguel Iturralde, fallecido en 1994 en un accidente aéreo.</p>",
+    "simbolismo": "Representa la autoridad de la fiesta: el sable simboliza el poder militar y el papel del Capitán como defensor de la festividad, y las salvas de sus escoltas abren el paso al desfile.",
+    "origen": "colonial",
+    "imagenPortada": "/personajes/capitan/capitan-hero-figura-frontal.webp",
+    "imagenBanner": "/personajes/capitan/capitan-pase-capitan-con-escoltas.webp",
+    "imagenBannerPosicion": "50% 35%",
+    "tarjeta": {
+      "nombre": "Capitán",
+      "serie": 2,
+      "orden": 5,
+      "ilustracion": "/personajes/capitan/capitan-tarjeta-ilustracion.png",
+      "icono": "/personajes/capitan/capitan-tarjeta-icono.png",
+      "color": "#2B3556"
+    },
+    "narrativa": {
+      "leyenda": "Un Corregidor de traje militar y sable en la mano manda en la fiesta de la Mama Negra.",
+      "palabrasClave": [
+        "Capitán",
+        "Corregidor",
+        "sable",
+        "escoltas"
+      ],
+      "secreto": "El Capitán recibe su sable de su antecesor en el cambio de insignias; según la crónica de la edición 60, el que portó pertenece al general Miguel Iturralde, fallecido en 1994 (Expreso, noviembre de 2024).",
+      "capitulos": [
+        {
+          "titulo": "El Corregidor de la fiesta",
+          "texto": "Representa a la máxima autoridad de la fiesta, el Corregidor. Por eso su atuendo es militar: tahalí cruzado al pecho, charreteras en los hombros y una chistera grande en forma de media luna."
+        },
+        {
+          "titulo": "Escoltas y disparos de salva",
+          "texto": "Lo acompañan sus escoltas, que llevan una escopeta al hombro y hacen disparos de salva."
+        },
+        {
+          "titulo": "El sable",
+          "texto": "El sable simboliza el poder militar. El Capitán lo recibe de su antecesor en el cambio de insignias y lo lleva en la mano durante el desfile."
+        }
+      ]
+    },
+    "hotspots": [
+      {
+        "id": "chistera",
+        "x": 36,
+        "y": 20,
+        "titulo": "La chistera",
+        "cuerpo": "Una gran boina en forma de media luna, llamada chistera, con un borde de plumas blancas. En 2019, la del Capitán, de estilo napoleónico, llevaba el escudo de su familia y hojas de laurel (El Comercio).",
+        "material": "Chistera de media luna con penacho blanco"
+      },
+      {
+        "id": "charreteras",
+        "x": 58,
+        "y": 46,
+        "titulo": "Las charreteras",
+        "cuerpo": "Charreteras doradas sobre los hombros, parte del traje de tipo militar que la Alcaldía de Latacunga describe para el Capitán. Su significado lo contará el artesano: próximamente.",
+        "material": "Charreteras doradas"
+      },
+      {
+        "id": "guantes",
+        "x": 27,
+        "y": 67,
+        "titulo": "Los guantes",
+        "cuerpo": "Los guantes blancos completan el traje de tipo militar que muestra la Alcaldía de Latacunga. Su significado lo contará el artesano: próximamente.",
+        "material": "Guantes blancos"
+      },
+      {
+        "id": "sable",
+        "x": 80,
+        "y": 17,
+        "titulo": "El sable",
+        "cuerpo": "El sable simboliza el poder militar y el papel del Capitán como defensor de la festividad. Lo recibe de su antecesor en el cambio de insignias (Expreso, 2024).",
+        "material": "Sable"
+      },
+      {
+        "id": "tahali",
+        "x": 48,
+        "y": 65,
+        "titulo": "El tahalí",
+        "cuerpo": "El tahalí es la correa que sostiene la vaina del sable y cruza el pecho del hombro a la cintura opuesta (Alcaldía de Latacunga y El Comercio).",
+        "material": "Tahalí y cinturón de cuero"
+      }
+    ],
+    "multimedia": [
+      {
+        "id": "capitan-pase-capitan-con-escoltas",
+        "tipo": "imagen",
+        "url": "/personajes/capitan/capitan-pase-capitan-con-escoltas.webp",
+        "titulo": "en-pase",
+        "altText": "El Capitán, con una banda azul y dorada cruzada al pecho, flanqueado por dos escoltas de uniforme gris en una calle",
+        "descripcion": "El Capitán no desfila solo: sus escoltas lo flanquean.",
+        "orden": 1
+      },
+      {
+        "id": "capitan-pase-casaca-roja-sable-plumas",
+        "tipo": "imagen",
+        "url": "/personajes/capitan/capitan-pase-casaca-roja-sable-plumas.webp",
+        "titulo": "en-pase",
+        "altText": "Un Capitán con casaca roja y dorada, sombrero de plumas blancas y un sable, frente a un edificio colonial de piedra",
+        "descripcion": "Casaca roja, penacho blanco y sable: el uniforme militar del Capitán.",
+        "orden": 2
+      }
+    ]
+  },
+  {
+    "id": "angel-de-la-estrella",
+    "slug": "angel-de-la-estrella",
+    "experiencia": true,
+    "variantes": [],
+    "elementos": [],
+    "apariciones": [],
+    "testimonios": [],
+    "tags": [],
+    "publicadoEn": "2026-12-12T12:00:00",
+    "createdAt": "2026-12-12T12:00:00",
+    "updatedAt": "2026-12-12T12:00:00",
+    "nombre": "Ángel de la Estrella",
+    "nombresAlt": [
+      "Arcángel San Gabriel"
+    ],
+    "resumen": "El Ángel de la Estrella es el personaje de la Mama Negra de Latacunga que representa al ángel de la anunciación a la Virgen María: para Expreso, el Arcángel San Gabriel. Viste de blanco, con alas, corona y un cetro que termina en estrella, y recorre la ciudad a caballo alabando a la Virgen de la Merced.\n\nEs uno de los cinco personajes principales de la fiesta. Lo acompañan los negros loeros, que bailan a su alrededor mientras recitan versos y coplas a los presentes.",
+    "resumenCorto": "Vestido de blanco, con alas y un cetro que termina en estrella, el Ángel de la Estrella recorre Latacunga a caballo alabando a la Virgen de la Merced.",
+    "descripcion": "<h2>El ángel de la anunciación</h2><p>En la Mama Negra, el Ángel de la Estrella representa al ángel que anunció a la Virgen María su maternidad (Alcaldía de Latacunga). Expreso, en su crónica de la edición 60, lo identifica como el Arcángel San Gabriel.</p><h2>El traje</h2><p>Una túnica de seda blanca, alas, una corona, una capa y un cetro que termina en estrella (Alcaldía de Latacunga). En las fotos de la fiesta las alas son de plumas blancas y la capa va bordada en dorado.</p><h2>Versos para la Virgen</h2><p>Recita versos en honor a la Virgen de las Mercedes. Lo acompañan sus negros loeros, que bailan a su alrededor y declaman coplas a los presentes (Alcaldía de Latacunga).</p><h2>En el desfile</h2><p>En la edición 60, el 9 de noviembre de 2024, fue el primer personaje en desfilar: montaba un caballo blanco guiado por palafreneros, alababa a la Virgen de la Merced y lo acompañaba una delegación de siete priostes de honor (Expreso).</p>",
+    "simbolismo": "Es el personaje que pone la devoción a la Virgen de la Merced en primer plano: un ángel que anuncia y alaba, a quien la tradición vincula con la protección de Latacunga durante las erupciones del Cotopaxi.",
+    "origen": "colonial",
+    "imagenPortada": "/personajes/angel-de-la-estrella/angel-de-la-estrella-hero-figura-frontal.webp",
+    "imagenBanner": "/personajes/angel-de-la-estrella/angel-de-la-estrella-pase-alas-blancas-caballo-blanco.webp",
+    "imagenBannerPosicion": "55% 40%",
+    "tarjeta": {
+      "nombre": "Ángel de la Estrella",
+      "serie": 2,
+      "orden": 6,
+      "ilustracion": "/personajes/angel-de-la-estrella/angel-de-la-estrella-tarjeta-ilustracion.png",
+      "icono": "/personajes/angel-de-la-estrella/angel-de-la-estrella-tarjeta-icono.png",
+      "color": "#A87B12"
+    },
+    "narrativa": {
+      "leyenda": "Vestido de blanco y con una estrella en el cetro, el ángel alaba a la Virgen de la Merced por las calles de Latacunga.",
+      "palabrasClave": [
+        "ángel",
+        "estrella",
+        "cetro",
+        "Virgen de la Merced"
+      ],
+      "secreto": "En el cambio de insignias, antes del desfile, el Ángel de la Estrella recibe su cetro (Expreso, noviembre de 2024).",
+      "capitulos": [
+        {
+          "titulo": "El ángel que anuncia",
+          "texto": "Representa al ángel de la anunciación a la Virgen María —para Expreso, el arcángel San Gabriel—, y por eso viste de blanco y lleva alas, corona y un cetro que termina en estrella."
+        },
+        {
+          "titulo": "Versos y coplas",
+          "texto": "Recita versos en honor a la Virgen de las Mercedes. Lo acompañan sus negros loeros, que bailan a su alrededor mientras declaman coplas a los presentes."
+        },
+        {
+          "titulo": "A caballo y con siete priostes",
+          "texto": "En la edición 60, el 9 de noviembre de 2024, fue el primer personaje en desfilar: montaba un caballo blanco guiado por palafreneros y lo acompañaban siete priostes de honor."
+        }
+      ]
+    },
+    "hotspots": [
+      {
+        "id": "corona",
+        "x": 47,
+        "y": 24,
+        "titulo": "La corona",
+        "cuerpo": "Una corona dorada con una piedra turquesa y una estrella en la punta. La Alcaldía de Latacunga la cuenta entre las piezas de su traje. Su significado lo contará el artesano: próximamente.",
+        "material": "Corona dorada con piedra turquesa y estrella"
+      },
+      {
+        "id": "cetro",
+        "x": 12,
+        "y": 34,
+        "titulo": "El cetro de la estrella",
+        "cuerpo": "Un cetro dorado que termina en una estrella. El Ángel lo recibe en el cambio de insignias, antes del desfile (Expreso, 2024).",
+        "material": "Cetro dorado con estrella y cintas"
+      },
+      {
+        "id": "alas",
+        "x": 84,
+        "y": 49,
+        "titulo": "Las alas",
+        "cuerpo": "Alas blancas a la espalda, como las del ángel que anunció a María (Alcaldía de Latacunga). En las fotos de la fiesta son de plumas y se abren a cada lado del caballo.",
+        "material": "Alas de plumas blancas"
+      },
+      {
+        "id": "tunica",
+        "x": 46,
+        "y": 60,
+        "titulo": "La túnica de seda",
+        "cuerpo": "Una túnica blanca de seda, con un fajín dorado en la cintura: el blanco del ángel de la anunciación (Alcaldía de Latacunga).",
+        "material": "Túnica de seda blanca con fajín dorado"
+      },
+      {
+        "id": "capa",
+        "x": 33,
+        "y": 75,
+        "titulo": "La capa",
+        "cuerpo": "Una capa larga cae por la espalda; en los trajes de la fiesta va bordada en dorado. Su significado lo contará el artesano: próximamente.",
+        "material": "Capa bordada"
+      }
+    ],
+    "multimedia": [
+      {
+        "id": "angel-de-la-estrella-pase-alas-blancas-caballo-blanco",
+        "tipo": "imagen",
+        "url": "/personajes/angel-de-la-estrella/angel-de-la-estrella-pase-alas-blancas-caballo-blanco.webp",
+        "titulo": "en-pase",
+        "altText": "El Ángel de la Estrella con las alas de plumas blancas abiertas, corona y traje dorado, montado en un caballo blanco en la calle",
+        "descripcion": "Las alas abiertas a cada lado del caballo: así recorre la calle el ángel.",
+        "orden": 1
+      },
+      {
+        "id": "angel-de-la-estrella-pase-saludo-con-cetro",
+        "tipo": "imagen",
+        "url": "/personajes/angel-de-la-estrella/angel-de-la-estrella-pase-saludo-con-cetro.webp",
+        "titulo": "en-pase",
+        "altText": "El Ángel de la Estrella a caballo, con alas blancas y capa dorada, levanta el cetro y saluda; detrás lo siguen hombres con sombreros morados y negros",
+        "descripcion": "El ángel saluda con el cetro en alto.",
+        "orden": 2
+      },
+      {
+        "id": "angel-de-la-estrella-pase-retrato-corona-cetro-estrella",
+        "tipo": "imagen",
+        "url": "/personajes/angel-de-la-estrella/angel-de-la-estrella-pase-retrato-corona-cetro-estrella.webp",
+        "titulo": "en-pase",
+        "altText": "Primer plano del Ángel de la Estrella: rostro pintado de blanco, corona dorada, cetro con una estrella y cintas azul y amarilla, y alas de plumas blancas",
+        "descripcion": "El cetro con su estrella y sus cintas de colores.",
+        "orden": 3
+      }
+    ]
+  }
+]

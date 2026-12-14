@@ -100,7 +100,8 @@
     "personaje": "Curiquingue",
     "color": "#1F4D3F",
     "provincia": "chimborazo",
-    "ciudad": "Riobamba"
+    "ciudad": "Riobamba",
+    "personajeSlug": "curiquingue"
   },
   {
     "id": "nino-rey-de-la-paz",
@@ -277,7 +278,8 @@
     "tipo": "Fiesta religiosa y cívica",
     "personaje": "Mama Negra",
     "provincia": "cotopaxi",
-    "ciudad": "Latacunga"
+    "ciudad": "Latacunga",
+    "personajeSlug": "mama-negra-latacunga"
   },
   {
     "id": "diablada-pillarena",
