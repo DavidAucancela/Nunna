@@ -3,8 +3,8 @@
  * ritmo de sanjuanito, el murmullo del público, el chisporroteo de la chamiza, los cohetes del
  * castillo y de la vaca loca, y una campanita cuando un personaje se une a la comparsa.
  *
- * La banda es una grabación real (public/audio/banda-pueblo.mp3, 90 s en bucle, de «Carnaval - Latin
- * Rhythms» de RTB45, CC BY 4.0, atribuida en /sobre); si no carga, suena la banda sintetizada. El resto
+ * La banda es una grabación real (public/audio/banda-pueblo.mp3, 57 s en bucle, de «Marching band
+ * passing by» de kevp888, CC BY 4.0, atribuida en /sobre); si no carga, suena la banda sintetizada. El resto
  * (público, chamiza, cohetes) sigue sintetizado. La mezcla
  * por cercanía (`actualizar`) sigue igual. Solo arranca tras un gesto del usuario (botón).
  */

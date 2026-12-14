@@ -74,16 +74,16 @@ export default function SobrePage() {
         </p>
 
         <p className="text-sm text-stone-400">
-          Sonido del pase final: la banda es un fragmento de{" "}
+          Sonido del pase final: la banda es la grabación{" "}
           <a
-            href="https://freesound.org/people/RTB45/sounds/332775/"
+            href="https://freesound.org/people/kevp888/sounds/705316/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-acento-dorado hover:underline"
           >
-            &ldquo;Carnaval - Latin Rhythms&rdquo;
+            &ldquo;231008_2564_FR_Marching_band_passing_by&rdquo;
           </a>{" "}
-          de RTB45, bajo{" "}
+          de kevp888, bajo{" "}
           <a
             href="https://creativecommons.org/licenses/by/4.0/"
             target="_blank"
@@ -92,7 +92,7 @@ export default function SobrePage() {
           >
             CC BY 4.0
           </a>
-          ; se recortó, se normalizó el volumen y se comprimió.
+          ; se normalizó el volumen y se comprimió.
         </p>
       </div>
 
