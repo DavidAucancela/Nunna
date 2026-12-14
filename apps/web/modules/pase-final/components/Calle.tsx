@@ -37,12 +37,12 @@ interface Props {
 }
 
 /** La calle entera: suelo, aceras, casas a los dos lados, plaza con iglesia, cordillera y banderines. */
-export function Calle({ plaza }: Props) {
+export function Calle({ plaza, balconeros }: Props & { balconeros: boolean }) {
   return (
     <group>
       <Suelo plaza={plaza} />
       <Aceras plaza={plaza} />
-      <Casas plaza={plaza} />
+      <Casas plaza={plaza} balconeros={balconeros} />
       <Puestos plaza={plaza} />
       <Plaza plaza={plaza} />
       <Cordillera plaza={plaza} />
@@ -170,7 +170,7 @@ function FachadaPapel({ f, mapa, x, z, giro, tinte = "#ffffff", escala = 1, prof
   );
 }
 
-function Casas({ plaza }: Props) {
+function Casas({ plaza, balconeros }: Props & { balconeros: boolean }) {
   const variantes = useMemo(() => {
     const lista: { f: Fachada; mapa: CanvasTexture }[] = [];
     for (let i = 0; i < VARIANTES_CASA; i++) lista.push({ f: fachada(1000 + i * 37), mapa: null as never });
@@ -251,7 +251,7 @@ function Casas({ plaza }: Props) {
   return (
     <group>
       <Banderas lista={casas.banderas} />
-      <Balconeros lista={casas.balconeros} />
+      {balconeros && <Balconeros lista={casas.balconeros} />}
       {casas.lista.map((c, i) => (
         <FachadaPapel
           key={i}

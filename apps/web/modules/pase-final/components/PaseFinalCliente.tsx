@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence } from "framer-motion";
 import { Link } from "@/i18n/navigation";
@@ -27,7 +27,9 @@ export function PaseFinalCliente({ personajes }: { personajes: PersonajeLite[] }
 
   // Sale a la calle quien tengas guardado (sin Supabase, en desarrollo, todos).
   // En desarrollo, `?imanes=N` simula tener N guardados (los primeros por orden de tarjeta).
-  const simulados = useMemo(() => (typeof window === "undefined" ? null : imanesSimulados(window.location.search)), []);
+  // Se lee tras montar para no desajustar la hidratación con el HTML del servidor.
+  const [simulados, setSimulados] = useState<number | null>(null);
+  useEffect(() => setSimulados(imanesSimulados(window.location.search)), []);
   const guardados = useMemo(() => {
     if (simulados !== null) return porOrdenDeTarjeta(personajes).slice(0, simulados);
     return authActiva ? personajes.filter((p) => has(p.slug)) : personajes;

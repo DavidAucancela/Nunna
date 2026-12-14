@@ -1,5 +1,7 @@
 "use client";
 
+import { perfilDelDispositivo, type PerfilCalidad } from "@/lib/pase-final/calidad";
+import { useFpsEnDesarrollo } from "../useFps";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
@@ -41,21 +43,24 @@ interface Props {
 
 /** El pase final en 3D: la calle de papel, el público, el desfile y la cámara que lo recorre. */
 export function EscenaPaseFinal({ actores, personajes, reducido, alPintar }: Props) {
+  // Esta escena solo se monta en el cliente (import dinámico sin SSR), así que `window` existe.
+  const perfil = useMemo(() => perfilDelDispositivo(), []);
+  useFpsEnDesarrollo();
   return (
     <Canvas
       flat
-      dpr={[1, 1.5]}
+      dpr={[1, perfil.dprMax]}
       camera={{ fov: 62, near: 0.1, far: 800, position: [0, 1.6, 0] }}
-      gl={{ antialias: true, powerPreference: "high-performance" }}
+      gl={{ antialias: perfil.antialias, powerPreference: "high-performance" }}
     >
       <Suspense fallback={null}>
-        <Contenido actores={actores} personajes={personajes} reducido={reducido} alPintar={alPintar} />
+        <Contenido actores={actores} personajes={personajes} reducido={reducido} alPintar={alPintar} perfil={perfil} />
       </Suspense>
     </Canvas>
   );
 }
 
-function Contenido({ actores, personajes, reducido, alPintar }: Props) {
+function Contenido({ actores, personajes, reducido, alPintar, perfil }: Props & { perfil: PerfilCalidad }) {
   const nudos = useMemo(() => lineaDeTiempo(actores), [actores]);
   const plaza = sPlaza(actores);
   const fondo = useMemo(() => aTextura(cielo()), []);
@@ -97,8 +102,8 @@ function Contenido({ actores, personajes, reducido, alPintar }: Props) {
 
       <Firmamento />
       <CamaraPase actores={actores} nudos={nudos} reducido={reducido} />
-      <Calle plaza={plaza} />
-      <Publico plaza={plaza} reducido={reducido} />
+      <Calle plaza={plaza} balconeros={perfil.balconeros} />
+      <Publico plaza={plaza} reducido={reducido} fraccion={perfil.publico} cruzan={perfil.cruzan} />
       {actores.map((a) => {
         const arte = a.tipo === "personaje" ? artePersonaje.get(a.id) : arteElemento.get(a.id);
         return arte ? <Figura key={a.id} actor={a} arte={arte} reducido={reducido} /> : null;

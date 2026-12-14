@@ -29,6 +29,10 @@ interface Persona {
 interface Props {
   plaza: number;
   reducido: boolean;
+  /** Fracción del público que se dibuja (0..1), según la calidad del dispositivo. */
+  fraccion: number;
+  /** Si hay gente que cruza la calle. */
+  cruzan: boolean;
 }
 
 /**
@@ -36,7 +40,7 @@ interface Props {
  * Una malla instanciada por variante (32 en total). Miran a la cámara —quien recorre el pase
  * es parte de la comparsa— y dan saltitos cuando está cerca.
  */
-export function Publico({ plaza, reducido }: Props) {
+export function Publico({ plaza, reducido, fraccion, cruzan }: Props) {
   const variantes = useMemo(
     () =>
       Array.from({ length: VARIANTES_PERSONA }, (_, v) => {
@@ -103,8 +107,11 @@ export function Publico({ plaza, reducido }: Props) {
       const radio = (k < 48 ? 12.5 : 16) + r() * 2.5;
       agregar(px + Math.sin(ang) * radio, pz - Math.cos(ang) * radio + 4, plaza + 10, Math.floor(r() * VARIANTES_PERSONA));
     }
-    return porVariante;
-  }, [plaza, variantes]);
+    // Menos público en dispositivos modestos: `fase` es uniforme en [0, 2π), así que conserva una muestra pareja.
+    return porVariante.map((fila) =>
+      fila.filter((p) => (cruzan || p.cruza === 0) && p.fase / (Math.PI * 2) < fraccion)
+    );
+  }, [plaza, variantes, fraccion, cruzan]);
 
   return (
     <group>
