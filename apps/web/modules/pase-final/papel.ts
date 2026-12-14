@@ -1543,64 +1543,109 @@ export function elemento(id: string): Recorte {
     return recortePapel(c, { borde: 0.03 });
   }
   if (id === "prioste") {
-    const [c, ctx] = lienzo(260, 380);
+    // Guiado por fotos de priostes: poncho de rayas de colores con flecos, sombrero de fieltro gris y el
+    // palio dorado con borlas que lleva en alto sobre una vara.
+    const [c, ctx] = lienzo(280, 400);
     const piel = "#A86B45";
-    ctx.fillStyle = "#2A2A35";
-    ctx.fillRect(100, 230, 26, 140);
-    ctx.fillRect(134, 230, 26, 140);
-    ctx.fillStyle = "#F4F0E6";
+    // Vara y palio dorado.
+    ctx.strokeStyle = "#C89B3C";
+    ctx.lineWidth = 7;
     ctx.beginPath();
-    ctx.moveTo(92, 110);
-    ctx.lineTo(168, 110);
-    ctx.lineTo(176, 236);
-    ctx.lineTo(84, 236);
-    ctx.fill();
-    // Banda cruzada de prioste
-    ctx.fillStyle = "#C89B3C";
+    ctx.moveTo(206, 64);
+    ctx.lineTo(206, 330);
+    ctx.stroke();
+    ctx.fillStyle = "#D8AE45";
     ctx.beginPath();
-    ctx.moveTo(92, 112);
-    ctx.lineTo(108, 112);
-    ctx.lineTo(176, 220);
-    ctx.lineTo(170, 236);
+    ctx.ellipse(206, 54, 74, 22, 0, Math.PI, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#B8312F";
-    ctx.beginPath();
-    ctx.arc(150, 196, 12, 0, Math.PI * 2);
-    ctx.fill();
-    // Brazos sosteniendo la canasta en alto
-    ctx.fillStyle = "#F4F0E6";
-    ctx.fillRect(70, 60, 22, 70);
-    ctx.fillRect(168, 60, 22, 70);
-    ctx.fillStyle = "#8A5A2B";
-    ctx.beginPath();
-    ctx.moveTo(40, 40);
-    ctx.lineTo(220, 40);
-    ctx.lineTo(196, 80);
-    ctx.lineTo(64, 80);
-    ctx.fill();
-    // Frutas y pan en la canasta
-    const frutas = ["#E74C3C", "#F7D154", "#F08C2E", "#7FB33F", "#C2338B", "#E74C3C"];
-    frutas.forEach((f, i) => {
-      ctx.fillStyle = f;
+    ctx.fillRect(132, 54, 148, 6);
+    const gemas = ["#2F8F6B", "#2F5D8A", "#B8312F", "#2F5D8A", "#2F8F6B"];
+    gemas.forEach((g, i) => {
+      ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(64 + i * 27, 36 - (i % 2) * 8, 15, 0, Math.PI * 2);
+      ctx.arc(150 + i * 28, 44 - Math.sin((i / 4) * Math.PI) * 6, 5, 0, Math.PI * 2);
       ctx.fill();
     });
+    // Borlas colgando del borde del palio.
+    for (let i = 0; i < 6; i++) {
+      const x = 136 + i * 28;
+      ctx.strokeStyle = ["#B8312F", "#F7D154", "#2F5D8A"][i % 3]!;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x, 60);
+      ctx.lineTo(x, 84 + (i % 2) * 10);
+      ctx.stroke();
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.beginPath();
+      ctx.arc(x, 88 + (i % 2) * 10, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Pantalón y zapatos.
+    ctx.fillStyle = "#2A2A35";
+    ctx.fillRect(100, 262, 28, 112);
+    ctx.fillRect(134, 262, 28, 112);
+    ctx.fillStyle = "#16110D";
+    ctx.fillRect(94, 368, 38, 16);
+    ctx.fillRect(130, 368, 38, 16);
+    // Brazo que sostiene la vara.
+    ctx.fillStyle = "#F4F0E6";
+    ctx.fillRect(176, 150, 22, 62);
     ctx.fillStyle = piel;
     ctx.beginPath();
-    ctx.ellipse(130, 92, 20, 23, 0, 0, Math.PI * 2);
+    ctx.arc(206, 214, 11, 0, Math.PI * 2);
+    ctx.fill();
+    // Poncho de rayas con flecos.
+    const rayas = ["#B8312F", "#F4F0E6", "#2F5D8A", "#F08C2E", "#F4F0E6", "#B8312F", "#2F8F6B", "#F4F0E6"];
+    const ancho = 168 / rayas.length;
+    rayas.forEach((col, i) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(46 + i * ancho, 134 - Math.abs(i - 3.5) * 1.4);
+      ctx.lineTo(46 + (i + 1) * ancho, 134 - Math.abs(i - 3.5) * 1.4);
+      ctx.lineTo(46 + (i + 1) * ancho - 2, 268);
+      ctx.lineTo(46 + i * ancho - 2, 268);
+      ctx.fill();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 3;
+      for (let f = 0; f < 3; f++) {
+        ctx.beginPath();
+        ctx.moveTo(46 + i * ancho + 3 + f * 5, 268);
+        ctx.lineTo(46 + i * ancho + 2 + f * 5, 282);
+        ctx.stroke();
+      }
+    });
+    // Cuello y cara.
+    ctx.fillStyle = piel;
+    ctx.fillRect(122, 106, 20, 30);
+    ctx.beginPath();
+    ctx.ellipse(132, 90, 24, 27, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#16110D";
     ctx.beginPath();
-    ctx.ellipse(130, 80, 21, 13, 0, Math.PI, Math.PI * 2);
+    ctx.arc(124, 90, 2.5, 0, Math.PI * 2);
+    ctx.arc(141, 90, 2.5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = "#7A3A30";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(132, 98, 9, 0.2, Math.PI - 0.2);
+    ctx.stroke();
+    // Sombrero de fieltro gris con cinta.
+    ctx.fillStyle = "#9A9AA0";
+    ctx.beginPath();
+    ctx.ellipse(132, 70, 46, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    redondeado(ctx, 106, 36, 52, 36, 14);
+    ctx.fill();
+    ctx.fillStyle = "#3A3A44";
+    ctx.fillRect(106, 62, 52, 8);
     return recortePapel(c, { borde: 0.03 });
   }
   if (id === "castillo") {
     const [c, ctx] = lienzo(300, 900);
     const poste = (x: number, yb: number, yt: number, grueso = 10) => {
       ctx.lineCap = "butt";
-      ctx.strokeStyle = "#C9A25A";
+      ctx.strokeStyle = "#E8B731";
       ctx.lineWidth = grueso;
       ctx.beginPath();
       ctx.moveTo(x, yb);
@@ -1626,9 +1671,9 @@ export function elemento(id: string): Recorte {
       ctx.fill();
     }
     for (const t of CUERPOS_CASTILLO) {
-      // Entramado de carrizo en X.
-      ctx.strokeStyle = "#A9783C";
-      ctx.lineWidth = 4;
+      // Entramado en X pintado de colores (rojo y azul según el cuerpo).
+      ctx.strokeStyle = CUERPOS_CASTILLO.indexOf(t) % 2 === 0 ? "#B8312F" : "#2F5D8A";
+      ctx.lineWidth = 6;
       ctx.beginPath();
       ctx.moveTo(t.x0, t.yb);
       ctx.lineTo(t.x1, t.yt);
@@ -1644,7 +1689,7 @@ export function elemento(id: string): Recorte {
       // Postes y vigas.
       poste(t.x0, t.yb, t.yt);
       poste(t.x1, t.yb, t.yt);
-      ctx.fillStyle = "#8A6A32";
+      ctx.fillStyle = "#C2392B";
       ctx.fillRect(t.x0 - 10, t.yt - 6, t.x1 - t.x0 + 20, 12);
       ctx.fillRect(t.x0 - 6, t.yb - 6, t.x1 - t.x0 + 12, 10);
       // Papel picado colgando de la viga.
@@ -1713,9 +1758,40 @@ export function elemento(id: string): Recorte {
     ctx.fill();
   }
   // Cuerpo forrado de tela.
-  ctx.fillStyle = "#A23224";
+  ctx.fillStyle = "#F1EBDD";
   redondeado(ctx, 110, 118, 290, 118, 40);
   ctx.fill();
+  // Manchas negras de vaca lechera, recortadas al cuerpo.
+  ctx.save();
+  redondeado(ctx, 110, 118, 290, 118, 40);
+  ctx.clip();
+  ctx.fillStyle = "#1E1812";
+  for (const [mx, my, rx, ry, rot] of [
+    [160, 150, 34, 24, 0.4],
+    [250, 196, 40, 22, -0.3],
+    [330, 150, 30, 26, 0.2],
+    [196, 226, 26, 16, 0],
+  ] as const) {
+    ctx.beginPath();
+    ctx.ellipse(mx, my, rx, ry, rot, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+  // Globos de colores en el lomo, como en las vacas de fiesta.
+  ["#E74C3C", "#F7D154", "#2F8F6B", "#C2338B", "#2F5D8A"].forEach((col, i) => {
+    const gx = 352 + i * 18;
+    const gy = 84 + (i % 2) * 10;
+    ctx.strokeStyle = "#5A4A3A";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(gx, gy + 14);
+    ctx.lineTo(gx - 4 + (i % 3) * 3, 122);
+    ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.ellipse(gx, gy, 13, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+  });
   ctx.fillStyle = "#E8B731";
   ctx.fillRect(116, 208, 278, 9);
   ctx.fillStyle = "#EDE6D6";
@@ -1777,8 +1853,12 @@ export function elemento(id: string): Recorte {
   ctx.lineTo(132, 24);
   ctx.quadraticCurveTo(164, 66, 128, 106);
   ctx.fill();
-  ctx.fillStyle = "#3A2418";
+  ctx.fillStyle = "#F1EBDD";
   redondeado(ctx, 40, 100, 100, 80, 30);
+  ctx.fill();
+  ctx.fillStyle = "#1E1812";
+  ctx.beginPath();
+  ctx.ellipse(86, 128, 22, 17, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
   ctx.ellipse(58, 112, 14, 8, -0.5, 0, Math.PI * 2);
