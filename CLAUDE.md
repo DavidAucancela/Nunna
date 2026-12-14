@@ -197,7 +197,8 @@ apps/web/
 ├── public/
 │   ├── personajes/                 → ★ una carpeta por slug: [slug]/[slug]-[seccion]-[desc].[ext]
 │   │                                 (seccion = hero | iman | taller | escenario | pase);
-│   │                                 `otros/` = figuras sin ficha + material sin clasificar
+│   │                                 `personaje_ingreso/` = fotos de `imagenIngreso`
+│   ├── proyecto/                   → Fotos de la página /sobre
 │   ├── informacion_pases/          → Imágenes de los pases (antes public/pases/, movidas 2026-06-14)
 │   ├── pases-videos/               → Video de fondo del hero (main-header.mp4, 4.4 MB comprimido)
 │   └── audio/                      → Audio ambiente del hero v2 ([slug]-ambiente.mp3) — ver README
@@ -253,13 +254,14 @@ public/personajes/[slug]/[slug]-[seccion]-[descripcion].[ext]
 El `id` de cada `Media` es el nombre del archivo sin extensión — así el JSON y el disco se leen igual.
 Ejemplo: `/personajes/aya-uma/aya-uma-pase-desfile-centro-riobamba.webp` → `id: "aya-uma-pase-desfile-centro-riobamba"`.
 
-> **`public/personajes/otros/`** guarda imágenes que **no** pertenecen a ningún personaje publicado:
-> figuras sin ficha (`cucurucho-*` fue el ejemplo hasta 2026-09-10 — Cucurucho ya tiene ficha propia
-> y su carpeta `cucurucho/`, así que su asset viejo en `otros/` se retiró) y material sin clasificar
-> (`sin-clasificar-*`). Nada de esa carpeta se referencia desde el JSON — es un buzón, no una sección.
+> **`recursos/` (raíz del repo, fuera de `public/` → no se publica)** ★ (2026-11-14): material del autor que no
+> usa el sitio. `qr-imprenta/` (los QR reales de las tarjetas — salida de `generate-qr.mjs`; en `public/` cualquiera
+> podía escanearlos desde la pantalla y guardar sin el imán), `arte-tarjetas/` (arte V2 de las tarjetas) y
+> `fotos-sin-usar/` (afiches, fotos de baja resolución, referencias). Reemplaza al viejo buzón
+> `public/personajes/otros/`. **Todo lo que esté en `public/` se sirve en nunna-ecu.com** — lo que no se use va aquí.
 
-> ⚠ **Los banners siguen en `public/headers/[slug]-banner.webp`**, fuera de la carpeta del personaje
-> (`imagenBanner`). No se movieron.
+> ⚠ **Los banners de Cucurucho y Danzante siguen en `public/headers/[slug]-banner.webp`**, fuera de la carpeta
+> del personaje (`imagenBanner`). Los de los otros 4 (generados) se borraron el 2026-11-14.
 
 > ⚠ **Nunca renombres una carpeta de personaje**: su nombre es el `slug`, y el slug es el contrato
 > permanente del QR impreso (ver "QR — contrato de URL permanente"). Los **archivos** dentro sí se
@@ -719,6 +721,10 @@ Modo oscuro por defecto.
   isotipo definitivo (concepto R1, ver "Marca" en decisiones técnicas) con entrada animada en el header;
   favicon/apple-touch-icon/manifest nuevos; página `/privacidad` (requisito de Google OAuth). Ver
   `docs/CHANGELOG.md` [0.12.0].
+- **Recorridos de Riobamba desde los afiches oficiales** (`feat/pases-rutas-riobamba`, 2026-11-17): Chimborazo
+  pasa de 4 a 10 recorridos (Ruta 22 ×3, Divinos Niños, Emmanuel, La Salle + Niñito Inti Huayra, pase nuevo);
+  `build-route.mjs` con `anclas` + OSRM peatonal; máx. 10 pases por provincia. Ver `docs/CHANGELOG.md` [0.14.0] y
+  `docs/AGREGAR-PROVINCIA.md` paso 3.
 
 ### 🔄 Siguiente
 - **"Escríbenos" por WhatsApp** (`feat/contacto-whatsapp`, 2026-10-26): poner `NEXT_PUBLIC_WHATSAPP_CONTACTO`
@@ -739,21 +745,19 @@ Modo oscuro por defecto.
   en `/personajes` pero las fichas siguen con "Aya Uma" (decidir si se cambia en todo el sitio y la regla
   de "nombre originario primero"); el video del hero sigue pixelado (960×540) — reexportar en 1080p si
   aparece el original; Cucurucho no tiene `nombreKichwa` en el JSON ("Chuku runa" solo en `/personajes`).
-- **Archivos sueltos del autor sin commitear:** `public/personajes/imagenes tarjetas /` (origen del arte
-  de la tarjeta, con espacios — no usar en URLs), `otros/` y dos PNG del danzante.
 - **Fotos de los 4 imanes** (`imagenGrupo` + galería): las 5 fotos miden ~1000 px y se muestran a ~950 px en
   un lomo panorámico 2.5:1 (`object-top` recorta ~46 % de abajo; en retina se estiran al doble). Idea
   pendiente: foto propia del lomo (~2400×960) distinta de la de la galería. También pesan de más el PNG del
   Payaso (454 KB), el JPEG de Diablos (260 KB) y `diablos-de-lata-iman-cuatro-vista-cenital.jpg` (522 KB) — pasar
   a WebP. Requiere los originales en alta resolución.
-- Decidir qué hacer con archivos sueltos sin commitear: `danzante-yaruquies-iman.png`,
-  `danzante_yaruquies_iman_prinicpal.png` (errata en el nombre) y `public/personajes/otros/` (IMG_8134, IMG_8638,
-  `crt_frontal_*`) — ningún JSON los referencia.
+- **Material en `recursos/fotos-sin-usar/`** (movido de `public/` el 2026-11-14; repartido el 2026-11-16 — ver
+  `recursos/README.md`): la pintura grupal solo se publica con el nombre y el permiso de quien la pintó. Pendiente
+  también `public/personajes/nuevos/` (4 imanes sin fondo, sin commitear).
 - **Cerrar el despliegue del QR único** (`docs/PLAN-QR-UNICO.md` Fase 9). ✅ Migración de Supabase
   **aplicada el 2026-11-14** (con confirmación del autor): se borraron `redeem_code`, `check_code_valid` y
   `check_code_status`, y `unlock_codes` quedó como `unlock_codes_archivo` (219 códigos, sin acceso desde la
-  API). El 2026-11-12 se había revocado `anon` en `save_personaje`. Falta activar Google
-  (OAuth en Google Cloud + proveedor en Supabase Auth + `NEXT_PUBLIC_AUTH_GOOGLE=1` en Railway) y
+  API). El 2026-11-12 se había revocado `anon` en `save_personaje`. ✅ Login con Google funcionando
+  (verificado por el autor el 2026-11-17) y
   ~~reimprimir las tarjetas con `?origen=qr`~~ — **hecho**: las tarjetas V2 impresas ya llevan
   `https://nunna-ecu.com/es/personajes/<slug>?origen=qr` (los 12 QR del pliego decodificados y verificados, 2026-10-15).
 - **`/pases` en un teléfono real**: el flujo se probó con Playwright emulando táctil, no en un dispositivo.
@@ -773,15 +777,21 @@ Modo oscuro por defecto.
 - Fotos propias para la Serie II: banner y galería de Mama Negra, Curiquingue y Sacha Runa (sin fotos), y fotos con
   licencia para Rey Moro, Capitán y Ángel de la Estrella (hoy temporales); redibujar los íconos de línea de los 6
 - Fotografías reales "En el pase" (`titulo: "en-pase"`) y del imán físico (`titulo: "proceso"`) para la galería
-- **Recorrido — datos reales** de Mercado Santa Rosa y Niño Rey de la Paz: coords ancla exactas, personajes que
-  desfilan, fotos propias. Tras editar coords en `recorrido.json`: `node scripts/build-route.mjs`
+- **Recorridos de Riobamba trazados desde los afiches oficiales** (2026-11-17): Niño Rey de la Paz, Abyayala y
+  Disck Jockey (la misma "Ruta 22": vuelta desde La Merced), Divinos Niños, Niño Emmanuel, La Salle y el **Niñito
+  Inti Huayra** (pase nuevo) — 10 de 15 pases de Chimborazo con ruta. La calle sale del afiche; **qué personajes
+  desfilan en cada parada no está verificado** (son los 4 de siempre, con fotos variadas). El afiche de **La Salle
+  es de 2023** (20 de diciembre): confirmar la fecha de esta temporada. Falta Mercado Santa Rosa con datos de campo.
+- **Fechas de la temporada 2026–27**: las de diciembre/enero de Chimborazo son de los afiches 2025–26 (Ruta 22,
+  Divinos Niños, Emmanuel, Inti Huayra = enero 2026). Actualizar cuando la Alcaldía publique los nuevos.
 - **Verificar en campo las 5 rutas demo** (`demo: true` en `recorrido.json`: Cotopaxi, Tungurahua,
   Azuay, Imbabura, Pichincha) — coords ancla exactas, figuras que desfilan por punto, fotos reales.
   Al quitar `demo` y poner `personajeSlug` reales, se les cae el badge "ruta de referencia". Tras
   editar coords: `node scripts/build-route.mjs`. Ver `docs/AGREGAR-PROVINCIA.md`.
-- **Bolívar (Carnaval de Guaranda)** e **Inti Raymi** siguen sin `mes`/`provincia` en `pases.json` →
-  no aparecen en el mapa nacional ni tienen recorrido. Añadir esos campos para incluirlos.
-- Añadir los demás pases de Chimborazo al recorrido (hoy 4 de 15)
+- ~~Bolívar e Inti Raymi sin `mes`/`provincia`~~ — hecho (2026-11-17): Carnaval de Guaranda `mes: 2` (fecha
+  móvil), Inti Raymi en **Cayambe (Pichincha)** y San Juan en **Cotacachi** (decisiones del autor).
+- Añadir los 5 pases de Chimborazo que faltan al recorrido (hoy 10 de 15): CDI Gotitas de Dulzura, SAFPI, Fiestas
+  de Riobamba, Primer Grito y Aya Marcay Quilla (los 2 primeros tienen afiche con ruta).
 - **Experiencia v2** — Fases 2, 3, 5-12 del plan de 12 fases (Fases 1 y 4 ya implementadas)
 - **Danzante de Yaruquíes**: agregarlo como waypoint en `recorrido.json` cuando haya coordenadas de campo;
   recalibrar hotspots de Anatomía (Cucurucho y Danzante) si algún pin no coincide con la imagen.
@@ -859,7 +869,8 @@ archivos se borraron.
      color (`colorParaRuta`); al lado, una tarjeta por pase con fecha · ciudad · tipo (ahí se fundieron
      Calendario e Información). Pasar por una tarjeta resalta su ruta. Los pases **sin ruta trazada salen
      apagados** con "Próximamente" y no se puede entrar. Orden: primero los recorribles, luego por fecha.
-     **Máximo 5 pases por provincia** (2026-10-19, `limitarPasesPorProvincia` en `provincias.service.ts`,
+     **Máximo 10 pases por provincia** (5 desde 2026-10-19; 10 desde 2026-11-17, cuando Chimborazo llegó a 10
+     recorridos — `limitarPasesPorProvincia` en `provincias.service.ts`,
      aplicado en `pases/page.tsx`): ganan los que tienen más registros — ruta verificada > ruta de
      referencia > personaje > afiche; a igual peso, por fecha. El conteo de la tarjeta ya sale recortado.
   3. **Pase** — `RecorridoScrollytelling` ("Un pase, un camino"). **Es la única vista que usa el
@@ -1575,12 +1586,17 @@ mapas independientes:
 - **Agregar un pase al recorrido**: añadir un objeto a `pases[]` con `paseSlug` (debe existir en
   `pases.json`), `centro`/`zoom`, e waypoints con `coord` ancla por personaje. Luego correr el script
   de ruta (abajo) para generar la geometría.
-- **Ruta sobre calles reales**: `scripts/build-route.mjs` toma los `coord` de los waypoints, pide a
-  OSRM la ruta que los une, y hornea la geometría densa en `ruta` + alinea los `coord` de los pines a
-  la calle. Correr `node scripts/build-route.mjs` cuando cambien anclas/pases. Necesita red; producción
-  queda estática (cero llamadas en runtime, sigue SSG). ⚠ El demo OSRM público (`router.project-osrm.org`)
-  solo corre perfil **car**; el `/foot/` de la URL se ignora → la ruta sigue sentidos de auto. Para
-  ruta peatonal real, usar OpenRouteService/Valhalla.
+- **Ruta sobre calles reales**: `scripts/build-route.mjs` pide a OSRM la ruta y hornea la geometría densa en
+  `ruta`. Necesita red; producción queda estática (cero llamadas en runtime, sigue SSG). Dos modos:
+  - **Con `anclas`** (2026-11-17, recomendado): lista ordenada `[lon,lat]` del inicio, cada giro del afiche y
+    el fin — así la ruta sigue la vuelta exacta, también ida y vuelta por la misma calle. Los waypoints se
+    colocan sobre la ruta en su `progress`. Los cruces se sacan de OpenStreetMap (Overpass).
+  - Sin `anclas`: la ruta une los `coord` de los waypoints y pega cada pin a la calle (los pases viejos).
+  - `node scripts/build-route.mjs <slug…>` procesa solo esos pases (sin argumentos, todos).
+  - Router: OSRM peatonal de FOSSGIS (`routing.openstreetmap.de/routed-foot`, ignora sentidos de circulación;
+    override con `OSRM_BASE`). Antes era el demo `router.project-osrm.org`, que solo corre perfil **car**: los
+    pases trazados con él (Instituto, Mercado Santa Rosa, Niño de la Familia, las demo) siguen sentidos de auto
+    hasta que se vuelvan a hornear.
 - **Tiles**: `lib/map/tile-style.ts` exporta `TILE_STYLE` = **URL** de un estilo vector oscuro.
   Default: **OpenFreeMap** `https://tiles.openfreemap.org/styles/dark` — sin API key, sin límite de
   uso, atribución OSM ya incluida en el style JSON. Override con `NEXT_PUBLIC_MAP_STYLE_URL`.
@@ -1645,7 +1661,7 @@ mapas independientes:
 > `narrativa.secreto` de ambos **verificado con fuentes reales** (ministerio de cultura, prensa —
 > ver `docs/PLAN-CUCURUCHO-DANZANTE.md` §1 para las citas). Portadas: la de Cucurucho se recortó
 > para llenar el cuadro 3:4; la del Danzante usa el imán físico real (no una foto de persona). Sin
-> audio de hero todavía. QR de imprenta generados (`public/qr/qr-cucurucho.png`,
+> audio de hero todavía. QR de imprenta generados (hoy en `recursos/qr-imprenta/qr-cucurucho.png`,
 > `qr-danzante-yaruquies.png`) pero **la decisión de si el QR va directo a la ficha o a
 > `/es/personajes` genérico sigue abierta** — no se tocó `generate-qr.mjs` para los 4 personajes
 > existentes. Hay códigos de **prueba** ya sembrados en Supabase (`batch: prueba-2026-09`, 3 por
@@ -1691,11 +1707,12 @@ pnpm build                                            # build completo
 pnpm --filter @seres-del-pase/web type-check         # verificar tipos
 pnpm --filter @seres-del-pase/web lint               # next lint (eslint-config-next core-web-vitals)
 
-# Recorrido del mapa — snap de rutas a calles (OSRM). Correr tras editar
-# coords ancla de waypoints en recorrido.json. Necesita red; no toca runtime.
-node scripts/build-route.mjs
+# Recorrido del mapa — snap de rutas a calles (OSRM peatonal). Correr tras editar
+# `anclas`/coords en recorrido.json. Necesita red; no toca runtime. Con slugs, solo esos pases.
+node scripts/build-route.mjs [slug…]
 
 # QR de imprenta — uno por personaje, codifica https://nunna-ecu.com/es/personajes/<slug>?origen=qr
+# Salen a recursos/qr-imprenta/ (fuera de public/: no se publican en el sitio)
 node scripts/generate-qr.mjs
 
 # Integridad de datos — referencias huérfanas entre personajes.json/pases.json/recorrido.json.
