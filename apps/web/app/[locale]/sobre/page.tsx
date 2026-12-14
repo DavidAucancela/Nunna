@@ -72,6 +72,28 @@ export default function SobrePage() {
           </a>
           .
         </p>
+
+        <p className="text-sm text-stone-400">
+          Sonido del pase final: la banda es un fragmento de{" "}
+          <a
+            href="https://freesound.org/people/RTB45/sounds/332775/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-acento-dorado hover:underline"
+          >
+            &ldquo;Carnaval - Latin Rhythms&rdquo;
+          </a>{" "}
+          de RTB45, bajo{" "}
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-acento-dorado hover:underline"
+          >
+            CC BY 4.0
+          </a>
+          ; se recortó, se normalizó el volumen y se comprimió.
+        </p>
       </div>
 
       <div className="mt-16">

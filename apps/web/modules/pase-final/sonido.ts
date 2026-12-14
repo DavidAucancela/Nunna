@@ -3,8 +3,9 @@
  * ritmo de sanjuanito, el murmullo del público, el chisporroteo de la chamiza, los cohetes del
  * castillo y de la vaca loca, y una campanita cuando un personaje se une a la comparsa.
  *
- * Sin archivos de audio: nada que descargar ni licencias. Cuando haya grabaciones reales (una
- * banda de Riobamba, la plaza en fiesta), se reemplazan las voces sin tocar el resto: la mezcla
+ * La banda es una grabación real (public/audio/banda-pueblo.mp3, 90 s en bucle, de «Carnaval - Latin
+ * Rhythms» de RTB45, CC BY 4.0, atribuida en /sobre); si no carga, suena la banda sintetizada. El resto
+ * (público, chamiza, cohetes) sigue sintetizado. La mezcla
  * por cercanía (`actualizar`) sigue igual. Solo arranca tras un gesto del usuario (botón).
  */
 
@@ -63,6 +64,9 @@ export class SonidoPase {
   private mezcla: MezclaPase = { banda: 0, publico: 0, chamiza: 0, castillo: 0, vaca: 0 };
   private proximoCohete = 0;
   private proximaChispa = 0;
+  /** Grabación real de la banda (CC BY 4.0, ver /sobre). Mientras no cargue, suena la sintetizada. */
+  private grabacion: AudioBuffer | null = null;
+  private fuente: AudioBufferSourceNode | null = null;
 
   constructor() {
     const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -87,6 +91,28 @@ export class SonidoPase {
     for (let i = 0; i < datos.length; i++) datos[i] = Math.random() * 2 - 1;
 
     this.murmullo();
+    void this.cargarGrabacion();
+  }
+
+  private async cargarGrabacion() {
+    try {
+      const r = await fetch("/audio/banda-pueblo.mp3");
+      if (!r.ok) return;
+      this.grabacion = await this.ctx.decodeAudioData(await r.arrayBuffer());
+      if (this.reloj !== null) this.sonarGrabacion();
+    } catch {
+      // Sin la grabación queda la banda sintetizada.
+    }
+  }
+
+  private sonarGrabacion() {
+    if (!this.grabacion || this.fuente) return;
+    const f = this.ctx.createBufferSource();
+    f.buffer = this.grabacion;
+    f.loop = true;
+    f.connect(this.busBanda);
+    f.start();
+    this.fuente = f;
   }
 
   private bus(valor: number): GainNode {
@@ -106,6 +132,7 @@ export class SonidoPase {
       this.siguiente = ahora + 0.1;
       this.reloj = window.setInterval(() => this.programar(), 25);
     }
+    this.sonarGrabacion();
   }
 
   /** Fundido de salida y pausa. */
@@ -123,6 +150,12 @@ export class SonidoPase {
   }
 
   cerrar() {
+    try {
+      this.fuente?.stop();
+    } catch {
+      // ya detenida
+    }
+    this.fuente = null;
     if (this.reloj !== null) window.clearInterval(this.reloj);
     this.reloj = null;
     void this.ctx.close();
@@ -150,6 +183,7 @@ export class SonidoPase {
   }
 
   private tocarPaso(paso: number, t: number) {
+    if (this.fuente) return; // suena la banda real
     const enCompas = paso % 8;
     if (BOMBO.has(enCompas)) this.bombo(t, enCompas === 0 ? 1 : 0.7);
     if (PLATILLO.has(enCompas)) this.platillo(t);
