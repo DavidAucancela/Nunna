@@ -66,7 +66,12 @@ export interface Artesano {
 export interface TarjetaArte {
   /** Nombre tal como está impreso (ej. "Diablo Huma" para aya-uma). */
   nombre: string;
-  /** Posición en la colección del reverso (1–6, de izquierda a derecha y de arriba abajo). */
+  /**
+   * Serie a la que pertenece la tarjeta (cada serie es un reverso de 6 círculos). Si falta, es la 1:
+   * los 6 personajes de la tarjeta V2 ya impresa no llevan el campo.
+   */
+  serie?: number;
+  /** Posición dentro del reverso de su serie (1–6, de izquierda a derecha y de arriba abajo). */
   orden: number;
   /** Ilustración del frente, PNG con fondo transparente. */
   ilustracion: string;

@@ -1,4 +1,5 @@
 import type { CertificadoLogro, CertificadoPersonaje } from "./components/CertificadoColeccion";
+import { porSerieYOrden } from "@/lib/series";
 import type { PersonajeLite } from "./types";
 
 /** Datos de un personaje para dibujarlo en un certificado: imán recortado, color de su placa y nombre impreso. */
@@ -18,7 +19,7 @@ export function ultimaFecha(lista: PersonajeLite[], fechas: Map<string, Date>): 
 }
 
 export function porOrdenDeTarjeta(personajes: PersonajeLite[]): PersonajeLite[] {
-  return [...personajes].sort((a, b) => (a.tarjeta?.orden ?? 99) - (b.tarjeta?.orden ?? 99));
+  return [...personajes].sort(porSerieYOrden);
 }
 
 /** Certificado "Guardián del pase" (colección completa). Los textos vienen traducidos. */

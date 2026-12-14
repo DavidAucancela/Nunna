@@ -136,14 +136,24 @@ function ComparsaEnLaPlaza({
   reducido: boolean;
 }) {
   const n = personajes.length;
+  // Hasta 7 caben en un arco; con la colección completa (12) se ponen en dos filas, alternando
+  // adelante y atrás, para que ninguno tape a otro ni se salga de la calle.
+  const filas = n > 7 ? 2 : 1;
+  // Con dos filas las figuras se achican para que las de atrás se vean en los huecos de las de adelante.
+  const escala = filas === 2 ? 0.8 : 1;
+  const columnas = Math.ceil(n / filas);
+  const medio = (columnas - 1) / 2;
+  // Las figuras se levantan una tras otra a lo largo de ~12 m de cámara, sean 6 o 12.
+  const pasoEntrada = n > 1 ? 12 / (n - 1) : 0;
   return (
     <group>
       {personajes.map((p, k) => {
         const a = arte.get(p.slug);
         if (!a) return null;
-        const medio = (n - 1) / 2;
-        const lateral = (k - medio) * 1.9;
-        const s = plaza + 7.5 - Math.abs(k - medio) * 0.8;
+        const col = Math.floor(k / filas);
+        const fila = k % filas;
+        const lateral = (col - medio) * 1.9 + (fila === 1 ? 0.95 : 0);
+        const s = plaza + 7.5 - Math.abs(col - medio) * 0.8 + fila * 2.2;
         return (
           <EnLaPlaza
             key={p.slug}
@@ -151,8 +161,9 @@ function ComparsaEnLaPlaza({
             color={p.color}
             s={s}
             lateral={lateral}
-            desde={plaza - 16 + k * 2.4}
+            desde={plaza - 16 + k * pasoEntrada}
             fase={k * 0.9}
+            escala={escala}
             reducido={reducido}
           />
         );
@@ -168,6 +179,7 @@ function EnLaPlaza({
   lateral,
   desde,
   fase,
+  escala,
   reducido,
 }: {
   arte: ArteFigura;
@@ -177,6 +189,8 @@ function EnLaPlaza({
   /** A partir de qué posición de la cámara se levanta. */
   desde: number;
   fase: number;
+  /** 1 = tamaño normal; menos con la colección completa (dos filas). */
+  escala: number;
   reducido: boolean;
 }) {
   const grupo = useRef<Group>(null);
@@ -198,7 +212,7 @@ function EnLaPlaza({
     if (!g.visible) return;
     const e = suave(a);
     g.rotation.y = giroHacia(x, z, camera.position.x, camera.position.z);
-    g.scale.setScalar(1.12);
+    g.scale.setScalar(1.12 * escala);
     pv.rotation.set(-(1 - e) * (Math.PI / 2), 0, reducido ? 0 : Math.sin(clock.elapsedTime * 3.3 + fase) * 0.08 * e);
     pv.position.y = reducido ? 0 : Math.abs(Math.sin(clock.elapsedTime * 3.3 + fase)) * 0.14 * e;
   });

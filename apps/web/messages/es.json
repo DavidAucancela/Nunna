@@ -249,13 +249,17 @@
     "parada_guardado": "Parada {n} · se unió el {fecha}",
     "parada_conmigo": "Parada {n} · en tu comparsa",
     "parada_libre": "Parada {n} · puesto libre",
+    "parada_proximamente": "Parada {n} · próximamente",
+    "proximo_texto": "Todavía no sale a la calle: llega pronto.",
+    "proximamente": "Próximamente",
+    "meta_proximos": "{n, plural, one {# de ellos llega pronto.} other {# de ellos llegan pronto.}}",
     "ver_su_ficha": "Ver su ficha",
     "certificado": "Certificado",
     "conseguir_iman": "Conseguir su imán",
     "meta": "Meta · la plaza",
-    "meta_texto": "Cuando los {total} bailen contigo, se abre el pase final: tu comparsa sale a la calle.",
+    "meta_texto": "Con {min} imanes se abre el pase final y sale a la calle con los que tengas. Con los {total}, sale completo.",
     "meta_texto_completa": "Tu comparsa llegó completa: el pase final es tuyo.",
-    "ver_recorrido": "Ver el pase final",
+    "ver_recorrido": "Entrar a tu pase",
     "meta_comparsa": "Tu comparsa completa",
     "meta_progreso": "{n} de {total} en tu comparsa",
     "meta_premio": "Premio: el pase final, con tu comparsa en la calle",
@@ -272,7 +276,9 @@
     "cert_completado": "Logrado el {fecha}",
     "cert_numero": "Nº {n} de {total}",
     "cert_sello": "NUNNA · COLECCIÓN · ECUADOR · ",
-    "cert_sello_guardian": "GUARDIÁN DEL PASE · NUNNA · 6/6 · "
+    "cert_sello_guardian": "GUARDIÁN DEL PASE · NUNNA · 12/12 · ",
+    "meta_premio_bloqueado": "Con {min} imanes se abre tu pase: {n, plural, one {te falta #} other {te faltan #}}",
+    "meta_premio_abierto": "Tu pase sale con {n, plural, one {# personaje} other {# personajes}}. Cada imán que sumes se une al desfile."
   },
   "logros": {
     "origen_completo": "Maestro {origen}",
@@ -283,49 +289,52 @@
   },
   "pase_final": {
     "eyebrow": "Guardián del pase",
-    "titulo": "Tu comparsa sale a la calle",
-    "intro": "Reuniste a los seis. Ahora el pase es tuyo: camina la calle y mira cómo cada uno se une a tu comparsa.",
-    "desliza": "Desliza para empezar",
+    "titulo": "¡Tu pase sale a las calles!",
+    "intro": "Camina el pase y mira cómo cada personaje de tu colección se suma a tu comparsa.",
+    "desliza": "Avanza con el scroll para caminar tu pase",
     "cargando": "Preparando el pase…",
     "avance": "Avance del pase",
     "saltar": "Ir a la plaza",
-    "se_une": "Se une a tu comparsa",
-    "en_el_pase": "En el pase",
+    "se_une": "¡Se suma a tu comparsa!",
+    "en_el_pase": "Ya viene",
     "ver_ficha": "Ver su ficha",
-    "cierre_titulo": "La comparsa está completa",
+    "cierre_titulo": "¡La comparsa está completa!",
     "cierre_texto": "Los {total} bailan contigo en la plaza.",
     "certificado": "Tu certificado de Guardián",
     "volver": "Volver a tu colección",
     "otra_vez": "Recorrer otra vez",
-    "bloqueado_titulo": "El pase final te espera",
-    "bloqueado_texto": "Es el premio de la colección completa. {n, plural, one {Te falta # personaje} other {Te faltan # personajes}} de {total}.",
-    "bloqueado_conseguir": "{n, plural, one {Conseguir el que falta} other {Conseguir los # que faltan}}",
+    "bloqueado_titulo": "Tu pase te espera",
+    "bloqueado_texto": "Con {min} imanes se abre tu pase, y sale a la calle con los que tengas. {n, plural, one {Te falta # imán} other {Te faltan # imanes}} para abrirlo.",
+    "bloqueado_conseguir": "Conseguir imanes",
     "elementos": {
       "chamiza": {
         "nombre": "Chamiza",
-        "texto": "La fogata de ramas secas que se enciende en las vísperas y abre la fiesta."
+        "texto": "¡Prendan la chamiza! La fogata de ramas secas se enciende en las vísperas y abre la fiesta."
       },
       "banda": {
         "nombre": "Banda de pueblo",
-        "texto": "Trompetas, bombo y platillos: marcan el paso de toda la comparsa."
+        "texto": "¡Ya viene la banda! Trompetas, bombo y platillos marcan el paso de toda la comparsa."
       },
       "prioste": {
         "nombre": "Prioste",
-        "texto": "Quien organiza y costea el pase. Comparte comida y bebida con todos."
+        "texto": "Él organiza y costea el pase, y comparte comida y bebida con todos. Sin prioste no hay pase."
       },
       "castillo": {
         "nombre": "Castillo de fuegos",
-        "texto": "La torre de carrizo con ruedas de pólvora que ilumina la noche de la fiesta."
+        "texto": "¡Ojo al castillo! Torre de carrizo con ruedas de pólvora que ilumina la noche de la fiesta."
       },
       "vaca-loca": {
         "nombre": "Vaca loca",
-        "texto": "Corre entre la gente con cohetes en los cuernos: el cierre más ruidoso del festejo."
+        "texto": "¡Cuidado, la vaca loca! Corre entre la gente con cohetes en los cuernos: el cierre más ruidoso."
       }
     },
     "sonido_on": "Sonido",
     "sonido_off": "Sin sonido",
     "sonido_encender": "Activar el sonido del pase",
-    "sonido_apagar": "Silenciar el pase"
+    "sonido_apagar": "Silenciar el pase",
+    "cierre_titulo_parcial": "¡Tu comparsa llegó a la plaza!",
+    "cierre_texto_parcial": "{total, plural, one {Baila contigo # personaje.} other {Bailan contigo los # que ya tienes.}} Cada imán que sumes se une al desfile.",
+    "sumar_imanes": "Sumar más imanes"
   },
   "login": {
     "eyebrow": "Tu colección",

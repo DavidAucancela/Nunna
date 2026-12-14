@@ -23,7 +23,7 @@ const VH_EXTRA = 160;
 
 interface Props {
   personajes: PersonajeDesfile[];
-  onCertificado: () => void;
+  onCertificado: (() => void) | null;
 }
 
 /**

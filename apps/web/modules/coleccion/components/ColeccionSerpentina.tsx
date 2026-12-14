@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { hrefContacto } from "@/lib/contacto/whatsapp";
+import { MIN_PASE_FINAL, PROXIMOS, TOTAL_COLECCION, porSerieYOrden } from "@/lib/series";
 import type { PersonajeLite } from "../types";
 
 export interface SerpentinaOrigen {
@@ -114,7 +115,7 @@ export function ColeccionSerpentina({
   const reducir = useReducedMotion();
   const formato = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" });
 
-  const porOrden = (a: PersonajeLite, b: PersonajeLite) => (a.tarjeta?.orden ?? 99) - (b.tarjeta?.orden ?? 99);
+  const porOrden = (a: PersonajeLite, b: PersonajeLite) => porSerieYOrden(a, b);
   const conmigo = personajes
     .filter((p) => guardados.has(p.slug))
     .sort((a, b) => {
@@ -125,7 +126,16 @@ export function ColeccionSerpentina({
   const libres = personajes.filter((p) => !guardados.has(p.slug)).sort(porOrden);
   const paradas = [...conmigo, ...libres];
   const n = conmigo.length;
-  const faltan = personajes.length - n;
+  const puedeEntrar = n >= MIN_PASE_FINAL;
+  // Los que ya tienen ficha y aún no están contigo (se pueden conseguir) vs. los que llegan pronto.
+  const faltan = libres.length;
+  // Tras las paradas con ficha vienen las "próximamente": ocupan su lugar en la comparsa aunque no se puedan conseguir.
+  const totalParadas = paradas.length + PROXIMOS.length;
+  // La comparsa completa (publicados + próximos) en el orden de las tarjetas, para la plaza.
+  const comparsa = [
+    ...personajes.map((p) => ({ clave: p.slug, serie: p.tarjeta?.serie ?? 1, orden: p.tarjeta?.orden ?? 99, p })),
+    ...PROXIMOS.map((x) => ({ clave: x.id, serie: x.serie, orden: x.orden, p: null })),
+  ].sort((a, b) => a.serie - b.serie || a.orden - b.orden);
 
   const aparece = (i: number) =>
     reducir
@@ -149,7 +159,7 @@ export function ColeccionSerpentina({
         >
           <span className="text-[10px] font-bold uppercase tracking-[0.22em]">{t("estandarte")}</span>
           <span className="font-serif text-4xl font-black leading-none">
-            {n}/{personajes.length}
+            {n}/{TOTAL_COLECCION}
           </span>
           <span className="text-[11px] font-semibold">
             {fullCollection ? t("comparsa_completa") : t("bailan_contigo")}
@@ -267,11 +277,41 @@ export function ColeccionSerpentina({
           );
         })}
 
+        {/* Los que llegan pronto: parada reservada, sin imán ni enlace todavía. */}
+        {PROXIMOS.map((x, k) => {
+          const i = paradas.length + k;
+          return (
+            <li key={x.id} className="flex flex-col">
+              <Conector i={i} hecho={false} />
+              <div className={`flex ${i % 2 === 0 ? "justify-start" : "justify-end"}`}>
+                <motion.div
+                  {...aparece(i)}
+                  className="flex w-[86%] items-center gap-3 rounded-[22px] border-[1.5px] border-dashed border-stone-700 bg-[#0F0D0C] px-4 py-4 sm:w-[58%] sm:gap-5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex h-14 w-14 flex-none items-center justify-center rounded-full border-2 border-dashed border-stone-600 font-serif text-2xl font-black text-stone-500 sm:h-16 sm:w-16"
+                  >
+                    ?
+                  </span>
+                  <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500">
+                      {t("parada_proximamente", { n: i + 1 })}
+                    </span>
+                    <h3 className="font-serif text-[19px] font-bold leading-tight text-stone-400 sm:text-2xl">{x.nombre}</h3>
+                    <p className="text-xs text-stone-500 sm:text-sm">{t("proximo_texto")}</p>
+                  </div>
+                </motion.div>
+              </div>
+            </li>
+          );
+        })}
+
         {/* Meta: la plaza — el gran final, centrado y destacado. */}
         <li className="flex flex-col">
-          <Conector i={paradas.length} hecho={fullCollection} alCentro />
+          <Conector i={totalParadas} hecho={fullCollection} alCentro />
           <motion.section
-            {...aparece(paradas.length)}
+            {...aparece(totalParadas)}
             aria-labelledby="meta-guardian"
             className={`relative mx-auto w-full max-w-2xl overflow-hidden rounded-[28px] border-2 px-5 pb-6 pt-7 text-center sm:px-10 sm:pb-8 sm:pt-9 ${
               fullCollection
@@ -296,14 +336,25 @@ export function ColeccionSerpentina({
               {tl("coleccion_completa")}
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-stone-300 sm:text-base">
-              {fullCollection ? t("meta_texto_completa") : t("meta_texto", { total: personajes.length })}
+              {fullCollection ? t("meta_texto_completa") : t("meta_texto", { total: TOTAL_COLECCION, min: MIN_PASE_FINAL })}
             </p>
 
             {/* La comparsa completa: los que bailan contigo y los puestos libres. */}
             <ul className="mx-auto mt-6 grid max-w-lg grid-cols-6 items-end gap-1 sm:gap-2" aria-label={t("meta_comparsa")}>
-              {[...personajes]
-                .sort((a, b) => (a.tarjeta?.orden ?? 99) - (b.tarjeta?.orden ?? 99))
-                .map((p) => {
+              {comparsa.map(({ clave, p }) => {
+                  if (!p) {
+                    const x = PROXIMOS.find((q) => q.id === clave)!;
+                    return (
+                      <li key={clave} className="flex h-16 items-end justify-center sm:h-24" title={`${x.nombre} · ${t("proximamente")}`}>
+                        <span
+                          aria-hidden="true"
+                          className="mb-2 flex h-9 w-9 items-center justify-center rounded-full border border-dashed border-stone-600 font-serif text-sm font-black text-stone-500 sm:h-11 sm:w-11"
+                        >
+                          ?
+                        </span>
+                      </li>
+                    );
+                  }
                   const tiene = guardados.has(p.slug);
                   const img = p.imagenIman ?? p.imagenPortada;
                   return (
@@ -325,18 +376,28 @@ export function ColeccionSerpentina({
                 })}
             </ul>
             <div className="mx-auto mt-3 h-1.5 max-w-lg overflow-hidden rounded-full bg-stone-800">
-              <div className="h-full rounded-full bg-acento-dorado" style={{ width: `${(n / personajes.length) * 100}%` }} />
+              <div className="h-full rounded-full bg-acento-dorado" style={{ width: `${(n / TOTAL_COLECCION) * 100}%` }} />
             </div>
-            <p className="mt-2 text-xs text-stone-400">{t("meta_progreso", { n, total: personajes.length })}</p>
+            <p className="mt-2 text-xs text-stone-400">{t("meta_progreso", { n, total: TOTAL_COLECCION })}</p>
 
-            {fullCollection ? (
-              <div className="mt-6 flex flex-wrap justify-center gap-2">
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              {puedeEntrar ? (
                 <Link
                   href="/mis-personajes/pase-final"
                   className="inline-flex h-11 items-center rounded-full bg-acento-dorado px-5 text-sm font-semibold text-fondo-oscuro"
                 >
                   {t("ver_recorrido")}
                 </Link>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex h-11 cursor-not-allowed items-center gap-2 rounded-full border border-borde-sutil px-5 text-sm font-semibold text-stone-500"
+                >
+                  <Candado />
+                  {t("ver_recorrido")}
+                </span>
+              )}
+              {fullCollection && (
                 <button
                   type="button"
                   onClick={onCertificadoColeccion}
@@ -344,21 +405,29 @@ export function ColeccionSerpentina({
                 >
                   {t("cert_guardian_boton")}
                 </button>
-              </div>
-            ) : (
+              )}
+            </div>
+            {!fullCollection && (
               <>
                 <p className="mx-auto mt-5 flex max-w-md items-center justify-center gap-2 rounded-full border border-borde-sutil px-4 py-2 text-xs text-stone-300 sm:text-sm">
-                  <Candado />
-                  {t("meta_premio")}
+                  {!puedeEntrar && <Candado />}
+                  {puedeEntrar
+                    ? t("meta_premio_abierto", { n })
+                    : t("meta_premio_bloqueado", { min: MIN_PASE_FINAL, n: MIN_PASE_FINAL - n })}
                 </p>
-                <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  <Link
-                    href={{ pathname: "/personajes", query: { personajes: libres.map((p) => p.slug).join(",") } }}
-                    className="inline-flex h-11 items-center rounded-full bg-acento-dorado px-5 text-sm font-semibold text-fondo-oscuro"
-                  >
-                    {t("meta_conseguir", { n: faltan })}
-                  </Link>
-                </div>
+                {PROXIMOS.length > 0 && (
+                  <p className="mx-auto mt-3 max-w-md text-xs text-stone-500">{t("meta_proximos", { n: PROXIMOS.length })}</p>
+                )}
+                {faltan > 0 && (
+                  <div className="mt-5 flex flex-wrap justify-center gap-2">
+                    <Link
+                      href={{ pathname: "/personajes", query: { personajes: libres.map((p) => p.slug).join(",") } }}
+                      className="inline-flex h-11 items-center rounded-full border border-acento-dorado/60 px-5 text-sm font-semibold text-acento-dorado"
+                    >
+                      {t("meta_conseguir", { n: faltan })}
+                    </Link>
+                  </div>
+                )}
               </>
             )}
           </motion.section>

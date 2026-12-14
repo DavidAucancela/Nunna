@@ -78,8 +78,10 @@ const ENTRADA_ELEMENTO: Record<ElementoPaseId, EntradaActor> = {
 
 /**
  * Orden del desfile: abren la chamiza y la banda; los personajes salen de a dos, separados por
- * el prioste y el castillo; cierra la vaca loca. Con un número de personajes distinto de 6 el
- * guion se adapta (los elementos intermedios que sobren se omiten).
+ * el prioste y el castillo; cierra la vaca loca. El guion se adapta al número de personajes (la
+ * colección completa son 12): los dos elementos intermedios se reparten a lo largo del desfile
+ * —con 6 personajes van tras la 1.ª y la 2.ª tanda, igual que siempre— y, con muy pocos, el
+ * que no cabe se omite.
  */
 export function armarDesfile(personajes: PersonajeDesfile[]): ActorDesfile[] {
   type Paso = { tipo: "elemento"; id: ElementoPaseId } | { tipo: "personaje"; personaje: PersonajeDesfile };
@@ -88,12 +90,17 @@ export function armarDesfile(personajes: PersonajeDesfile[]): ActorDesfile[] {
     { tipo: "elemento", id: "banda" },
   ];
   const intermedios: ElementoPaseId[] = ["prioste", "castillo"];
-  for (let i = 0; i < personajes.length; i += 2) {
-    if (i > 0) {
-      const el = intermedios[i / 2 - 1];
-      if (el) pasos.push({ tipo: "elemento", id: el });
-    }
-    for (const p of personajes.slice(i, i + 2)) pasos.push({ tipo: "personaje", personaje: p });
+  const tandas = Math.ceil(personajes.length / 2);
+  // Antes de qué tanda (1…tandas-1) entra cada elemento intermedio.
+  const antesDe = new Map<number, ElementoPaseId>();
+  intermedios.forEach((el, k) => {
+    const t = Math.ceil(((k + 1) * tandas) / (intermedios.length + 1));
+    if (t >= 1 && t < tandas && !antesDe.has(t)) antesDe.set(t, el);
+  });
+  for (let t = 0; t < tandas; t++) {
+    const el = antesDe.get(t);
+    if (el) pasos.push({ tipo: "elemento", id: el });
+    for (const p of personajes.slice(t * 2, t * 2 + 2)) pasos.push({ tipo: "personaje", personaje: p });
   }
   pasos.push({ tipo: "elemento", id: "vaca-loca" });
 

@@ -14,7 +14,7 @@ import {
   type PointsMaterial,
 } from "three";
 import { aLado, centro, giroHacia, giroHaciaLaCalle } from "@/lib/pase-final/camino";
-import { ALTO_FAROL, ALTO_PENDON, ALTURA_LINTERNA, PROVINCIAS_PENDON, adoquin, azar, baranda, capilla, cordillera, fachada, farol, iglesia, pendon, tienda, toldoRayado, type Fachada } from "../papel";
+import { ALTO_FAROL, ALTURA_LINTERNA, adoquin, azar, baranda, capilla, cordillera, fachada, farol, iglesia, tienda, toldoRayado, type Fachada } from "../papel";
 import { aTextura, texturaResplandor } from "../texturas";
 import { Balconeros } from "./Balconeros";
 import { Banderas, type BanderaPos } from "./Banderas";
@@ -421,48 +421,6 @@ const FAROL_LATERAL = 4.75;
  * resplandor en la linterna y un charco de luz cálida en el suelo. Miran hacia donde viene la
  * cámara (de frente al caminar, como recortes de un teatrino).
  */
-/** Pendones de las provincias colgados de los faroles: cada uno con su emblema y el nombre. */
-function Pendones({ plaza }: Props) {
-  const arte = useMemo(
-    () =>
-      PROVINCIAS_PENDON.map((p) => {
-        const rec = pendon(p);
-        return { frente: textura(rec.frente), dorso: textura(rec.dorso), aspecto: rec.aspecto };
-      }),
-    []
-  );
-  const lista = useMemo(() => {
-    const l: { x: number; z: number; giro: number; k: number }[] = [];
-    let k = 0;
-    for (let s = 6; s < plaza - 8; s += FAROL_CADA, k++) {
-      const lado = k % 2 === 0 ? 1 : -1;
-      const [x, z] = aLado(s, lado * (FAROL_LATERAL - 0.45));
-      l.push({ x, z, giro: giroHaciaLaCalle(s, lado), k });
-    }
-    return l;
-  }, [plaza]);
-  const ancho = (a: number) => ALTO_PENDON * a;
-  return (
-    <group>
-      {lista.map((p) => {
-        const a = arte[p.k % arte.length]!;
-        return (
-          <group key={p.k} position={[p.x, ALTO_PENDON / 2 + 1.1, p.z]} rotation={[0, p.giro, 0]}>
-            <mesh>
-              <planeGeometry args={[ancho(a.aspecto), ALTO_PENDON]} />
-              <meshBasicMaterial map={a.frente} alphaTest={0.5} />
-            </mesh>
-            <mesh position={[0, 0, -0.01]} rotation={[0, Math.PI, 0]}>
-              <planeGeometry args={[ancho(a.aspecto), ALTO_PENDON]} />
-              <meshBasicMaterial map={a.dorso} alphaTest={0.5} />
-            </mesh>
-          </group>
-        );
-      })}
-    </group>
-  );
-}
-
 function Faroles({ plaza }: Props) {
   const postes = useRef<InstancedMesh>(null);
   const charcos = useRef<InstancedMesh>(null);

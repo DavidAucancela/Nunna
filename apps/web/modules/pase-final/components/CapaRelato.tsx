@@ -13,7 +13,7 @@ interface Props {
   sonido: { activo: boolean; alternar: () => void };
   /** Mueve el scroll a un progreso del recorrido (0..1). */
   irA: (p: number) => void;
-  onCertificado: () => void;
+  onCertificado: (() => void) | null;
 }
 
 function IconoSonido({ activo }: { activo: boolean }) {
@@ -34,7 +34,7 @@ function Velo() {
   return (
     <span
       aria-hidden="true"
-      className="absolute inset-0 -z-10 scale-x-125 rounded-full bg-[radial-gradient(closest-side,rgba(15,10,20,0.72),rgba(15,10,20,0))]"
+      className="absolute inset-0 -z-10 scale-x-125 rounded-full bg-[radial-gradient(closest-side,rgba(15,10,20,0.88),rgba(15,10,20,0))]"
     />
   );
 }
@@ -137,11 +137,13 @@ export function CapaRelato({ actores, irA, onCertificado, sonido }: Props) {
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#F0D98A] drop-shadow">
                 {t("eyebrow")}
               </p>
-              <h1 className="mt-2 font-serif text-4xl font-bold leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:text-5xl">
+              <h1 className="mt-2 font-[family-name:var(--font-rotulo)] font-normal text-4xl leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:text-5xl">
                 {t("titulo")}
               </h1>
-              <p className="mx-auto mt-3 max-w-sm text-sm text-white/85 drop-shadow sm:text-base">{t("intro")}</p>
-              <p className="mt-8 flex flex-col items-center gap-1 text-xs uppercase tracking-[0.2em] text-white/75">
+              <p className="mx-auto mt-3 max-w-sm text-base font-medium leading-snug text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.95),0_0_18px_rgba(0,0,0,0.85)] sm:text-lg">
+                {t("intro")}
+              </p>
+              <p className="mx-auto mt-7 flex w-fit flex-col items-center gap-0.5 rounded-full border border-[#F0D98A]/50 bg-black/55 px-5 py-2 text-sm font-semibold text-[#F0D98A] backdrop-blur-sm">
                 {t("desliza")}
                 <motion.span
                   aria-hidden="true"
@@ -168,20 +170,31 @@ export function CapaRelato({ actores, irA, onCertificado, sonido }: Props) {
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#F0D98A] drop-shadow">
                 {t("eyebrow")}
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-bold leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:text-5xl">
-                {t("cierre_titulo")}
+              <h2 className="mt-2 font-[family-name:var(--font-rotulo)] font-normal text-3xl leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:text-5xl">
+                {onCertificado ? t("cierre_titulo") : t("cierre_titulo_parcial")}
               </h2>
-              <p className="mx-auto mt-2 max-w-sm text-sm text-white/85 drop-shadow sm:text-base">
-                {t("cierre_texto", { total: actores.filter((a) => a.tipo === "personaje").length })}
+              <p className="mx-auto mt-2 max-w-sm text-sm text-white/90 drop-shadow sm:text-base">
+                {onCertificado
+                  ? t("cierre_texto", { total: actores.filter((a) => a.tipo === "personaje").length })
+                  : t("cierre_texto_parcial", { total: actores.filter((a) => a.tipo === "personaje").length })}
               </p>
               <div className="pointer-events-auto mt-5 flex flex-wrap justify-center gap-2">
-                <button
-                  type="button"
-                  onClick={onCertificado}
-                  className="inline-flex h-11 items-center rounded-full bg-acento-dorado px-5 text-sm font-semibold text-fondo-oscuro shadow-lg"
-                >
-                  {t("certificado")}
-                </button>
+                {onCertificado ? (
+                  <button
+                    type="button"
+                    onClick={onCertificado}
+                    className="inline-flex h-11 items-center rounded-full bg-acento-dorado px-5 text-sm font-semibold text-fondo-oscuro shadow-lg"
+                  >
+                    {t("certificado")}
+                  </button>
+                ) : (
+                  <Link
+                    href={{ pathname: "/personajes", query: { comprar: "1" } }}
+                    className="inline-flex h-11 items-center rounded-full bg-acento-dorado px-5 text-sm font-semibold text-fondo-oscuro shadow-lg"
+                  >
+                    {t("sumar_imanes")}
+                  </Link>
+                )}
                 <Link
                   href="/mis-personajes"
                   className="inline-flex h-11 items-center rounded-full border border-white/40 bg-black/30 px-5 text-sm font-semibold text-white backdrop-blur"
@@ -221,7 +234,7 @@ export function CapaRelato({ actores, irA, onCertificado, sonido }: Props) {
                     {actor.tipo === "personaje" ? t("se_une") : t("en_el_pase")}
                   </p>
                   <h3
-                    className="mx-auto mt-2 inline-block rounded-md px-4 py-1 font-serif text-xl font-bold leading-tight shadow-[0_2px_0_rgba(0,0,0,0.35)] sm:text-2xl"
+                    className="mx-auto mt-2 inline-block rounded-md px-4 py-1 font-[family-name:var(--font-rotulo)] font-normal text-xl leading-tight shadow-[0_2px_0_rgba(0,0,0,0.35)] sm:text-2xl"
                     style={{
                       background: TARJETA.placa,
                       color: actor.tipo === "personaje" ? actor.personaje.color : TARJETA.fondo,

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { AnimatePresence } from "framer-motion";
 import type { Origen } from "@/lib/origen-styles";
 import { useColeccion } from "@/components/auth/ColeccionProvider";
+import { TAMANO_SERIE, TOTAL_COLECCION, serieDe } from "@/lib/series";
 import { ColeccionSerpentina } from "./ColeccionSerpentina";
 import { CertificadoColeccion, type CertificadoLogro } from "./CertificadoColeccion";
 import { useFechasColeccion } from "../useFechasColeccion";
@@ -22,7 +23,8 @@ export function ColeccionClient({ personajes }: { personajes: PersonajeLite[] })
   const fechas = useFechasColeccion();
   const [certificado, setCertificado] = useState<CertificadoLogro | null>(null);
 
-  const total = personajes.length;
+  // La colección completa son las dos series (12), aunque todavía no estén publicados todos.
+  const total = TOTAL_COLECCION;
   const guardados = new Set(personajes.filter((p) => has(p.slug)).map((p) => p.slug));
   const unlockedCount = guardados.size;
 
@@ -32,7 +34,7 @@ export function ColeccionClient({ personajes }: { personajes: PersonajeLite[] })
     const got = grupo.filter((p) => has(p.slug)).length;
     return { origen: o, total: grupo.length, got, earned: got === grupo.length };
   });
-  const fullCollection = unlockedCount === total && total > 0;
+  const fullCollection = unlockedCount === total;
 
   // Evita parpadeo: hasta resolver, no afirmamos "vacío".
   const empty = ready && unlockedCount === 0;
@@ -57,7 +59,9 @@ export function ColeccionClient({ personajes }: { personajes: PersonajeLite[] })
       descripcion: tg("certificado_descripcion", { nombre: p.nombre }),
       personajes: [paraCertificado(p)],
       fecha: fechas.get(p.slug) ?? null,
-      numero: p.tarjeta?.orden ? t("cert_numero", { n: p.tarjeta.orden, total }) : null,
+      numero: p.tarjeta?.orden
+        ? t("cert_numero", { n: (serieDe(p.tarjeta) - 1) * TAMANO_SERIE + p.tarjeta.orden, total })
+        : null,
       leyenda: p.leyenda ?? null,
     });
   }

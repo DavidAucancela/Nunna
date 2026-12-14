@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence } from "framer-motion";
 import { Link } from "@/i18n/navigation";
+import { MIN_PASE_FINAL, TOTAL_COLECCION } from "@/lib/series";
 import { useColeccion } from "@/components/auth/ColeccionProvider";
 import { certificadoGuardian, porOrdenDeTarjeta } from "@/modules/coleccion/certificado-datos";
 import { CertificadoColeccion, type CertificadoLogro } from "@/modules/coleccion/components/CertificadoColeccion";
@@ -23,9 +24,13 @@ export function PaseFinalCliente({ personajes }: { personajes: PersonajeLite[] }
   const fechas = useFechasColeccion();
   const [certificado, setCertificado] = useState<CertificadoLogro | null>(null);
 
+  // Sale a la calle quien tengas guardado (sin Supabase, en desarrollo, todos).
+  const guardados = useMemo(() => (authActiva ? personajes.filter((p) => has(p.slug)) : personajes), [authActiva, personajes, has]);
+  const completa = guardados.length >= personajes.length && personajes.length >= TOTAL_COLECCION;
+
   const desfile = useMemo<PersonajeDesfile[]>(
     () =>
-      porOrdenDeTarjeta(personajes).flatMap((p) => {
+      porOrdenDeTarjeta(guardados).flatMap((p) => {
         const imagen = p.imagenIman ?? p.imagenPortada;
         if (!imagen) return [];
         return [
@@ -39,7 +44,7 @@ export function PaseFinalCliente({ personajes }: { personajes: PersonajeLite[] }
           },
         ];
       }),
-    [personajes]
+    [guardados]
   );
 
   if (authActiva && !ready) {
@@ -50,21 +55,22 @@ export function PaseFinalCliente({ personajes }: { personajes: PersonajeLite[] }
     );
   }
 
-  const faltan = authActiva ? personajes.filter((p) => !has(p.slug)) : [];
-  if (faltan.length > 0) {
+  // El pase final se abre con MIN_PASE_FINAL imanes y sale con los que tengas; con todos, completo.
+  if (guardados.length < MIN_PASE_FINAL) {
+    const faltan = personajes.filter((p) => !has(p.slug));
     return (
       <section className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center px-6 text-center">
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-acento-dorado">{t("eyebrow")}</p>
-        <h1 className="mt-2 font-serif text-3xl font-bold text-texto-claro sm:text-4xl">{t("bloqueado_titulo")}</h1>
+        <h1 className="mt-2 font-[family-name:var(--font-rotulo)] font-normal text-3xl text-texto-claro sm:text-4xl">{t("bloqueado_titulo")}</h1>
         <p className="mt-3 text-sm text-stone-400 sm:text-base">
-          {t("bloqueado_texto", { n: faltan.length, total: personajes.length })}
+          {t("bloqueado_texto", { n: MIN_PASE_FINAL - guardados.length, min: MIN_PASE_FINAL })}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Link
             href={{ pathname: "/personajes", query: { personajes: faltan.map((p) => p.slug).join(",") } }}
             className="inline-flex h-11 items-center rounded-full bg-acento-dorado px-5 text-sm font-semibold text-fondo-oscuro"
           >
-            {t("bloqueado_conseguir", { n: faltan.length })}
+            {t("bloqueado_conseguir")}
           </Link>
           <Link
             href="/mis-personajes"
@@ -81,13 +87,16 @@ export function PaseFinalCliente({ personajes }: { personajes: PersonajeLite[] }
     <>
       <PaseFinalExperiencia
         personajes={desfile}
-        onCertificado={() =>
+        onCertificado={
+          completa
+            ? () =>
           setCertificado(
             certificadoGuardian(personajes, fechas, {
               titulo: tl("coleccion_completa"),
-              descripcion: tl("coleccion_completa_desc", { total: personajes.length }),
+              descripcion: tl("coleccion_completa_desc", { total: TOTAL_COLECCION }),
             })
           )
+            : null
         }
       />
       <AnimatePresence>

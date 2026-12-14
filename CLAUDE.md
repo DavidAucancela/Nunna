@@ -13,6 +13,9 @@ Autor: Jonathan David Aucancela Maguana.
 en una placa; reverso: la colección de los 6 (círculos de línea, el del personaje iluminado) + `NUNNA-ECU.COM` +
 QR + lema **"Escanea, descubre y colecciona"**. Los nombres impresos son "Diablo Huma" (Aya Uma), "Diablo de lata"
 y "Danzante" — la web los muestra igual (ver "Nombres alineados con la tarjeta" en decisiones técnicas).
+**Una colección de 12 en 2 tarjetas impresas de 6 círculos (2026-12-11; la web no las separa en "series")** — Serie I (los 6 de la
+tarjeta V2 ya impresa) y Serie II (Mama Negra, Curiquingue, Sacha Runa, Rey Moro, Capitán y Ángel de la Estrella —
+los 12 están publicados desde 2026-12-12, los 6 de la Serie II con material temporal). Precios: $4 · 3×$10 · 6×$20 · colección completa (12) $40. Ver "Series de la colección".
 **QR en la tarjeta** → dirige a `/es/personajes/[slug]?origen=qr` (ficha completa del personaje; un QR único por personaje, sin código)
 **La ficha del personaje es el producto digital** — justifica la compra.
 
@@ -767,7 +770,8 @@ Modo oscuro por defecto.
 - **Higiene de ramas**: el remoto acumula ~18 ramas ya mergeadas (`feat/selector-pases-recorrido`,
   `feat/pase-inmersivo-ficha`, `refactor/qr-unico-ficha-abierta`, …). Borrarlas cuando el autor lo
   confirme.
-- Añadir `imagenBanner` y fotos a los 5 personajes sin imagen (Curiquingue, Sacha Runa, Rey Moro, Capitán, Ángel)
+- Fotos propias para la Serie II: banner y galería de Mama Negra, Curiquingue y Sacha Runa (sin fotos), y fotos con
+  licencia para Rey Moro, Capitán y Ángel de la Estrella (hoy temporales); redibujar los íconos de línea de los 6
 - Fotografías reales "En el pase" (`titulo: "en-pase"`) y del imán físico (`titulo: "proceso"`) para la galería
 - **Recorrido — datos reales** de Mercado Santa Rosa y Niño Rey de la Paz: coords ancla exactas, personajes que
   desfilan, fotos propias. Tras editar coords en `recorrido.json`: `node scripts/build-route.mjs`
@@ -1246,16 +1250,58 @@ quichua como opción de UI** y la **feature de glosario** por completo.
 - **No reintroducir** un botón ni ruta de búsqueda. Si en el futuro se quiere buscar, replantear desde cero.
 - Supabase/pgvector quedan sin uso real; si no aparece otro caso de Fase 3 que los necesite, considerar retirarlos.
 
+### Series de la colección — 2 tarjetas de 6, 12 en total ★ (2026-12-11)
+Decisión del autor: en vez de ampliar la tarjeta V2, la Serie II lleva **su propia tarjeta de 6 círculos**; la V2 no se
+toca. `apps/web/lib/series.ts` concentra el modelo: `SERIES`, `TAMANO_SERIE` (6), `TOTAL_COLECCION` (12),
+`serieDe()`, `porSerieYOrden()`, `agruparPorSerie()` y `PROXIMOS` (los que tienen lugar pero no ficha).
+- **Datos:** `tarjeta.serie` opcional (falta = Serie I) y `tarjeta.orden` 1–6 **dentro de su serie** (test: `serie+orden`
+  único; los `PROXIMOS` ocupan los lugares libres y no pueden estar también publicados). Al publicar un próximo:
+  borrarlo de `PROXIMOS` y usar su mismo `orden`.
+- **Reverso** (`TarjetaReverso`): solo los círculos de la serie del personaje; los que faltan salen como `CirculoProximo`
+  (borde punteado, "?"). "Cómo funciona" (`ProductoSection`) muestra solo la Serie I.
+- **En la web es UNA sola colección** (decisión del autor, 2026-12-11: no se muestra "Serie I/II"). `/personajes`
+  (`PersonajesColeccion`) lista los publicados en el orden de las tarjetas + los próximos como círculos "Pronto" no
+  interactivos, con un solo botón "Elegir los N · $X" en modo compra. `tarjeta.serie` queda solo como dato interno de
+  qué tarjeta impresa lleva a cada personaje. El "Completar los 6" del resumen suma los que falten hasta 6.
+- **Precios** (`lib/contacto`): la promo 6×$20 se llama ahora "promo"; **12 = "colección completa 12 × $40"** (dos
+  packs). Texto de WhatsApp en `lineaPrecio`.
+- **`/mis-personajes`:** total 12, estandarte "n/12", paradas "próximamente" bloqueadas tras las publicadas, certificado
+  "Nº n de 12" (`(serie-1)·6 + orden`). Los logros por **origen** siguen calculados sobre los publicados (al entrar
+  personajes nuevos de un origen, quien lo tenía completo lo pierde hasta completarlos).
+- **Pase final:** se abre con los 12; el desfile reparte prioste/castillo según el número de figuras y la plaza pone
+  más de 7 figuras en dos filas. **La ficha** limita el cross-sell a 6 lomos (misma serie primero) y `PersonajesLibro`
+  encoge los lomos cerrados para que quepan.
+- Sin fotos de pase: la galería muestra "llegan pronto" y los beats usan el placeholder por origen (no repiten la
+  portada recortada).
+- ⚠ **En esta máquina `jsdom`, `eslint` y `next lint` se cuelgan** (archivos de `node_modules` evictados por iCloud, ver
+  "Entorno de desarrollo"): los tests puros corren con `vitest run --environment=node`; los de `jsdom` (`qr-origen`,
+  `ColeccionProvider`, `GuardarPersonaje`) y el lint hay que correrlos tras reinstalar `node_modules`.
+
 ### El pase final — premio de la colección completa ★★ (2026-12-10)
 Decisión del autor (2026-12-10): **opción B, "diorama de papel"**, apuntando a reemplazar cada pieza por su modelo
 3D cuando exista (`docs/PLAN-RECORRIDO-3D.md`). Reemplaza al recorrido 3D de un pase real que vivía al pie de
 `/mis-personajes` (`PaseCamera*`, `lib/pase-camera/` — borrados; recuperables con git).
 - **Ruta propia** `/mis-personajes/pase-final` (en: `/my-characters/final-pase`), `noindex`, sin footer. Se entra
-  desde la plaza de la serpentina. Puerta: con Supabase activo hay que tener los 6 guardados (si no, "Te faltan n");
-  sin Supabase (dev) queda abierta.
+  desde la plaza de la serpentina (el botón "Entrar a tu pase" del Guardián del pase).
+- **Se abre con 3 imanes y crece con la colección** (decisión del autor, 2026-12-13; `MIN_PASE_FINAL` en `lib/series.ts`):
+  con Supabase activo, con menos de 3 guardados la puerta dice "Tu pase te espera" + cuántos faltan; con 3 o más el
+  desfile sale **solo con los guardados** (en orden de tarjeta) y los elementos se acomodan al número (`armarDesfile`).
+  El certificado de Guardián y "La comparsa está completa" solo con la colección completa (los 12); con menos, el
+  cierre dice "Tu comparsa llegó a la plaza" y ofrece "Sumar más imanes" (`/personajes?comprar=1`). En la serpentina el
+  botón sale apagado con candado hasta tener 3. Sin Supabase (dev) queda abierto con todos los publicados.
 - **Un pase general, no uno real:** calle genérica que ondula hacia -Z (`lib/pase-final/camino.ts`, funciones
   puras por metros `s`), casas coloniales de papel a los dos lados (dos filas → profundidad de diorama),
-  banderines, público en las aceras, plaza con iglesia y la cordillera con el Chimborazo al fondo.
+  banderines tricolor, público en las aceras, plaza con iglesia y la cordillera con el Chimborazo al fondo.
+- **Calle con volumen y cultura** (2026-12-11/13): las casas son volúmenes (paredes laterales, aleros, balcones,
+  toldos), con **tiendas**, **capilla** e **iglesia** mezcladas; **puestos de venta** cada ~8 m (`Puestos.tsx`,
+  `lib/pase-final/puestos.ts`: canelazo, borrachitos, helados de paila, colada con guaguas de pan, cuy, hornado,
+  morocho); friso y banderines con los colores de Ecuador; **banderas** de la nacional en balcones (70 %), en asta sobre
+  tejados y en la mano de niños y algunos adultos (`Banderas.tsx`, tela que ondea). Los pendones de provincias se
+  probaron y **se retiraron** (decisión del autor; recuperables en el commit `adce676`).
+- **Público vivo** (`Publico.tsx`, 32 variantes dibujadas con el mismo estilo — nada de fotos recortadas, el autor pidió un
+  solo estilo de dibujo): tres filas por acera, corro de dos anillos en la plaza, saltan más (y se bambolean) cuando la
+  cámara pasa cerca, ~16 personas cruzan la calle de una acera a la otra y hay gente asomada a los balcones
+  (`Balconeros.tsx`). ~400–500 recortes en escena: medir FPS en gama media.
 - **Guion** (`armarDesfile`): chamiza → banda → 2 personajes → prioste → 2 → castillo → 2 → vaca loca → plaza.
   Personajes en orden de tarjeta. Los 6 están (el recorrido viejo solo tenía 4).
 - **Todo depende de la distancia figura–cámara** (reversible al volver el scroll): aparece con su entrada
@@ -1268,7 +1314,11 @@ Decisión del autor (2026-12-10): **opción B, "diorama de papel"**, apuntando a
 - **Cámara** (`CamaraPase`, rehecha el 2026-12-10 porque "pateaba"): scroll normal de la página (pista alta +
   `sticky`). La posición sigue una curva cúbica monótona por los nudos (`sEnProgreso`, sin frenar a cero en cada
   nudo) y la cámara camina hacia ella con **amortiguado crítico + velocidad máxima** (`lib/pase-final/suavizado.ts`:
-  7 m/s, más rápido solo si el destino queda a >20 m): un salto de scroll nunca la teletransporta. La mirada
+  8 m/s, más rápido solo si el destino queda a >20 m): un salto de scroll nunca la teletransporta.
+  **Frenado de llegada** (2026-12-13): la velocidad máxima baja a ~1 m/s a 8 m de cada parada (`ZONA_FRENADO`,
+  `VEL_EN_PARADA`) y la curva del scroll tiene tres nudos por parada (`FRENADA`) con pendientes de media armónica,
+  así llega despacio, casi no se mueve mientras se ve la figura y arranca de a poco. (Primero solo se cambió la
+  tabla del scroll y no se notó: la cámara ignoraba la tabla porque caminaba a velocidad fija.) La mirada
   (yaw/pitch) también va amortiguada y se gira hacia **todas** las figuras cercanas ponderadas por su protagonismo
   (no salta de una a otra); el campo de visión se cierra un poco al mirar a una figura; el balanceo de pasos
   depende de la velocidad (quieta no se mueve). Estado compartido fuera de React (`lib/pase-final/progreso.ts`);
@@ -1282,18 +1332,25 @@ Decisión del autor (2026-12-10): **opción B, "diorama de papel"**, apuntando a
   del cartón asomando abajo a la derecha. Atardecer con estrellas y luna (`Firmamento`, pegado a la cámara),
   faroles coloniales encendidos cada 12 m con resplandor y charco de luz, viñeta en los bordes. El personaje que
   baila delante lleva un **halo de contraluz del color de su tarjeta** + charco de luz (`Halo`), también en la
-  plaza. La tarjeta de la figura activa imita la tarjeta impresa (café, doble filete, placa crema).
+  plaza. La tarjeta de la figura activa imita la tarjeta impresa (café, doble filete, placa crema) y su opacidad
+  sigue la **distancia real de la cámara** (`opacidadTarjeta`/`tarjetaActiva`): aparece cuando la figura está entera
+  y se apaga gradual al seguir. Títulos y nombres en **Caprasimo** (`--font-rotulo`, solo en esta ruta); textos de
+  recorrido con voz de narrador de fiesta, botones y cierre cálidos.
 - **Arte**: las figuras son la imagen con transparencia del personaje (`imagenIman ?? imagenPortada`) convertida
   en recorte de papel (borde crema + dorso de cartón, `recortePapel`). Casas, gente, elementos del pase, adoquín,
   cielo y montañas se **dibujan en canvas** (`modules/pase-final/papel.ts`) — provisionales, sin assets nuevos.
 - **Modelos 3D**: `ActorDesfile.modelo` (ruta a un `.glb`, 1 u = 1 m, pies en y=0). Si está, `Figura` carga el
   modelo con la misma animación; si falta, dibuja el recorte. Se reemplaza pieza por pieza.
 - **Sin WebGL o con movimiento reducido** → `PaseFinalSinWebgl` (procesión de tarjetas + mismo cierre).
-- **Cierre**: los 6 se levantan uno tras otro en arco en la plaza, confeti, "La comparsa está completa" +
-  certificado de Guardián (mismo `CertificadoColeccion`; datos en `modules/coleccion/certificado-datos.ts`,
+- **Cierre**: los guardados se levantan uno tras otro en la plaza (arco; dos filas si son más de 7), confeti,
+  "La comparsa está completa" + certificado de Guardián (solo con los 12) (mismo `CertificadoColeccion`; datos en `modules/coleccion/certificado-datos.ts`,
   compartidos con `/mis-personajes`).
-- Pendiente: probar en teléfono real (iOS Safari: freno del scroll con momentum, audio) y medir FPS en un Android
-  de gama media; ilustraciones propias de los elementos del pase (o sus modelos); el imán del Danzante es de 250 px.
+- **Pendiente:** probar en teléfono real (iOS Safari: freno del scroll con momentum, audio) y medir FPS en un Android
+  de gama media; **sonido real** (reemplazar la banda sintetizada por grabaciones con licencia libre: hay que elegir y
+  aprobar cada archivo antes de descargarlo); **elementos reales** (castillo, vaca loca, prioste, chamiza, banda): el
+  autor subirá fotos de guía a `public/personajes/otros/` y se rehacen como miniaturas fotografiadas o modelos `.glb`;
+  la gente se aparta al pasar la vaca loca; emblemas dibujados de memoria (revisar si vuelven los pendones); probar el
+  pase con 3, 4 y 5 imanes en una cuenta real.
 
 ### /mis-personajes — la comparsa en serpentina ★ (2026-10-29)
 Elegida por el autor entre varias rondas de diseño (lienzo "Mis personajes": https://claude.ai/artifact/UaQL4E49x6kw9FR1WhyZ15,
@@ -1553,6 +1610,24 @@ mapas independientes:
 | diablos-de-lata | Diablo de lata | mestizo | ✅ | ✅ | ✅ | ✅ |
 | cucurucho | Cucurucho | colonial | ✅ | ✅ | ✅ | ✅ |
 | danzante-yaruquies | Danzante | mixto | ✅ | ✅ | ✅ | ✅ |
+| mama-negra-latacunga | Mama Negra | mestizo | ✅ | — | ✅ | ✅ |
+| curiquingue | Curiquingue | prehispanico | ✅ | — | ✅ | ✅ |
+| sacha-runa | Sacha Runa | prehispanico | ✅ | — | ✅ | ✅ |
+| rey-moro | Rey Moro | mixto | ✅ | ✅ (foto temporal) | ✅ | ✅ |
+| capitan | Capitán | colonial | ✅ | ✅ (foto temporal) | ✅ | ✅ |
+| angel-de-la-estrella | Ángel de la Estrella | colonial | ✅ | ✅ (foto temporal) | ✅ | ✅ |
+
+> **Serie II** (2026-12-11/12, rama `feat/serie-ii-personajes`): las 6 fichas llevan **arte temporal** (figura recortada
+> como hero; íconos de línea de la tarjeta generados por detección de bordes — redibujar). El `secreto` de cada una
+> cita la fuente, no un artesano. Cruces: Mama Negra ↔ pase `mama-negra-latacunga` (y sus waypoints demo de Ángel y Rey
+> Moro en `recorrido.json`), Curiquingue ↔ `instituto-tecnologico-riobamba`; Sacha Runa aún sin pase. Plan y fuentes:
+> `docs/PLAN-MAMA-NEGRA-SACHA-CURIQUINGUE.md`.
+> **Rey Moro / Capitán / Ángel de la Estrella** (2026-12-12): su material lo dejó el autor en carpetas sueltas; se pasó a
+> la carpeta de cada slug (WebP) y los originales quedan en `public/personajes/otros/originales-serie-ii/`. Son fotos de
+> prensa y afiches de la Alcaldía de Latacunga **sin licencia confirmada** — reemplazar por fotos propias antes del
+> lanzamiento. La figura de cada hero/tarjeta es un recorte (Vision de macOS) del afiche o boceto, no arte del artesano.
+> Los textos salen de El Universo (2014), El Comercio (2018/2019), Expreso (2024) y los afiches de la Alcaldía; el
+> Rey Moro cuenta que las fuentes no coinciden en quién es.
 
 > **cucurucho / danzante-yaruquies** (2026-09-10, verificado y pulido 2026-09-12): dos personajes
 > nuevos — el penitente de la Semana Santa de Quito (Pichincha) y el danzante del Pase del Niño Rey
@@ -1572,10 +1647,9 @@ mapas independientes:
 > `docs/PLAN-CUCURUCHO-DANZANTE.md` (§10 tiene los ajustes posteriores al lanzamiento); runbook
 > genérico para el próximo personaje: `docs/AGREGAR-PERSONAJE.md`.
 
-> **Retirados hasta tener imágenes** (2026-06-29): Curiquingue, Sacha Runa, Rey Moro, Capitán y Ángel
-> se sacaron de `personajes.json` (su narrativa está en el historial de git). Ya no se muestran como
-> "próximamente" (`PersonajeCardProximo` se borró el 2026-11-14; rehacerlo con el diseño actual si vuelven). Al reincorporarlos,
-> reutilizar los **mismos slugs** (contrato QR) y devolverles su `personajeSlug` en `pases.json`.
+> **Retirados hasta tener imágenes** (2026-06-29) y **ya reincorporados** (2026-12-11/12): Curiquingue, Sacha Runa, Rey Moro,
+> Capitán y Ángel (este último con el slug nuevo `angel-de-la-estrella`; el `angel` viejo nunca se imprimió). Se
+> escribieron de nuevo con fuentes: la narrativa vieja del historial de git era de Riobamba y sin fuente, no se reusó.
 
 > **Experiencia v2** = flag `experiencia: true` en el JSON → usa `HeroDespertar` (Fase 1) + `AnatomiaSection`
 > (Fase 4, si tiene `hotspots[]`). Requiere imágenes completas; los 6 activos coinciden con los que tienen
