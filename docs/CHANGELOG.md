@@ -6,7 +6,7 @@
 - Puerta del pase (`estadoPuerta`) y `?imanes=N` en desarrollo; colección completa = todos los publicados.
 - El público se aparta de la vaca loca; perfiles de calidad por dispositivo (`?calidad=`, `?fps=1`).
 - Prioste, castillo y vaca loca más reales según fotos de guía.
-- Banda de pueblo real (CC BY 4.0, RTB45) con respaldo sintetizado; atribución en `/sobre`.
+- Banda de pueblo real (CC BY 4.0, kevp888) con respaldo sintetizado; atribución en `/sobre`.
 
 ---
 

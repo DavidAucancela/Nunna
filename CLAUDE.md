@@ -1327,9 +1327,9 @@ Decisión del autor (2026-12-10): **opción B, "diorama de papel"**, apuntando a
   pueblo con ritmo de sanjuanito (trompetas a terceras, tuba, bombo, platillo), murmullo del público, chisporroteo
   de la chamiza, cohetes del castillo y la vaca loca, campanita cuando se une un personaje y fanfarria en la plaza.
   La mezcla sigue a la cámara. **Apagado por defecto**: botón "Sin sonido/Sonido" arriba; se pausa con la pestaña
-  oculta. **La banda es una grabación real** (2026-12-14): `public/audio/banda-pueblo.mp3`, 90 s en bucle (~1 MB), de
-  «Carnaval - Latin Rhythms» de RTB45 (Freesound 332775, **CC BY 4.0**, atribuida en `/sobre` — no quitar la atribución);
-  recortada, normalizada y comprimida. Si no carga, suena la banda sintetizada; público, chamiza y cohetes siguen
+  oculta. **La banda es una grabación real** (2026-12-14): `public/audio/banda-pueblo.mp3`, 57 s en bucle (~0,7 MB), de
+  «Marching band passing by» de kevp888 (Freesound 705316, **CC BY 4.0**, atribuida en `/sobre` — no quitar la atribución);
+  normalizada y comprimida (la primera elección, RTB45, era solo percusión y sonaba a ruido). Si no carga, suena la banda sintetizada; público, chamiza y cohetes siguen
   sintetizados. Para cambiarla, reemplazar el mp3 (mantener ~1 MB) y la atribución.
 - **Puerta y pruebas** (2026-12-14): `lib/pase-final/puerta.ts` (`estadoPuerta`; completa = todos los publicados
   guardados); en desarrollo `?imanes=N` simula N imanes, `?calidad=baja|media|alta` fuerza el perfil de
