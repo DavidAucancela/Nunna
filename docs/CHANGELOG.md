@@ -2,6 +2,14 @@
 
 ---
 
+## [Sin publicar] — 2026-12-14 — El pase final: puerta, calidad, elementos reales y banda real
+- Puerta del pase (`estadoPuerta`) y `?imanes=N` en desarrollo; colección completa = todos los publicados.
+- El público se aparta de la vaca loca; perfiles de calidad por dispositivo (`?calidad=`, `?fps=1`).
+- Prioste, castillo y vaca loca más reales según fotos de guía.
+- Banda de pueblo real (CC BY 4.0, RTB45) con respaldo sintetizado; atribución en `/sobre`.
+
+---
+
 ## [0.13.2] — 2026-10-27 — `/contacto` con precios, envío por WhatsApp y mapa del retiro
 
 ### Cambiado

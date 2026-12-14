@@ -1327,7 +1327,15 @@ Decisión del autor (2026-12-10): **opción B, "diorama de papel"**, apuntando a
   pueblo con ritmo de sanjuanito (trompetas a terceras, tuba, bombo, platillo), murmullo del público, chisporroteo
   de la chamiza, cohetes del castillo y la vaca loca, campanita cuando se une un personaje y fanfarria en la plaza.
   La mezcla sigue a la cámara. **Apagado por defecto**: botón "Sin sonido/Sonido" arriba; se pausa con la pestaña
-  oculta. Cuando haya grabaciones reales, se reemplazan las voces sin tocar la mezcla.
+  oculta. **La banda es una grabación real** (2026-12-14): `public/audio/banda-pueblo.mp3`, 90 s en bucle (~1 MB), de
+  «Carnaval - Latin Rhythms» de RTB45 (Freesound 332775, **CC BY 4.0**, atribuida en `/sobre` — no quitar la atribución);
+  recortada, normalizada y comprimida. Si no carga, suena la banda sintetizada; público, chamiza y cohetes siguen
+  sintetizados. Para cambiarla, reemplazar el mp3 (mantener ~1 MB) y la atribución.
+- **Puerta y pruebas** (2026-12-14): `lib/pase-final/puerta.ts` (`estadoPuerta`; completa = todos los publicados
+  guardados); en desarrollo `?imanes=N` simula N imanes, `?calidad=baja|media|alta` fuerza el perfil de
+  `lib/pase-final/calidad.ts` (público, balconeros, gente que cruza y resolución según el dispositivo) y `?fps=1`
+  muestra los cuadros por segundo. El público se aparta de la vaca loca cuando corre. Prioste, castillo y vaca loca
+  se redibujaron con fotos de guía (`public/otros/`, sin commitear).
 - **Acabado de papel** (`texturaPapel`, `recortePapel`): grano y fibras, luz suave de arriba y el **canto** oscuro
   del cartón asomando abajo a la derecha. Atardecer con estrellas y luna (`Firmamento`, pegado a la cámara),
   faroles coloniales encendidos cada 12 m con resplandor y charco de luz, viñeta en los bordes. El personaje que
