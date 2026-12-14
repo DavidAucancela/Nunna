@@ -14,8 +14,9 @@ en una placa; reverso: la colección de los 6 (círculos de línea, el del perso
 QR + lema **"Escanea, descubre y colecciona"**. Los nombres impresos son "Diablo Huma" (Aya Uma), "Diablo de lata"
 y "Danzante" — la web los muestra igual (ver "Nombres alineados con la tarjeta" en decisiones técnicas).
 **Una colección de 12 en 2 tarjetas impresas de 6 círculos (2026-12-11; la web no las separa en "series")** — Serie I (los 6 de la
-tarjeta V2 ya impresa) y Serie II (Mama Negra, Curiquingue, Sacha Runa, Rey Moro, Capitán y Ángel de la Estrella —
-los 12 están publicados desde 2026-12-12, los 6 de la Serie II con material temporal). Precios: $4 · 3×$10 · 6×$20 · colección completa (12) $40. Ver "Series de la colección".
+tarjeta V2 ya impresa) y Serie II (Sacha Runa, Curiquingue, Mama Negra, Rey Moro, Capitán y Ángel de la Estrella —
+publicados 9; **Rey Moro, Capitán y Ángel están como "próximamente" desde 2026-12-14** hasta tener el arte de su tarjeta:
+su ficha vive apartada en `lib/data/personajes-pendientes.json` y sale `Pronto` donde la colección los necesita). Precios: $4 · 3×$10 · 6×$20 · colección completa (12) $40. Ver "Series de la colección".
 **QR en la tarjeta** → dirige a `/es/personajes/[slug]?origen=qr` (ficha completa del personaje; un QR único por personaje, sin código)
 **La ficha del personaje es el producto digital** — justifica la compra.
 
@@ -181,7 +182,7 @@ apps/web/
 │   │                                 pases.service.ts,
 │   │                                 recorrido.service.ts (getRecorridos — multi-pase del mapa)
 │   ├── data/
-│   │   ├── personajes.json         → 6 personajes publicados (con narrativa, hotspots, imagenBanner,
+│   │   ├── personajes.json         → 9 personajes publicados (con narrativa, hotspots, imagenBanner,
 │   │   │                             multimedia + flags v2: experiencia, audioAmbiente); los 5 sin
 │   │   │                             imágenes se retiraron (2026-06-29) hasta tener assets
 │   │   ├── pases.json              → pases con fechas y rutas (todo vive en /pases: mapa, calendario);
@@ -524,7 +525,7 @@ Modo oscuro por defecto.
 - Monorepo Turborepo + pnpm funcional
 - Frontend: todas las páginas con estilos completos (landing, personajes, detalle, pases, calendario, sobre, mapa)
 - i18n es/en con rutas localizadas (el idioma quichua `qu` se retiró — 2026-07-03)
-- Datos estáticos: 6 personajes publicados (con `narrativa`, `hotspots`, `imagenBanner`, `multimedia`), 24 pases en 7 provincias
+- Datos estáticos: 9 personajes publicados (con `narrativa`, `hotspots`, `imagenBanner`, `multimedia`), 24 pases en 7 provincias
 - Build de producción SSG sin errores
 - Eliminación completa de Directus
 - Favicons SVG
@@ -1279,7 +1280,7 @@ toca. `apps/web/lib/series.ts` concentra el modelo: `SERIES`, `TAMANO_SERIE` (6)
 - **`/mis-personajes`:** total 12, estandarte "n/12", paradas "próximamente" bloqueadas tras las publicadas, certificado
   "Nº n de 12" (`(serie-1)·6 + orden`). Los logros por **origen** siguen calculados sobre los publicados (al entrar
   personajes nuevos de un origen, quien lo tenía completo lo pierde hasta completarlos).
-- **Pase final:** se abre con los 12; el desfile reparte prioste/castillo según el número de figuras y la plaza pone
+- **Pase final:** el título de Guardián exige los 12 (mientras haya `PROXIMOS` nadie lo alcanza); el desfile reparte prioste/castillo según el número de figuras y la plaza pone
   más de 7 figuras en dos filas. **La ficha** limita el cross-sell a 6 lomos (misma serie primero) y `PersonajesLibro`
   encoge los lomos cerrados para que quepan.
 - Sin fotos de pase: la galería muestra "llegan pronto" y los beats usan el placeholder por origen (no repiten la
@@ -1634,15 +1635,28 @@ mapas independientes:
 | diablos-de-lata | Diablo de lata | mestizo | ✅ | ✅ | ✅ | ✅ |
 | cucurucho | Cucurucho | colonial | ✅ | ✅ | ✅ | ✅ |
 | danzante-yaruquies | Danzante | mixto | ✅ | ✅ | ✅ | ✅ |
-| mama-negra-latacunga | Mama Negra | mestizo | ✅ | — | ✅ | ✅ |
+| mama-negra-latacunga | Mama Negra | mestizo | ✅ | ✅ (foto temporal) | ✅ | ✅ |
 | curiquingue | Curiquingue | prehispanico | ✅ | — | ✅ | ✅ |
 | sacha-runa | Sacha Runa | prehispanico | ✅ | — | ✅ | ✅ |
-| rey-moro | Rey Moro | mixto | ✅ | ✅ (foto temporal) | ✅ | ✅ |
-| capitan | Capitán | colonial | ✅ | ✅ (foto temporal) | ✅ | ✅ |
-| angel-de-la-estrella | Ángel de la Estrella | colonial | ✅ | ✅ (foto temporal) | ✅ | ✅ |
+| ~~rey-moro~~ | Rey Moro | mixto | ⏸ próximamente (apartado) | — | — | — |
+| ~~capitan~~ | Capitán | colonial | ⏸ próximamente (apartado) | — | — | — |
+| ~~angel-de-la-estrella~~ | Ángel de la Estrella | colonial | ⏸ próximamente (apartado) | — | — | — |
 
 > **Serie II** (2026-12-11/12, rama `feat/serie-ii-personajes`): las 6 fichas llevan **arte temporal** (figura recortada
-> como hero; íconos de línea de la tarjeta generados por detección de bordes — redibujar). El `secreto` de cada una
+> como hero; íconos de línea de la tarjeta generados por detección de bordes — redibujar).
+> **Pendientes (2026-12-14):** Rey Moro, Capitán y Ángel de la Estrella quedaron **bloqueados como "próximamente"** (decisión del
+> autor, aún sin arte de la V3): salieron de `personajes.json` a `lib/data/personajes-pendientes.json` (no se carga) y están en
+> `PROXIMOS` (`lib/series.ts`). Efecto: sin ficha (404), sin QR público (sus PNG pasaron de `public/qr/` a
+> `recursos/qr-imprenta/`), fuera del sitemap, del cross-sell y del pase final; sus dos paradas demo de Latacunga en
+> `recorrido.json` volvieron a ser texto propio. Aparecen como `Pronto` solo donde la colección de 12 los necesita:
+> `/personajes`, `/mis-personajes` (paradas y "n/12") y los círculos del reverso. Para publicarlos: ver el comentario de `PROXIMOS`.
+> **Tarjetas V3** (2026-12-14, `tarjetas Nunna V3.pdf` del autor): Sacha Runa, Curiquingue y Mama Negra ya tienen su arte
+> definitivo de la tarjeta — `tarjeta.ilustracion` es el recorte tal como se imprimió (`llena: true`, 584×958) e `icono` el
+> ícono de línea dibujado, ambos extraídos del PDF (embebido a baja resolución: ~300 px; pedir los PNG originales).
+> Orden del reverso según la V3: **Sacha Runa 1, Curiquingue 2, Mama Negra 3** (4–6: Rey Moro, Capitán, Ángel); colores de
+> la placa muestreados del PDF. El `hero` y los `hotspots` de esos tres siguen con el arte temporal (otra figura): al cambiar
+> el hero hay que recalibrar los pines. Fuentes del PDF en `recursos/arte-tarjetas/v3-extraido/`. El PDF trae un reverso mal
+> (Diablo Huma con la rejilla nueva y rótulo "Diablo de Lata") y la rejilla nueva repite Perro/Danzante/Payaso en los círculos 4–6. El `secreto` de cada una
 > cita la fuente, no un artesano. Cruces: Mama Negra ↔ pase `mama-negra-latacunga` (y sus waypoints demo de Ángel y Rey
 > Moro en `recorrido.json`), Curiquingue ↔ `instituto-tecnologico-riobamba`; Sacha Runa aún sin pase. Plan y fuentes:
 > `docs/PLAN-MAMA-NEGRA-SACHA-CURIQUINGUE.md`.
