@@ -215,10 +215,33 @@ Checklist manual (dev en `:3030`, **y en un móvil real** — el QR se escanea c
 `PersonajesEscenario` (cross-sell), `/mis-personajes` + logros, `scripts/generate-qr.mjs`,
 `scripts/validate-data.mjs`, los tests — todos iteran el JSON.
 
+## Tarjetas de 6 y "próximamente" (2026-12-11)
+
+En la web es **una sola colección** (no se muestra "Serie I/II"); `tarjeta.serie` solo dice a qué tarjeta impresa va
+cada personaje. Son **dos tarjetas de 6** (cada una = una tarjeta impresa con su reverso de 6 círculos): la Serie I (los 6
+primeros, sin campo `serie`) y la Serie II (`"serie": 2`). La colección completa son 12 y abre el pase final.
+
+- En la entrada de `personajes.json`, `tarjeta` lleva `serie` (omítelo para la Serie I) y `orden` **1–6 dentro de su
+  serie** (el test exige que `serie + orden` no se repita).
+- Los personajes que ya tienen lugar pero aún no tienen ficha viven en `PROXIMOS` (`apps/web/lib/series.ts`) y salen
+  como "próximamente". **Al publicar uno, bórralo de `PROXIMOS`** y dale a su entrada el mismo `orden`: el reverso de
+  la tarjeta no cambia. El test `tarjeta impresa` falla si un "próximo" también está publicado.
+- Un personaje con la ficha ya escrita pero **bloqueado** (Rey Moro, Capitán y Ángel de la Estrella, desde 2026-12-14) tiene
+  su entrada completa en `apps/web/lib/data/personajes-pendientes.json` (la web no la carga) y su QR en
+  `recursos/qr-imprenta/` (nunca en `public/`). Para publicarlo: mover la entrada a `personajes.json`, borrarlo de
+  `PROXIMOS` y devolver el `personajeSlug` a los waypoints de `recorrido.json` que lo nombren.
+- Si algún día hay una Serie III: sumarla a `SERIES` en `lib/series.ts` y los textos `serie_3`/`serie_3_sub`
+  (namespace `personajes`) + su entrada en `SERIE_CLAVES` de `PersonajesColeccion.tsx`.
+
+### Recortar una figura de una foto o afiche (macOS)
+
+Para el arte temporal de la tarjeta/hero hace falta un PNG con fondo transparente. En macOS sirve el recorte de sujeto
+de Vision (`VNGenerateForegroundInstanceMaskRequest` → `generateMaskedImage(ofInstances:from:croppedToInstancesExtent:)`),
+en un script Swift suelto compilado con `swiftc`: recorta bien ilustraciones y personas y quita los textos sueltos de un
+afiche. Después: `trim`, ampliar con Lanczos (hero 900 px, tarjeta 600–700 px) y el ícono de línea por Sobel. Es arte
+**temporal**: el definitivo es el collage del artesano.
+
 ## Qué SÍ tiene listas a mano
 
 - `modules/home/components/MarqueeStrip.tsx` — `ITEMS` con los nombres del marquee de la landing.
-- `modules/home/components/StatsSection.tsx` — contadores ("N seres documentados"). Componente
-  dormido (no montado), pero el número queda desfasado.
-- `app/[locale]/personajes/page.tsx` — `PROXIMOS` (personajes "próximamente"): si el nuevo estaba
-  ahí, quítalo de esa lista.
+- `lib/series.ts` — `PROXIMOS` (ver arriba). `app/[locale]/personajes/page.tsx` ya no tiene lista propia.

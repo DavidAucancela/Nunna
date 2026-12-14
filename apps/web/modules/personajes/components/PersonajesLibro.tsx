@@ -36,6 +36,7 @@ interface PersonajesLibroProps {
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const AUTO_MS_DEFAULT = 4200;
 const SPINE_MIN = 44;
+const ACTIVO_MIN = 110;
 
 /**
  * "Estantería de los seres": los 6 personajes como lomos de libro en una sola
@@ -85,6 +86,11 @@ export function PersonajesLibro({ personajes, autoAdvanceMs = AUTO_MS_DEFAULT }:
 
   const widthMs = reduced ? 0 : 600;
   const contentMs = reduced ? 0 : 380;
+  // Cada lomo cerrado mide 44 px como mucho, pero se encoge si no caben todos (con muchos personajes
+  // en un celular, 44 px × n se salía del contenedor y recortaba los últimos). 8 px = el `gap` mayor.
+  const n = personajes.length;
+  const spineMin =
+    n > 1 ? `min(${SPINE_MIN}px, calc((100% - ${ACTIVO_MIN + (n - 1) * 8}px) / ${n - 1}))` : SPINE_MIN;
 
   return (
     <div
@@ -128,7 +134,7 @@ export function PersonajesLibro({ personajes, autoAdvanceMs = AUTO_MS_DEFAULT }:
               flexGrow: isActive ? 20 : 1,
               flexShrink: 0,
               flexBasis: 0,
-              minWidth: isActive ? 110 : SPINE_MIN,
+              minWidth: isActive ? ACTIVO_MIN : spineMin,
               transition: `flex-grow ${widthMs}ms ${EASE}, min-width ${widthMs}ms ${EASE}`,
               background: `linear-gradient(180deg, ${style.bgFrom}, ${style.bgVia})`,
             }}

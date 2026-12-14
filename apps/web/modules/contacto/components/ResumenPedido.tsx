@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { PRECIOS, TAMANO_COLECCION, TAMANO_TRIO, cotizar, siguientePromo } from "@/lib/contacto/precios";
+import { TOTAL_COLECCION } from "@/lib/series";
 
 const COLORES = ["#C89B3C", "#B8312F", "#2F7A63", "#EFEAE0"];
 
@@ -36,6 +37,8 @@ export function ResumenPedido({ cantidad, onCompletar }: { cantidad: number; onC
   const reducir = useReducedMotion();
   const c = cotizar(cantidad);
   const siguiente = siguientePromo(cantidad);
+  // Los 12 de las dos series = la colección completa ($40, o sea dos packs de 6).
+  const completa = cantidad === TOTAL_COLECCION;
 
   // Celebrar solo al subir a 3 o a 6, no al quitar personajes.
   const anterior = useRef(cantidad);
@@ -50,7 +53,7 @@ export function ResumenPedido({ cantidad, onCompletar }: { cantidad: number; onC
   const lineas = [
     c.colecciones > 0 && {
       id: "coleccion",
-      texto: t("linea_coleccion", { n: TAMANO_COLECCION, precio: PRECIOS.coleccion }),
+      texto: t("linea_coleccion", { n: TAMANO_COLECCION, precio: PRECIOS.coleccion, packs: c.colecciones }),
       monto: c.colecciones * PRECIOS.coleccion,
     },
     c.trios > 0 && {
@@ -145,9 +148,11 @@ export function ResumenPedido({ cantidad, onCompletar }: { cantidad: number; onC
                 }`}
               >
                 <span aria-hidden="true">★</span>
-                {c.promo === "coleccion"
-                  ? t("promo_coleccion", { n: TAMANO_COLECCION, precio: PRECIOS.coleccion })
-                  : t("promo_trio", { n: TAMANO_TRIO, precio: PRECIOS.trio })}
+                {completa
+                  ? t("promo_completa", { n: TOTAL_COLECCION, precio: c.total })
+                  : c.promo === "coleccion"
+                    ? t("promo_coleccion", { n: TAMANO_COLECCION, precio: PRECIOS.coleccion })
+                    : t("promo_trio", { n: TAMANO_TRIO, precio: PRECIOS.trio })}
               </motion.span>
             )}
           </AnimatePresence>
@@ -159,7 +164,7 @@ export function ResumenPedido({ cantidad, onCompletar }: { cantidad: number; onC
             <span>
               {siguiente.promo === "trio"
                 ? t("falta_trio", { faltan: siguiente.faltan, n: TAMANO_TRIO, precio: PRECIOS.trio })
-                : t("falta_coleccion", { faltan: siguiente.faltan, precio: PRECIOS.coleccion })}
+                : t("falta_coleccion", { faltan: siguiente.faltan, n: TAMANO_COLECCION, precio: PRECIOS.coleccion })}
             </span>
             {siguiente.promo === "coleccion" && (
               <button

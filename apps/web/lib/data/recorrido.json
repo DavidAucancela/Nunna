@@ -2537,8 +2537,7 @@
             -78.613869,
             -0.936467
           ],
-          "nombre": "La Mama Negra",
-          "leyenda": "Abre la fiesta a caballo, con su muñeca en brazos, repartiendo aguardiente y salud.",
+          "personajeSlug": "mama-negra-latacunga",
           "calle": "Calle Quito",
           "dato": "Personaje central: recuerda a la Virgen de las Mercedes y a las cuadrillas de esclavos liberados.",
           "imagen": "",
@@ -2551,12 +2550,12 @@
             -78.61584,
             -0.93446
           ],
-          "nombre": "El Ángel de la Estrella",
-          "leyenda": "Anuncia el paso de la comitiva y bendice el recorrido desde su caballo.",
           "calle": "Parque Vicente León",
           "imagen": "",
           "imagenesExtra": [],
-          "label": "Ángel"
+          "label": "Ángel",
+          "nombre": "El Ángel de la Estrella",
+          "leyenda": "Anuncia el paso de la comitiva y bendice el recorrido desde su caballo."
         },
         {
           "progress": 0.68,
@@ -2564,12 +2563,12 @@
             -78.617207,
             -0.933002
           ],
-          "nombre": "El Rey Moro",
-          "leyenda": "Cierra el bloque de personajes mayores con su capa y su corona.",
           "calle": "Sánchez de Orellana",
           "imagen": "",
           "imagenesExtra": [],
-          "label": "Rey Moro"
+          "label": "Rey Moro",
+          "nombre": "El Rey Moro",
+          "leyenda": "Cierra el bloque de personajes mayores con su capa y su corona."
         },
         {
           "progress": 0.92,

@@ -16,11 +16,11 @@ export interface EstadoPuerta {
  * "completa" cuando tienes todos los publicados (decisión del autor, 2026-12-14): así el premio no depende de
  * que la Serie II esté lista; cuando haya "próximos" por llegar, la colección crece y deja de estar completa.
  */
-export function estadoPuerta(guardados: number, publicados: number): EstadoPuerta {
-  const total = publicados + PROXIMOS.length;
+export function estadoPuerta(guardados: number, publicados: number, proximos: number = PROXIMOS.length): EstadoPuerta {
+  const total = publicados + proximos;
   return {
     abierta: guardados >= MIN_PASE_FINAL,
-    completa: publicados > 0 && PROXIMOS.length === 0 && guardados >= publicados,
+    completa: publicados > 0 && proximos === 0 && guardados >= publicados,
     faltanParaAbrir: Math.max(0, MIN_PASE_FINAL - guardados),
     total,
   };

@@ -60,7 +60,25 @@ export function GaleriaSection({ multimedia, accentColor, nombre, embedded = fal
     };
   }, [abierta, cerrar, mover]);
 
-  if (fotos.length === 0) return null;
+  // Sin ninguna foto todavía (personaje recién cargado): el lugar queda reservado, "próximamente".
+  if (fotos.length === 0) {
+    const Vacia = embedded ? "div" : "section";
+    return (
+      <Vacia className={embedded ? "" : "border-y border-borde-sutil bg-stone-950 py-20 sm:py-28"}>
+        <div className="mx-auto max-w-4xl px-5 sm:px-6">
+          <h3 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-none text-texto-claro">
+            {t("titulo")}
+          </h3>
+          <p
+            className="mt-6 rounded-md border border-dashed border-borde-sutil px-5 py-10 text-center text-sm text-stone-400 sm:mt-8"
+            style={{ borderColor: `${accentColor}55` }}
+          >
+            {t("proximamente")}
+          </p>
+        </div>
+      </Vacia>
+    );
+  }
 
   const n = fotos.length;
   const visibles = Array.from({ length: Math.min(3, n) }, (_, k) => (inicio + k) % n);

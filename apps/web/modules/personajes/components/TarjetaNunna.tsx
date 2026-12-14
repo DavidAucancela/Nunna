@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import type { TarjetaArte } from "@seres-del-pase/types";
+import { porSerieYOrden, proximosDeSerie, serieDe } from "@/lib/series";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // La tarjeta impresa que acompaña a cada imán, redibujada para la web.
@@ -148,8 +149,31 @@ export function CirculoColeccion({
   );
 }
 
+/** Por serie y, dentro de ella, por su lugar en el reverso. */
 export function ordenTarjeta<T extends TarjetaPersonaje>(personajes: T[]): T[] {
-  return [...personajes].sort((a, b) => a.tarjeta.orden - b.tarjeta.orden);
+  return [...personajes].sort(porSerieYOrden);
+}
+
+/** Círculo de un personaje que aún no tiene ficha: vacío, con su nombre apagado ("próximamente"). */
+export function CirculoProximo({ nombre, etiquetaClassName }: { nombre: string; etiquetaClassName: string }) {
+  return (
+    <div className="flex flex-col items-center">
+      <span
+        className="relative flex aspect-square w-full items-center justify-center rounded-full border-[0.6cqw] border-dashed opacity-50"
+        style={{ borderColor: TARJETA.placa, color: TARJETA.placa }}
+      >
+        <span aria-hidden className="font-serif text-[length:9cqw] font-black leading-none">
+          ?
+        </span>
+      </span>
+      <span
+        className={`mt-[1.5cqw] whitespace-nowrap font-serif leading-none opacity-50 ${etiquetaClassName}`}
+        style={{ color: TARJETA.placa }}
+      >
+        {nombre}
+      </span>
+    </div>
+  );
 }
 
 export function TarjetaReverso({
@@ -159,7 +183,7 @@ export function TarjetaReverso({
   style,
   qr,
 }: {
-  /** Slug del personaje cuyo círculo va iluminado. */
+  /** Slug del personaje cuyo círculo va iluminado; su serie decide qué 6 círculos se ven. */
   actual: string;
   personajes: TarjetaPersonaje[];
   className?: string | undefined;
@@ -167,18 +191,30 @@ export function TarjetaReverso({
   /** Capa sobre el QR (p. ej. la línea de escaneo animada de "Cómo funciona"). */
   qr?: ReactNode;
 }) {
+  const serie = serieDe(personajes.find((p) => p.slug === actual)?.tarjeta);
+  const casillas = [
+    ...personajes
+      .filter((p) => serieDe(p.tarjeta) === serie)
+      .map((p) => ({ orden: p.tarjeta.orden, personaje: p as TarjetaPersonaje | null, proximo: null as string | null })),
+    // Los que faltan para completar la serie salen como círculos vacíos, en su lugar del reverso.
+    ...proximosDeSerie(serie).map((x) => ({ orden: x.orden, personaje: null, proximo: x.nombre })),
+  ].sort((a, b) => a.orden - b.orden);
   return (
     <Marco className={className} style={style}>
       <div className="absolute inset-[11cqw] flex flex-col items-center justify-between">
         <div className="grid w-full grid-cols-3 gap-x-[3cqw] gap-y-[3.5cqw]">
-          {ordenTarjeta(personajes).map((p) => (
-            <CirculoColeccion
-              key={p.slug}
-              personaje={p}
-              activo={p.slug === actual}
-              etiquetaClassName="text-[length:3.6cqw]"
-            />
-          ))}
+          {casillas.map((c) =>
+            c.personaje ? (
+              <CirculoColeccion
+                key={c.personaje.slug}
+                personaje={c.personaje}
+                activo={c.personaje.slug === actual}
+                etiquetaClassName="text-[length:3.6cqw]"
+              />
+            ) : (
+              <CirculoProximo key={c.proximo} nombre={c.proximo!} etiquetaClassName="text-[length:3.6cqw]" />
+            ),
+          )}
         </div>
         <div className="flex w-full flex-col items-center">
           <p

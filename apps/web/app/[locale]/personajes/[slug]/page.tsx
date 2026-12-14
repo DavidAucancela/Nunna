@@ -6,6 +6,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getPersonaje, getPersonajes } from "@/lib/data";
 import { getOrigenStyle } from "@/lib/origen-styles";
 import { localeAlternates } from "@/lib/seo";
+import { porSerieYOrden, serieDe } from "@/lib/series";
 import { HeroDespertar } from "@/modules/personajes/components/HeroDespertar";
 import { ParallaxHero } from "@/modules/personajes/components/ParallaxHero";
 import { PersonajeVisualSection } from "@/modules/personajes/components/PersonajeVisualSection";
@@ -85,7 +86,17 @@ export default async function PersonajePage({ params }: PersonajePageProps) {
     : undefined;
   const style = getOrigenStyle(personaje.origen);
 
-  const otrosPersonajes = todosPersonajes.filter((p) => p.slug !== slug);
+  // Cross-sell: primero los de su misma serie, luego los de la otra; máximo 6 lomos (en un celular
+  // no caben más sin que el nombre de cada uno quede ilegible).
+  const serieActual = serieDe(personaje.tarjeta);
+  const otrosPersonajes = todosPersonajes
+    .filter((p) => p.slug !== slug)
+    .sort(
+      (a, b) =>
+        Number(serieDe(b.tarjeta) === serieActual) - Number(serieDe(a.tarjeta) === serieActual) ||
+        porSerieYOrden(a, b),
+    )
+    .slice(0, 6);
 
   const heroProps = {
     nombre: personaje.nombre,
@@ -126,9 +137,11 @@ export default async function PersonajePage({ params }: PersonajePageProps) {
   const imagenesPase = personaje.multimedia
     .filter((m) => m.tipo === "imagen" && m.titulo === "en-pase" && !/afiche/i.test(m.id))
     .sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0));
+  // Sin fotos de pase cae a las demás imágenes, pero no a la portada: es la figura recortada del hero
+  // y repetirla en cada beat se ve peor que el placeholder por origen. Sin nada, queda el placeholder.
   const imagenesBeat = imagenesPase.length
     ? imagenesPase
-    : personaje.multimedia.filter((m) => m.tipo === "imagen");
+    : personaje.multimedia.filter((m) => m.tipo === "imagen" && !m.id.endsWith("-portada"));
   const presentacionBeats: PresentacionBeat[] = personaje.presentacion?.length
     ? personaje.presentacion
     : (personaje.narrativa?.capitulos ?? []).map((c, i) => {

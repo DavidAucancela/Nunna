@@ -1093,5 +1093,337 @@
     "publicadoEn": "2026-09-10T12:00:00",
     "createdAt": "2026-09-10T12:00:00",
     "updatedAt": "2026-09-10T12:00:00"
+  },
+  {
+    "id": "mama-negra-latacunga",
+    "slug": "mama-negra-latacunga",
+    "experiencia": true,
+    "variantes": [],
+    "elementos": [],
+    "apariciones": [],
+    "testimonios": [],
+    "tags": [],
+    "publicadoEn": "2026-12-11T12:00:00",
+    "createdAt": "2026-12-11T12:00:00",
+    "updatedAt": "2026-12-11T12:00:00",
+    "nombre": "Mama Negra",
+    "nombresAlt": [
+      "Mama Negra de Latacunga"
+    ],
+    "resumen": "La Mama Negra es la figura central de la fiesta que lleva su nombre —también llamada Fiesta de la Capitanía— en Latacunga, Cotopaxi: un desfile en honor a la Virgen de la Merced que se celebra a finales de septiembre y, otra vez, en noviembre, por la independencia de la ciudad. Es una fiesta mestiza, con raíces indígenas, africanas y españolas, declarada patrimonio cultural inmaterial del Ecuador en 2005.\n\nQuien la interpreta es, tradicionalmente, un hombre que se viste de mujer y se pinta el rostro de negro. Avanza con una muñeca de piel oscura en una mano y, en la otra, leche y colonia que lanza al público: un gesto que simboliza abundancia y protección.",
+    "resumenCorto": "Entre bandas y cohetes, la Mama Negra lanza leche y colonia sobre Latacunga: un gesto de abundancia y protección.",
+    "descripcion": "<h2>La fiesta de la Capitanía</h2><p>La Mama Negra sale a las calles de Latacunga a finales de septiembre, en honor a la Virgen de la Merced, y de nuevo en noviembre, por la independencia de la ciudad. Su origen es colonial: una devoción a la Virgen de la Merced, a quien la ciudad se encomendaba ante las erupciones y los desastres, a la que con el tiempo se sumaron la herencia indígena, la africana y la española.</p><h2>Quién es y qué lleva</h2><p>Quien la interpreta es, tradicionalmente, un hombre que se viste de mujer y se pinta el rostro de negro; cada año se designa a la persona que la encarna. Según un reportaje de Expreso (2024), su traje lleva una enagua de colores vivos, una falda bordada con pedrería y una chalina con el sello de los mercedarios. En una mano sostiene una muñeca de piel oscura; en la otra, leche y colonia que lanza al público.</p><h2>Su séquito</h2><p>La Mama Negra no desfila sola: la acompañan el Rey Moro, el Ángel de la Estrella, el Capitán, los huacos, las cholas, los champuseros y hasta los curiquingues.</p>",
+    "simbolismo": "La Mama Negra reúne en una sola figura las raíces de su fiesta: la devoción española a la Virgen de la Merced y la herencia africana e indígena. Su gesto —leche y colonia lanzadas al público— simboliza abundancia y protección.",
+    "origen": "mestizo",
+    "imagenPortada": "/personajes/mama-negra-latacunga/mama-negra-latacunga-hero-figura-frontal.webp",
+    "imagenBannerPosicion": "55% 4%",
+    "tarjeta": {
+      "nombre": "Mama Negra",
+      "serie": 2,
+      "orden": 3,
+      "ilustracion": "/personajes/mama-negra-latacunga/mama-negra-latacunga-tarjeta-ilustracion.png",
+      "icono": "/personajes/mama-negra-latacunga/mama-negra-latacunga-tarjeta-icono.png",
+      "color": "#D1AB66",
+      "llena": true
+    },
+    "narrativa": {
+      "leyenda": "Con una muñeca en un brazo y leche en la otra mano, la Mama Negra reparte abundancia y protección sobre Latacunga.",
+      "palabrasClave": [
+        "Latacunga",
+        "Virgen de la Merced",
+        "abundancia",
+        "Capitanía"
+      ],
+      "secreto": "Según el reportaje de Expreso (2024), la chalina que completa el traje de la Mama Negra lleva el sello de los mercedarios, la orden de la Virgen de la Merced: la devoción que dio origen a la fiesta va puesta sobre sus hombros.",
+      "capitulos": [
+        {
+          "titulo": "Una promesa a la Virgen de la Merced",
+          "texto": "La fiesta nace en la Latacunga colonial, ligada a la devoción por la Virgen de la Merced, a quien la ciudad se encomendaba ante las erupciones y los desastres. Con los siglos, la procesión sumó las raíces indígena, africana y española: por eso se la reconoce como una fiesta mestiza."
+        },
+        {
+          "titulo": "El desfile de la Capitanía",
+          "texto": "Cada año la Mama Negra sale a finales de septiembre, por la Virgen de la Merced, y otra vez en noviembre, por la independencia de Latacunga. A su paso marchan el Rey Moro, el Ángel de la Estrella, el Capitán, los huacos, las cholas, los champuseros y los curiquingues."
+        },
+        {
+          "titulo": "Leche y colonia para todos",
+          "texto": "Quien la encarna se designa cada año y se transforma poco a poco: medias y zapatillas adornadas, una enagua de colores vivos, una falda bordada con pedrería y la chalina de los mercedarios. En una mano lleva una muñeca de piel oscura; en la otra, leche y colonia que lanza al público, un gesto que simboliza abundancia y protección."
+        }
+      ]
+    },
+    "hotspots": [
+      {
+        "id": "botella",
+        "x": 21,
+        "y": 21,
+        "titulo": "La botella dorada",
+        "cuerpo": "Con una mano la Mama Negra reparte leche y colonia al público: un gesto que, según el reportaje de Expreso (2024), simboliza abundancia y protección. La botella en alto del imán evoca ese gesto.",
+        "material": "Botella dorada con tapa roja"
+      },
+      {
+        "id": "muneca",
+        "x": 70,
+        "y": 47,
+        "titulo": "La muñeca",
+        "cuerpo": "En el otro brazo sostiene una muñeca de piel oscura, abrazada contra el pecho. Su significado lo contará el artesano: próximamente."
+      },
+      {
+        "id": "chalina",
+        "x": 69,
+        "y": 70,
+        "titulo": "La chalina",
+        "cuerpo": "Pieza que completa el traje. En el reportaje de Expreso (2024), la chalina fucsia lleva el sello de los mercedarios, la orden de la Virgen de la Merced a la que se dedica la fiesta.",
+        "material": "Chalina bordada con flecos dorados"
+      },
+      {
+        "id": "falda",
+        "x": 50,
+        "y": 84,
+        "titulo": "La falda y la enagua",
+        "cuerpo": "Una enagua de colores vivos y una falda ancha bordada con pedrería visten a la Mama Negra, según el reportaje de Expreso (2024).",
+        "material": "Falda con vueltas moradas y doradas"
+      }
+    ],
+    "multimedia": [
+      {
+        "id": "mama-negra-latacunga-pase-maquillaje-pincel",
+        "tipo": "imagen",
+        "url": "/personajes/mama-negra-latacunga/mama-negra-latacunga-pase-maquillaje-pincel.webp",
+        "titulo": "proceso",
+        "altText": "Primer plano de la Mama Negra mientras le pintan los labios con un pincel: rostro oscuro, pestañas largas y una diadema de flores y piedras de colores",
+        "descripcion": "Retoques de maquillaje: labios, pestañas y la diadema de flores y piedras de colores.",
+        "orden": 1
+      },
+      {
+        "id": "mama-negra-latacunga-pase-capa-roja-y-guagua-en-el-hombro",
+        "tipo": "imagen",
+        "url": "/personajes/mama-negra-latacunga/mama-negra-latacunga-pase-capa-roja-y-guagua-en-el-hombro.webp",
+        "altText": "La Mama Negra con los brazos abiertos, blusa turquesa, capa roja y la guagua sobre el hombro, frente a un edificio blanco.",
+        "titulo": "en-pase",
+        "descripcion": "La Mama Negra con su capa abierta y la guagua al hombro.",
+        "orden": 2
+      },
+      {
+        "id": "mama-negra-latacunga-pase-brazos-en-alto-caballo-blanco",
+        "tipo": "imagen",
+        "url": "/personajes/mama-negra-latacunga/mama-negra-latacunga-pase-brazos-en-alto-caballo-blanco.webp",
+        "altText": "La Mama Negra montada en un caballo blanco con pompones turquesa y naranja, con los brazos en alto y un traje amarillo con adornos dorados.",
+        "titulo": "en-pase",
+        "descripcion": "A caballo, con los brazos en alto, saludando a la gente.",
+        "orden": 3
+      },
+      {
+        "id": "mama-negra-latacunga-pase-primer-plano-encaje-y-collares",
+        "tipo": "imagen",
+        "url": "/personajes/mama-negra-latacunga/mama-negra-latacunga-pase-primer-plano-encaje-y-collares.webp",
+        "altText": "Primer plano de la Mama Negra con tocado de cuentas y blusa de encaje blanco con adornos amarillos y turquesa, junto a su guagua.",
+        "titulo": "en-pase",
+        "descripcion": "El encaje, las cuentas y el tocado de la Mama Negra de cerca.",
+        "orden": 4
+      },
+      {
+        "id": "mama-negra-latacunga-pase-comparsa-morada-en-la-calle",
+        "tipo": "imagen",
+        "url": "/personajes/mama-negra-latacunga/mama-negra-latacunga-pase-comparsa-morada-en-la-calle.webp",
+        "altText": "Comparsa de la fiesta de la Mama Negra bailando en la calle, con trajes morados y dorados.",
+        "titulo": "en-pase",
+        "descripcion": "La comparsa baila por la calle en la fiesta de la Mama Negra.",
+        "orden": 5
+      },
+      {
+        "id": "mama-negra-latacunga-iman-con-biberon-y-guagua",
+        "tipo": "imagen",
+        "url": "/personajes/mama-negra-latacunga/mama-negra-latacunga-iman-con-biberon-y-guagua.webp",
+        "altText": "Imán artesanal de la Mama Negra: figura pintada a mano con un biberón en alto, la guagua en brazos y falda naranja, sobre una superficie negra.",
+        "titulo": "proceso",
+        "descripcion": "El imán de la Mama Negra, pintado a mano.",
+        "orden": 6
+      }
+    ],
+    "imagenBanner": "/personajes/mama-negra-latacunga/mama-negra-latacunga-pase-capa-roja-y-guagua-en-el-hombro.webp"
+  },
+  {
+    "id": "curiquingue",
+    "slug": "curiquingue",
+    "experiencia": true,
+    "variantes": [],
+    "elementos": [],
+    "apariciones": [],
+    "testimonios": [],
+    "tags": [],
+    "publicadoEn": "2026-12-11T12:00:00",
+    "createdAt": "2026-12-11T12:00:00",
+    "updatedAt": "2026-12-11T12:00:00",
+    "nombre": "Curiquingue",
+    "nombresAlt": [
+      "Caracara andino"
+    ],
+    "resumen": "El Curiquingue es el ave sagrada de los Andes que baila en el Pase del Niño de Riobamba. Antes de la llegada de los españoles, incas y cañaris veían en el curiquingue, un caracara andino, el anuncio de una buena cosecha, y le dedicaban una danza en los tiempos del aporque (Hallmay Pacha, hacia diciembre) y de la cosecha (Pallay Pacha, hacia junio).\n\nHoy el danzante que lo encarna se viste de celeste, con piedras y trozos de vidrio, y salta y zapatea entre los demás personajes del pase. El curiquingue también desfila en la Mama Negra de Latacunga.",
+    "resumenCorto": "Un ave sagrada que anunciaba la buena cosecha baila hoy, de celeste, entre los personajes del Pase del Niño.",
+    "descripcion": "<h2>El ave que anunciaba la cosecha</h2><p>El curiquingue es un caracara andino al que incas y cañaris consideraban sagrado: su aparición anunciaba una buena cosecha. Por eso se le dedicaba una danza en dos momentos del calendario agrícola: Hallmay Pacha, el tiempo del aporque (hacia diciembre), y Pallay Pacha, el de la cosecha (hacia junio).</p><h2>El curiquingue de Riobamba</h2><p>En el Pase del Niño de Riobamba, el danzante que lo encarna viste de celeste, con piedras y trozos de vidrio, y baila saltando y zapateando. Comparte la calle con otros personajes de la colección, como el Danzante, el Payaso, el Perro y el Diablo de lata, y con el Sacha Runa.</p><h2>También en la Mama Negra</h2><p>Los curiquingues también marchan en la fiesta de la Mama Negra, en Latacunga, junto a las cholas y los champuseros.</p>",
+    "simbolismo": "El Curiquingue guarda la memoria de un ave que, para los pueblos andinos, anunciaba la buena cosecha: su danza acompañaba los momentos clave del ciclo agrícola. En el pase, ese baile ancestral sigue marcando el compás junto a los demás personajes.",
+    "origen": "prehispanico",
+    "imagenPortada": "/personajes/curiquingue/curiquingue-hero-figura-frontal.webp",
+    "imagenBannerPosicion": "50% 10%",
+    "tarjeta": {
+      "nombre": "Curiquingue",
+      "serie": 2,
+      "orden": 2,
+      "ilustracion": "/personajes/curiquingue/curiquingue-tarjeta-ilustracion.png",
+      "icono": "/personajes/curiquingue/curiquingue-tarjeta-icono.png",
+      "color": "#6184B6",
+      "llena": true
+    },
+    "narrativa": {
+      "leyenda": "Cuando el curiquingue aparecía, los pueblos andinos sabían que la cosecha sería buena.",
+      "palabrasClave": [
+        "curiquingue",
+        "cosecha",
+        "Hallmay Pacha",
+        "Pallay Pacha"
+      ],
+      "secreto": "En el Cañar incásico, el plumaje del curiquingue señalaba poder político, económico y religioso, según un guía local citado por El Telégrafo.",
+      "capitulos": [
+        {
+          "titulo": "El ave que anunciaba la buena cosecha",
+          "texto": "Para incas y cañaris, el curiquingue —un caracara andino— era un ave sagrada: verla era señal de que la cosecha sería buena. Esa memoria sigue viva en la danza que hoy lleva su nombre."
+        },
+        {
+          "titulo": "Dos danzas en el calendario",
+          "texto": "La tradición ubica el baile del curiquingue en dos momentos del ciclo agrícola: Hallmay Pacha, el tiempo del aporque, hacia diciembre, y Pallay Pacha, el de la cosecha, hacia junio."
+        },
+        {
+          "titulo": "De celeste y con vidrios",
+          "texto": "En el Pase del Niño de Riobamba, el danzante del curiquingue viste de celeste, adornado con piedras y trozos de vidrio, y baila saltando y zapateando entre los demás personajes de la fiesta."
+        }
+      ]
+    },
+    "hotspots": [
+      {
+        "id": "cono",
+        "x": 49,
+        "y": 22,
+        "titulo": "El cono florido",
+        "cuerpo": "Un cono alto, de celeste a rosa, corona la figura y remata en un ramo de flores rojas y cintas de colores. Su significado lo contará el artesano: próximamente.",
+        "material": "Cono de tela con flores y cintas"
+      },
+      {
+        "id": "antifaz",
+        "x": 49,
+        "y": 37,
+        "titulo": "El antifaz y el pico",
+        "cuerpo": "Un antifaz y un pico dorados convierten a la persona en ave: es lo que lo identifica como el curiquingue, el caracara sagrado de los Andes.",
+        "material": "Antifaz y pico dorados"
+      },
+      {
+        "id": "alas",
+        "x": 19,
+        "y": 44,
+        "titulo": "Las alas",
+        "cuerpo": "Alas azules y plateadas abiertas a cada lado: el ave en vuelo. En el traje de Riobamba domina el celeste, con piedras y trozos de vidrio (El Universo, 2014).",
+        "material": "Alas azules con plata y detalles turquesa"
+      },
+      {
+        "id": "delantal",
+        "x": 49,
+        "y": 58,
+        "titulo": "El delantal de las palomas",
+        "cuerpo": "Un delantal negro bordado con palomas, flores y un corazón, con flecos dorados. Su significado lo contará el artesano: próximamente.",
+        "material": "Delantal bordado con flecos dorados"
+      }
+    ],
+    "multimedia": []
+  },
+  {
+    "id": "sacha-runa",
+    "slug": "sacha-runa",
+    "experiencia": true,
+    "variantes": [],
+    "elementos": [],
+    "apariciones": [],
+    "testimonios": [],
+    "tags": [],
+    "publicadoEn": "2026-12-11T12:00:00",
+    "createdAt": "2026-12-11T12:00:00",
+    "updatedAt": "2026-12-11T12:00:00",
+    "nombre": "Sacha Runa",
+    "nombreKichwa": "Sacha Runa",
+    "nombresAlt": [
+      "Sacharuna",
+      "Hombre del monte"
+    ],
+    "resumen": "El Sacha Runa —del kichwa sacha, monte o selva, y runa, persona— es el «hombre del monte»: un ser cubierto de musgo que representa al espíritu del páramo y baila en el Pase del Niño de Riobamba. Se lo considera protector del páramo y de sus animales, y por eso los perros del pase lo cuidan.\n\nCada comunidad lo viste a su manera: según un estudio de la Universidad Nacional de Chimborazo, el musgo lo define y el resto de sus rasgos depende de quien lo interpreta.",
+    "resumenCorto": "El hombre del monte baja cubierto de musgo a bailar en el Pase del Niño: espíritu y protector del páramo.",
+    "descripcion": "<h2>El hombre del monte</h2><p>Sacha Runa viene del kichwa: <em>sacha</em>, selva o monte, y <em>runa</em>, persona. Se lo traduce como «hombre de la selva» o «del monte», y también como «espíritu de la montaña». Mucha gente lo asocia con el «diablo del monte» y lo ve como protector del páramo y de sus animales.</p><h2>Cubierto de musgo</h2><p>En el Pase del Niño Rey de Reyes de Riobamba se lo representa cubierto de musgo; el resto de sus rasgos depende de la comunidad que lo interpreta.</p><h2>Los perros lo cuidan</h2><p>En el pase, los perros protegen al Sacha Runa. Por eso comparten la fiesta con otros personajes de la colección, como el Perro, el Danzante, el Payaso y el Diablo de lata.</p>",
+    "simbolismo": "El Sacha Runa es el monte hecho persona: el espíritu del páramo que baja a la fiesta cubierto de musgo. Su figura mantiene presente a la montaña y a sus animales dentro de la fiesta del Niño.",
+    "origen": "prehispanico",
+    "imagenPortada": "/personajes/sacha-runa/sacha-runa-hero-figura-frontal.webp",
+    "imagenBannerPosicion": "50% 10%",
+    "tarjeta": {
+      "nombre": "Sacha Runa",
+      "serie": 2,
+      "orden": 1,
+      "ilustracion": "/personajes/sacha-runa/sacha-runa-tarjeta-ilustracion.png",
+      "icono": "/personajes/sacha-runa/sacha-runa-tarjeta-icono.png",
+      "color": "#418351",
+      "llena": true
+    },
+    "narrativa": {
+      "leyenda": "Cuando el monte baja a la fiesta, viene cubierto de musgo y los perros lo cuidan.",
+      "palabrasClave": [
+        "sacha",
+        "runa",
+        "musgo",
+        "páramo"
+      ],
+      "secreto": "Según un estudio de la Universidad Nacional de Chimborazo, el Sacha Runa se representa cubierto de musgo, pero el resto de sus rasgos depende de la comunidad que lo interpreta.",
+      "capitulos": [
+        {
+          "titulo": "El nombre del monte",
+          "texto": "Sacha es monte o selva en kichwa; runa, persona. El Sacha Runa es el «hombre del monte», también entendido como el espíritu de la montaña, y muchos lo asocian con el «diablo del monte»."
+        },
+        {
+          "titulo": "Un ser cubierto de musgo",
+          "texto": "En el Pase del Niño Rey de Reyes de Riobamba se lo representa cubierto de musgo, como si el páramo mismo hubiera bajado a bailar. El resto de su atuendo cambia según la comunidad que lo interpreta."
+        },
+        {
+          "titulo": "Los perros lo protegen",
+          "texto": "Entre los personajes del Pase del Niño —el Danzante, el Payaso, el Perro, el Curiquingue, el Diablo de lata—, el Sacha Runa tiene un lugar especial: los perros lo protegen durante el desfile."
+        }
+      ]
+    },
+    "hotspots": [
+      {
+        "id": "mascara",
+        "x": 48,
+        "y": 31,
+        "titulo": "La máscara verde",
+        "cuerpo": "Ojos redondos, lunares dorados y una sonrisa ancha con la lengua afuera: así lo muestra el imán. Cada comunidad lo viste a su manera, así que su rostro cambia según quien lo interpreta.",
+        "material": "Máscara verde con lunares dorados"
+      },
+      {
+        "id": "cabellera",
+        "x": 18,
+        "y": 52,
+        "titulo": "La cabellera trenzada",
+        "cuerpo": "Una melena larga de cuerdas trenzadas, amarillas en el imán, le cae hasta la cintura. Su significado lo contará el artesano: próximamente.",
+        "material": "Cuerdas trenzadas"
+      },
+      {
+        "id": "latigo",
+        "x": 83,
+        "y": 34,
+        "titulo": "El látigo",
+        "cuerpo": "Lo alza en una mano, con el mango de madera. Su significado lo contará el artesano: próximamente."
+      },
+      {
+        "id": "musgo",
+        "x": 46,
+        "y": 68,
+        "titulo": "El traje de musgo",
+        "cuerpo": "Lo que lo define: según el estudio de la UNACH, el Sacha Runa se representa cubierto de musgo, lo que lo muestra como parte del páramo.",
+        "material": "Traje cubierto de musgo"
+      }
+    ],
+    "multimedia": []
   }
 ]
