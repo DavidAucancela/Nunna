@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion, useSpring } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { anclasDeEscenas, usePasosAnclados } from "@/lib/scroll-por-pasos";
+import { serieDe } from "@/lib/series";
 import {
   CirculoColeccion,
   ordenTarjeta,
@@ -136,7 +137,8 @@ function QrVisual({ tarjetas }: VisualProps) {
 function GuardarVisual({ tarjetas }: VisualProps) {
   const t = useTranslations("home.producto");
   // Muestra: la mitad de la colección guardada, empezando por el personaje destacado.
-  const orden = ordenTarjeta(tarjetas);
+  // Solo la serie del personaje destacado: es el reverso de seis círculos que tiene en la mano.
+  const orden = ordenTarjeta(tarjetas.filter((p) => serieDe(p.tarjeta) === 1));
   const guardados = new Set([DESTACADO, ...orden.map((p) => p.slug).filter((s) => s !== DESTACADO)].slice(0, 3));
   return (
     <PhoneMock>

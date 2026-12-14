@@ -1,6 +1,7 @@
 // Contacto por WhatsApp: no hay carrito ni pago en el sitio. La persona elige sus personajes en
 // /personajes (modo compra), ve el precio, elige la entrega (envío o retiro) y se abre un chat con el pedido ya escrito.
 
+import { TOTAL_COLECCION } from "../series";
 import { PRECIOS, TAMANO_COLECCION, TAMANO_TRIO, cotizar } from "./precios";
 
 /** Solo dígitos: wa.me exige el número internacional sin "+", espacios ni guiones. */
@@ -31,7 +32,8 @@ const TEXTOS = {
     serian: (n: number) => (n === 1 ? "Sería" : "Serían"),
     con: "con la",
     unidad: (n: number) => (n === 1 ? `a $${PRECIOS.unidad}` : `a $${PRECIOS.unidad} cada uno`),
-    coleccion: `colección completa ${TAMANO_COLECCION} × $${PRECIOS.coleccion}`,
+    coleccion: `promo ${TAMANO_COLECCION} × $${PRECIOS.coleccion}`,
+    completa: (precio: number) => `colección completa ${TOTAL_COLECCION} × $${precio}`,
     trio: `promo ${TAMANO_TRIO} × $${PRECIOS.trio}`,
     total: (t: number) => `$${t} en total`,
     masEnvio: (t: number) => `$${t} más el envío`,
@@ -53,7 +55,8 @@ const TEXTOS = {
     serian: () => "That's",
     con: "with the",
     unidad: (n: number) => (n === 1 ? `at $${PRECIOS.unidad}` : `at $${PRECIOS.unidad} each`),
-    coleccion: `full collection ${TAMANO_COLECCION} × $${PRECIOS.coleccion}`,
+    coleccion: `${TAMANO_COLECCION} × $${PRECIOS.coleccion} deal`,
+    completa: (precio: number) => `full collection ${TOTAL_COLECCION} × $${precio}`,
     trio: `${TAMANO_TRIO} × $${PRECIOS.trio} deal`,
     total: (t: number) => `$${t} in total`,
     masEnvio: (t: number) => `$${t} plus shipping`,
@@ -85,6 +88,8 @@ export function lineaPrecio(cantidad: number, locale: string, { envio = true }: 
   if (c.trios > 0) promos.push(c.trios > 1 ? `${c.trios} × ${t.trio}` : t.trio);
   let detalle: string;
   if (promos.length === 0) detalle = t.unidad(c.sueltos);
+  // Los 12 de las dos series: la colección completa, no "2 × promo".
+  else if (c.cantidad === TOTAL_COLECCION) detalle = `${t.con} ${t.completa(c.total)}`;
   else if (promos.length === 1 && c.sueltos === 0 && c.colecciones + c.trios === 1) detalle = `${t.con} ${promos[0]}`;
   else detalle = `(${[...promos, ...(c.sueltos > 0 ? [`${c.sueltos} × $${PRECIOS.unidad}`] : [])].join(" + ")})`;
   const monto = envio ? t.masEnvio(c.total) : t.total(c.total);

@@ -37,6 +37,9 @@ describe("cotizar", () => {
     [4, 14, "trio"],
     [5, 18, "trio"],
     [6, 20, "coleccion"],
+    [7, 24, "coleccion"],
+    [9, 30, "coleccion"],
+    [12, 40, "coleccion"],
   ] as const)("%i imanes → $%i (%s)", (n, total, promo) => {
     const c = cotizar(n);
     expect(c.total).toBe(total);
@@ -61,7 +64,9 @@ describe("lineaPrecio", () => {
     expect(lineaPrecio(2, "es")).toBe("Serían 2 imanes a $4 cada uno: $8 más el envío.");
     expect(lineaPrecio(3, "es")).toBe("Serían 3 imanes con la promo 3 × $10: $10 más el envío.");
     expect(lineaPrecio(4, "es")).toBe("Serían 4 imanes (promo 3 × $10 + 1 × $4): $14 más el envío.");
-    expect(lineaPrecio(6, "es")).toBe("Serían 6 imanes con la colección completa 6 × $20: $20 más el envío.");
+    expect(lineaPrecio(6, "es")).toBe("Serían 6 imanes con la promo 6 × $20: $20 más el envío.");
+    expect(lineaPrecio(12, "es")).toBe("Serían 12 imanes con la colección completa 12 × $40: $40 más el envío.");
+    expect(lineaPrecio(9, "es")).toBe("Serían 9 imanes (promo 6 × $20 + promo 3 × $10): $30 más el envío.");
     expect(lineaPrecio(3, "en")).toBe("That's 3 magnets with the 3 × $10 deal: $10 plus shipping.");
   });
   it("el retiro no menciona el envío", () => {

@@ -3,9 +3,10 @@
 //
 // En la web es UNA sola colección (decisión del autor, 2026-12-11: no se muestra "Serie I/II"). `serie` solo
 // dice a qué tarjeta impresa pertenece cada personaje: cada tarjeta tiene su propio reverso de 6 círculos: la Serie I es la tarjeta V2 ya
-// impresa (los 6 primeros personajes, sin campo `serie`) y la Serie II es la tarjeta nueva (Mama Negra,
-// Curiquingue, Sacha Runa, Rey Moro, Capitán y Ángel de la Estrella — los 12 están publicados desde 2026-12-12,
-// con material temporal). La colección completa son las dos series (12) y es lo que abre el pase final. Decisión del autor, 2026-12-11 — ver docs/PLAN-MAMA-NEGRA-SACHA-CURIQUINGUE.md §0.
+// impresa (los 6 primeros personajes, sin campo `serie`) y la Serie II es la tarjeta nueva (Sacha Runa, Curiquingue,
+// Mama Negra, Rey Moro, Capitán y Ángel de la Estrella). Desde 2026-12-14 los tres últimos están como "próximamente"
+// (`PROXIMOS`): su ficha completa quedó apartada en `lib/data/personajes-pendientes.json` hasta tener su arte de la tarjeta.
+// La colección completa son las dos series (12) y es lo que da el título de Guardián. Decisión del autor, 2026-12-11 — ver docs/PLAN-MAMA-NEGRA-SACHA-CURIQUINGUE.md §0.
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Círculos del reverso de cada tarjeta. */
@@ -34,11 +35,20 @@ export interface PersonajeProximo {
 }
 
 /**
- * Los que tienen lugar en su serie pero todavía no tienen ficha. Hoy no queda ninguno (los 12 están publicados);
- * el mecanismo sigue por si la colección crece: se agrega `{ id, nombre, serie, orden }` aquí y, al publicar la
- * ficha, se borra y su entrada en `personajes.json` ocupa el mismo `orden` (así el reverso de la tarjeta no cambia).
+ * Los que tienen lugar en su serie pero todavía no se publican: se ven como "próximamente" donde la colección los
+ * necesita (`/personajes`, `/mis-personajes`, el reverso de la tarjeta) y no existen en ningún otro sitio (sin ficha,
+ * sin QR público, sin cross-sell, sin pase final). Para agregar uno: `{ id, nombre, serie, orden }` aquí.
+ *
+ * Para PUBLICAR uno de los apartados: mover su entrada de `lib/data/personajes-pendientes.json` a `personajes.json`
+ * (mismo `orden`, así el reverso de la tarjeta no cambia), borrarlo de esta lista, mover su QR de
+ * `recursos/qr-imprenta/` solo si hace falta (el QR de imprenta NO va en `public/`) y volver a poner su
+ * `personajeSlug` en los waypoints del recorrido que lo nombran (hoy "Ángel" y "Rey Moro" de Latacunga son texto propio).
  */
-export const PROXIMOS: readonly PersonajeProximo[] = [];
+export const PROXIMOS: readonly PersonajeProximo[] = [
+  { id: "rey-moro", nombre: "Rey Moro", serie: 2, orden: 4 },
+  { id: "capitan", nombre: "Capitán", serie: 2, orden: 5 },
+  { id: "angel-de-la-estrella", nombre: "Ángel de la Estrella", serie: 2, orden: 6 },
+];
 
 export function proximosDeSerie(serie: number): PersonajeProximo[] {
   return PROXIMOS.filter((p) => p.serie === serie).sort((a, b) => a.orden - b.orden);

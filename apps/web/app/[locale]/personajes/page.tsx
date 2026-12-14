@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getPersonajes } from "@/lib/data";
 import { localeAlternates } from "@/lib/seo";
+import { porSerieYOrden, serieDe } from "@/lib/series";
 import {
   PersonajesColeccion,
   type PersonajeColeccion,
@@ -28,9 +29,11 @@ export default async function PersonajesPage({ params }: PersonajesPageProps) {
   const tc = await getTranslations({ locale, namespace: "comun" });
 
   const personajes: PersonajeColeccion[] = (await getPersonajes({ locale, withImage: true }))
-    .sort((a, b) => (a.tarjeta?.orden ?? 99) - (b.tarjeta?.orden ?? 99))
+    .sort(porSerieYOrden)
     // Nombre e ícono impresos en la tarjeta: lo que la persona tiene en la mano.
     .map((p) => ({
+      serie: serieDe(p.tarjeta),
+      orden: p.tarjeta?.orden ?? 99,
       slug: p.slug,
       nombre: p.tarjeta?.nombre ?? p.nombre,
       origen: p.origen ? tc(`origen.${p.origen}`) : undefined,

@@ -19,9 +19,14 @@ import { LoginModal } from "@/modules/auth/components/LoginModal";
 import { PasoEntrega, type Entrega } from "@/modules/contacto/components/PasoEntrega";
 import { PasoEnviar, type AccesoEnvio } from "@/modules/contacto/components/PasoEnviar";
 import { ResumenPedido } from "@/modules/contacto/components/ResumenPedido";
+import { PROXIMOS, TOTAL_COLECCION, type PersonajeProximo } from "@/lib/series";
 import { TARJETA } from "./TarjetaNunna";
 
 export interface PersonajeColeccion {
+  /** Tarjeta impresa a la que pertenece (dato interno: la web muestra una sola colección). */
+  serie: number;
+  /** Lugar en el reverso de esa tarjeta. */
+  orden: number;
   slug: string;
   /** Nombre impreso en la tarjeta ("Diablo Huma"). */
   nombre: string;
@@ -140,7 +145,18 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
   const elegidosDatos = personajes.filter((p) => elegidos.includes(p.slug));
   const nombres = elegidosDatos.map((p) => p.nombre);
   const todos = elegidos.length === personajes.length;
-  const elegirTodos = () => setElegidos(personajes.map((p) => p.slug));
+  // "Completar los 6": suma los que falten (en el orden de las tarjetas) hasta llegar al pack de 6.
+  const completarPack = () =>
+    setElegidos((l) => {
+      const faltan = TAMANO_COLECCION - l.length;
+      if (faltan <= 0) return l;
+      const libres = personajes
+        .filter((p) => !l.includes(p.slug))
+        .sort((a, b) => a.serie - b.serie || a.orden - b.orden)
+        .slice(0, faltan)
+        .map((p) => p.slug);
+      return [...l, ...libres];
+    });
   const total = cotizar(elegidos.length).total;
 
   // Sin Supabase (dev) no hay cuentas: se envía sin pedir sesión, igual que el resto del sitio.
@@ -170,7 +186,7 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
   const alcanzable = (n: Paso) => n === 1 || (elegidos.length > 0 && (n <= 3 || entrega !== null));
 
   const encabezado = !comprando
-    ? { eyebrow: t("eyebrow"), titulo: t("titulo"), texto: ready && guardados > 0 ? t("progreso", { n: guardados, total: personajes.length }) : t("lema") }
+    ? { eyebrow: t("eyebrow"), titulo: t("titulo"), texto: ready && guardados > 0 ? t("progreso", { n: guardados, total: TOTAL_COLECCION }) : t("lema") }
     : paso === 1
       ? {
           eyebrow: t("paso_de", { n: 1, total: 4 }),
@@ -181,6 +197,8 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
             precioTrio: PRECIOS.trio,
             coleccion: TAMANO_COLECCION,
             precioColeccion: PRECIOS.coleccion,
+            completa: TOTAL_COLECCION,
+            precioCompleta: cotizar(TOTAL_COLECCION).total,
           }),
         }
       : paso === 2
@@ -197,9 +215,7 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
   } as const;
 
   // ── Círculos (colección y paso 1) ─────────────────────────────────────────────
-  const circulos = (
-    <ul className="mx-auto grid max-w-md grid-cols-2 gap-x-5 gap-y-8 sm:max-w-2xl sm:grid-cols-3 lg:max-w-none lg:grid-cols-6 lg:gap-x-6">
-      {personajes.map((p) => {
+  const itemCirculo = (p: PersonajeColeccion) => {
         const guardado = tiene(p.slug);
         const elegido = comprando && elegidos.includes(p.slug);
         const brilla = comprando ? elegido : guardado;
@@ -311,25 +327,55 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
             </AnimatePresence>
           </li>
         );
-      })}
-    </ul>
+  };
+
+  // Un círculo vacío por cada personaje que aún no tiene ficha: ocupa su lugar en la colección.
+  const itemProximo = (x: PersonajeProximo) => (
+    <li key={x.id} className="relative mx-auto w-full max-w-[160px]" aria-label={t("proximo_aria", { nombre: x.nombre })}>
+      <span
+        aria-hidden="true"
+        className="relative flex aspect-square w-full items-center justify-center rounded-full border-[3px] border-dashed border-[#3A3633]"
+      >
+        <span className="font-serif text-4xl font-black text-stone-600">?</span>
+      </span>
+      <span className={`${comprando ? "mt-5" : "mt-3"} flex flex-col items-center gap-0.5 text-center`}>
+        <span className="font-serif text-lg font-bold leading-tight text-stone-500">{x.nombre}</span>
+        <span className="text-[10px] uppercase tracking-[0.18em] text-acento-dorado/80">{t("pronto")}</span>
+      </span>
+    </li>
+  );
+
+  // Una sola colección: los publicados (en el orden de las tarjetas) y, al final, los que llegan pronto.
+  const publicados = [...personajes].sort((a, b) => a.serie - b.serie || a.orden - b.orden);
+  const slugsTodos = publicados.map((p) => p.slug);
+  const completo = slugsTodos.length > 0 && slugsTodos.every((x) => elegidos.includes(x));
+
+  const circulos = (
+    <>
+      {comprando && slugsTodos.length > 0 && (
+        <div className="mb-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setElegidos(completo ? [] : slugsTodos)}
+            className="rounded-full border border-borde-sutil px-4 py-2 text-sm font-medium text-stone-300 transition-colors hover:border-acento-dorado hover:text-acento-dorado"
+          >
+            {completo
+              ? t("quitar_todos")
+              : t("elegir_todos", { n: slugsTodos.length, precio: cotizar(slugsTodos.length).total })}
+          </button>
+        </div>
+      )}
+      <ul className="mx-auto grid max-w-md grid-cols-2 gap-x-5 gap-y-8 sm:max-w-2xl sm:grid-cols-3 lg:max-w-none lg:grid-cols-6 lg:gap-x-6">
+        {publicados.map(itemCirculo)}
+        {PROXIMOS.map(itemProximo)}
+      </ul>
+    </>
   );
 
   // ── Contenido de cada paso ────────────────────────────────────────────────────
   const contenidoPaso =
     paso === 1 ? (
-      <>
-        <div className="mb-5 flex justify-center">
-          <button
-            type="button"
-            onClick={() => (todos ? setElegidos([]) : elegirTodos())}
-            className="rounded-full border border-borde-sutil px-4 py-2 text-sm font-medium text-stone-300 transition-colors hover:border-acento-dorado hover:text-acento-dorado"
-          >
-            {todos ? t("quitar_todos") : t("elegir_todos", { n: personajes.length, precio: PRECIOS.coleccion })}
-          </button>
-        </div>
-        {circulos}
-      </>
+      circulos
     ) : paso === 2 ? (
       <div className="mx-auto flex max-w-2xl flex-col gap-6">
         <ul className="flex flex-wrap justify-center gap-2" aria-label={t("tus_personajes")}>
@@ -367,7 +413,7 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
             </li>
           )}
         </ul>
-        <ResumenPedido cantidad={elegidos.length} onCompletar={elegirTodos} />
+        <ResumenPedido cantidad={elegidos.length} onCompletar={completarPack} />
       </div>
     ) : paso === 3 ? (
       <PasoEntrega valor={entrega} onCambio={setEntrega} />
@@ -530,14 +576,6 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
             {comprando ? contenidoPaso : circulos}
           </motion.div>
         </AnimatePresence>
-
-        {!comprando && (
-          <p className="mt-10 text-center text-xs uppercase tracking-[0.25em] text-stone-500 sm:text-sm">
-            <span className="mr-2 text-acento-dorado" aria-hidden="true">✦</span>
-            {t("proximamente")}
-            <span className="ml-2 text-acento-dorado" aria-hidden="true">✦</span>
-          </p>
-        )}
 
         {/* Barra de abajo: siempre a mano mientras se recorre la página. */}
         <div className="pointer-events-none sticky bottom-0 z-20 -mx-4 mt-8 bg-gradient-to-t from-fondo-oscuro via-fondo-oscuro/90 to-transparent px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-6 sm:-mx-6 sm:px-6">

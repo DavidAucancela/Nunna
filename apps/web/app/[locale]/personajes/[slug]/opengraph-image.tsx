@@ -22,17 +22,31 @@ export async function generateStaticParams() {
   return personajes.map((p) => ({ slug: p.slug }));
 }
 
-/** PNG de `public/` como data URI (satori no lee rutas del sitio ni WebP). */
-async function pngDataUri(ruta: string): Promise<string> {
+/** PNG de `public/` como data URI (satori no lee rutas del sitio ni WebP) + sus dimensiones. */
+async function pngDataUri(ruta: string): Promise<{ uri: string; ancho: number; alto: number }> {
   const buf = await readFile(path.join(process.cwd(), "public", ruta));
-  return `data:image/png;base64,${buf.toString("base64")}`;
+  return {
+    uri: `data:image/png;base64,${buf.toString("base64")}`,
+    // Cabecera IHDR del PNG: ancho y alto, 4 bytes cada uno (big-endian).
+    ancho: buf.readUInt32BE(16),
+    alto: buf.readUInt32BE(20),
+  };
 }
+
+// Recuadro del arte dentro de la imagen para compartir.
+const CAJA_W = 380;
+const CAJA_H = 470;
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const personaje = await getPersonaje(slug);
   const tarjeta = personaje?.tarjeta;
-  const ilustracion = tarjeta ? await pngDataUri(tarjeta.ilustracion) : null;
+  const arte = tarjeta ? await pngDataUri(tarjeta.ilustracion) : null;
+  // Arte `llena`: cubre el recuadro alineado ARRIBA (satori no soporta `object-position`): con las
+  // figuras verticales de la Serie II se recortan los pies, no la cabeza.
+  const cubre = arte ? Math.max(CAJA_W / arte.ancho, CAJA_H / arte.alto) : 1;
+  const cubreW = arte ? Math.round(arte.ancho * cubre) : CAJA_W;
+  const cubreH = arte ? Math.round(arte.alto * cubre) : CAJA_H;
   const nombre = personaje?.nombre ?? "Nunna";
   // Nombre secundario: el impreso en la tarjeta si difiere (Diablo Huma), si no el kichwa.
   const secundario =
@@ -72,11 +86,12 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               gap: 56,
             }}
           >
-            {ilustracion && (
+            {arte && (
               <div
                 style={{
-                  width: 380,
-                  height: 470,
+                  position: "relative",
+                  width: CAJA_W,
+                  height: CAJA_H,
                   display: "flex",
                   alignItems: "flex-end",
                   justifyContent: "center",
@@ -84,14 +99,31 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                   borderRadius: tarjeta?.llena ? 10 : 0,
                 }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- satori no usa next/image */}
-                <img
-                  src={ilustracion}
-                  alt=""
-                  width={380}
-                  height={470}
-                  style={{ objectFit: tarjeta?.llena ? "cover" : "contain", width: 380, height: 470 }}
-                />
+                {tarjeta?.llena ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- satori no usa next/image
+                  <img
+                    src={arte.uri}
+                    alt=""
+                    width={cubreW}
+                    height={cubreH}
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: Math.round((CAJA_W - cubreW) / 2),
+                      width: cubreW,
+                      height: cubreH,
+                    }}
+                  />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element -- satori no usa next/image
+                  <img
+                    src={arte.uri}
+                    alt=""
+                    width={CAJA_W}
+                    height={CAJA_H}
+                    style={{ objectFit: "contain", width: CAJA_W, height: CAJA_H }}
+                  />
+                )}
               </div>
             )}
             <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
