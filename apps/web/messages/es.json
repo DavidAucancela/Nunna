@@ -148,14 +148,7 @@
       "calendario": "Cuándo es",
       "sugeridos": "Sigue con otro pase",
       "paradas": "{n, plural, one {# parada} other {# paradas}}"
-    },
-    "recorrido_visual_titulo": "Recorre el pase",
-    "recorrido_visual_intro": "Desplázate para seguir el pase, parada por parada.",
-    "recorrido_visual_elemento_label": "Elemento del pase",
-    "recorrido_visual_personaje_label": "Personaje",
-    "recorrido_visual_fallback_nota": "Versión simplificada — activa el movimiento para la experiencia completa.",
-    "recorrido_visual_scroll_hint": "Desplázate para avanzar",
-    "ver_ficha_personaje": "Ver la ficha de {nombre}"
+    }
   },
   "error": {
     "404": "Página no encontrada",
@@ -256,16 +249,20 @@
     "parada_guardado": "Parada {n} · se unió el {fecha}",
     "parada_conmigo": "Parada {n} · en tu comparsa",
     "parada_libre": "Parada {n} · puesto libre",
+    "parada_proximamente": "Parada {n} · próximamente",
+    "proximo_texto": "Todavía no sale a la calle: llega pronto.",
+    "proximamente": "Próximamente",
+    "meta_proximos": "{n, plural, one {# de ellos llega pronto.} other {# de ellos llegan pronto.}}",
     "ver_su_ficha": "Ver su ficha",
     "certificado": "Certificado",
     "conseguir_iman": "Conseguir su imán",
     "meta": "Meta · la plaza",
-    "meta_texto": "Cuando los {total} bailen contigo, se abre el recorrido del pase en primera persona.",
-    "meta_texto_completa": "Tu comparsa llegó completa: el recorrido del pase en primera persona es tuyo.",
-    "ver_recorrido": "Ver el recorrido",
+    "meta_texto": "Con {min} imanes se abre el pase final y sale a la calle con los que tengas. Con los {total}, sale completo.",
+    "meta_texto_completa": "Tu comparsa llegó completa: el pase final es tuyo.",
+    "ver_recorrido": "Entrar a tu pase",
     "meta_comparsa": "Tu comparsa completa",
     "meta_progreso": "{n} de {total} en tu comparsa",
-    "meta_premio": "Premio: el recorrido del pase en primera persona",
+    "meta_premio": "Premio: el pase final, con tu comparsa en la calle",
     "meta_conseguir": "{n, plural, one {Conseguir el que falta} other {Conseguir los # que faltan}}",
     "cert_guardian_boton": "Tu certificado de Guardián",
     "logros_titulo": "Tus logros",
@@ -279,14 +276,65 @@
     "cert_completado": "Logrado el {fecha}",
     "cert_numero": "Nº {n} de {total}",
     "cert_sello": "NUNNA · COLECCIÓN · ECUADOR · ",
-    "cert_sello_guardian": "GUARDIÁN DEL PASE · NUNNA · 6/6 · "
+    "cert_sello_guardian": "GUARDIÁN DEL PASE · NUNNA · {total}/{total} · ",
+    "meta_premio_bloqueado": "Con {min} imanes se abre tu pase: {n, plural, one {te falta #} other {te faltan #}}",
+    "meta_premio_abierto": "Tu pase sale con {n, plural, one {# personaje} other {# personajes}}. Cada imán que sumes se une al desfile."
   },
   "logros": {
     "origen_completo": "Maestro {origen}",
     "origen_completo_desc": "Reuniste todos los seres de origen {origen}.",
     "coleccion_completa": "Guardián del pase",
-    "coleccion_completa_desc": "Reuniste a los {total} seres del pase y abriste su recorrido en primera persona.",
+    "coleccion_completa_desc": "Reuniste a los {total} seres del pase y abriste el pase final.",
     "progreso_origen": "{n}/{total} {origen}"
+  },
+  "pase_final": {
+    "eyebrow": "Guardián del pase",
+    "titulo": "¡Tu pase sale a las calles!",
+    "intro": "Camina el pase y mira cómo cada personaje de tu colección se suma a tu comparsa.",
+    "desliza": "Avanza con el scroll para caminar tu pase",
+    "cargando": "Preparando el pase…",
+    "avance": "Avance del pase",
+    "saltar": "Ir a la plaza",
+    "se_une": "¡Se suma a tu comparsa!",
+    "en_el_pase": "Ya viene",
+    "ver_ficha": "Ver su ficha",
+    "cierre_titulo": "¡La comparsa está completa!",
+    "cierre_texto": "Los {total} bailan contigo en la plaza.",
+    "certificado": "Tu certificado de Guardián",
+    "volver": "Volver a tu colección",
+    "otra_vez": "Recorrer otra vez",
+    "bloqueado_titulo": "Tu pase te espera",
+    "bloqueado_texto": "Con {min} imanes se abre tu pase, y sale a la calle con los que tengas. {n, plural, one {Te falta # imán} other {Te faltan # imanes}} para abrirlo.",
+    "bloqueado_conseguir": "Conseguir imanes",
+    "elementos": {
+      "chamiza": {
+        "nombre": "Chamiza",
+        "texto": "¡Prendan la chamiza! La fogata de ramas secas se enciende en las vísperas y abre la fiesta."
+      },
+      "banda": {
+        "nombre": "Banda de pueblo",
+        "texto": "¡Ya viene la banda! Trompetas, bombo y platillos marcan el paso de toda la comparsa."
+      },
+      "prioste": {
+        "nombre": "Prioste",
+        "texto": "Él organiza y costea el pase, y comparte comida y bebida con todos. Sin prioste no hay pase."
+      },
+      "castillo": {
+        "nombre": "Castillo de fuegos",
+        "texto": "¡Ojo al castillo! Torre de carrizo con ruedas de pólvora que ilumina la noche de la fiesta."
+      },
+      "vaca-loca": {
+        "nombre": "Vaca loca",
+        "texto": "¡Cuidado, la vaca loca! Corre entre la gente con cohetes en los cuernos: el cierre más ruidoso."
+      }
+    },
+    "sonido_on": "Sonido",
+    "sonido_off": "Sin sonido",
+    "sonido_encender": "Activar el sonido del pase",
+    "sonido_apagar": "Silenciar el pase",
+    "cierre_titulo_parcial": "¡Tu comparsa llegó a la plaza!",
+    "cierre_texto_parcial": "{total, plural, one {Baila contigo # personaje.} other {Bailan contigo los # que ya tienes.}} Cada imán que sumes se une al desfile.",
+    "sumar_imanes": "Sumar más imanes"
   },
   "login": {
     "eyebrow": "Tu colección",

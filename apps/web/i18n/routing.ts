@@ -30,6 +30,10 @@ export const routing = defineRouting({
       es: "/mis-personajes",
       en: "/my-characters",
     },
+    "/mis-personajes/pase-final": {
+      es: "/mis-personajes/pase-final",
+      en: "/my-characters/final-pase",
+    },
     "/login": {
       es: "/login",
       en: "/login",

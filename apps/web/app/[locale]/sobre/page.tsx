@@ -87,6 +87,28 @@ export default function SobrePage() {
           </a>
           .
         </p>
+
+        <p className="text-sm text-stone-400">
+          Sonido del pase final: la banda es la grabación{" "}
+          <a
+            href="https://freesound.org/people/kevp888/sounds/705316/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-acento-dorado hover:underline"
+          >
+            &ldquo;231008_2564_FR_Marching_band_passing_by&rdquo;
+          </a>{" "}
+          de kevp888, bajo{" "}
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-acento-dorado hover:underline"
+          >
+            CC BY 4.0
+          </a>
+          ; se normalizó el volumen y se comprimió.
+        </p>
       </div>
 
       <div className="mt-16">

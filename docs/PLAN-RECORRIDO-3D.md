@@ -2,6 +2,14 @@
 
 > Estado: plan (2026-10-19). Reemplaza el orden de trabajo de `docs/RECORRIDO-3D-BRIEFS.md`, que sigue
 > siendo la base de los encargos de arte pero tiene datos viejos — ver §3.3.
+>
+> **Actualización 2026-12-10 — "El pase final" (diorama de papel).** El autor eligió arrancar sin arte modelado:
+> `/mis-personajes/pase-final` ya recorre **un pase general** (no el del Instituto Tecnológico) con los **6**
+> personajes como recortes de papel, los 5 elementos dibujados en canvas, calle, público, plaza y cordillera
+> (detalle en `CLAUDE.md`, "El pase final"). El código de §1 "Estado de partida" (`PaseCamera*`,
+> `lib/pase-camera/`) se reemplazó. Los modelos de §3 siguen siendo el objetivo: cada `.glb` se conecta con el
+> campo `modelo` de `ActorDesfile` (`lib/pase-final/escena.ts`) y reemplaza a su recorte sin tocar la escena.
+> Lo que este plan decía de `recorrido.json`/rutas reales (§4.7) ya no aplica: la calle es genérica.
 
 ## 1. Qué se construye y para qué
 
