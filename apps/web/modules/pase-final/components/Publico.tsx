@@ -5,11 +5,14 @@ import { useFrame } from "@react-three/fiber";
 import { CanvasTexture, Object3D, PlaneGeometry, SRGBColorSpace, type InstancedMesh } from "three";
 import { aLado, centro } from "@/lib/pase-final/camino";
 import { PRIMERA_PARADA, TRAMO } from "@/lib/pase-final/escena";
-import { camara } from "@/lib/pase-final/progreso";
+import { camara, vaca } from "@/lib/pase-final/progreso";
 import { hayPuesto, puestosDe } from "@/lib/pase-final/puestos";
 import { ADULTOS_PERSONA, VARIANTES_PERSONA, azar, persona } from "../papel";
 
 const ALTO_ADULTO = 1.68;
+/** La gente se aparta de la vaca loca dentro de este radio (m) y hasta tanto (m). */
+const RADIO_VACA = 5;
+const APARTA_MAX = 2.2;
 
 interface Persona {
   x: number;
@@ -142,7 +145,21 @@ function Fila({ geo, mapa, personas, reducido }: { geo: PlaneGeometry; mapa: Can
         const delante = p.s - camara.s;
         if (delante < 3 && delante > -2 && Math.abs(lateral) < 2.2) visible = 0;
       }
-      o.position.set(x, salto + paso, z);
+      // Se aparta de la vaca loca cuando viene corriendo: más cerca, más se echa atrás (y se asusta saltando).
+      let susto = 0;
+      if (vaca.fuerza > 0.02 && !reducido) {
+        const vx = x - vaca.x;
+        const vz = z - vaca.z;
+        const dv = Math.hypot(vx, vz);
+        if (dv < RADIO_VACA) {
+          const k = (1 - dv / RADIO_VACA) ** 1.5 * vaca.fuerza;
+          const norma = dv > 0.01 ? 1 / dv : 0;
+          x += vx * norma * k * APARTA_MAX;
+          z += vz * norma * k * APARTA_MAX;
+          susto = k;
+        }
+      }
+      o.position.set(x, salto + paso + susto * Math.abs(Math.sin(t * 9 + p.fase)) * 0.14, z);
       o.rotation.set(0, Math.atan2(camera.position.x - x, camera.position.z - z), cerca && !reducido ? Math.sin(t * 3.1 + p.fase) * 0.05 * p.euforia * (0.4 + reaccion) : 0);
       o.scale.setScalar(p.alto * visible);
       o.updateMatrix();

@@ -18,6 +18,12 @@ export function leerObjetivo() {
 /** Dónde está la cámara de verdad (ya suavizada): progreso y metros recorridos. */
 export const camara = { p: 0, s: 0 };
 
+/**
+ * La vaca loca: dónde está en el mundo (x, z) y cuánto "corre" (0..1). La escribe su figura y la lee el
+ * público, que se aparta de su camino.
+ */
+export const vaca = { x: 0, z: 0, fuerza: 0 };
+
 type Oyente = () => void;
 const oyentes = new Set<Oyente>();
 
@@ -32,6 +38,7 @@ export function reiniciarCamara() {
   objetivo = 0;
   camara.p = 0;
   camara.s = 0;
+  vaca.fuerza = 0;
 }
 
 /**

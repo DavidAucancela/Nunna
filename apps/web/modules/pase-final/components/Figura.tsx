@@ -14,7 +14,7 @@ import {
   suave,
   type ActorDesfile,
 } from "@/lib/pase-final/escena";
-import { camara } from "@/lib/pase-final/progreso";
+import { camara, vaca } from "@/lib/pase-final/progreso";
 import { texturaResplandor } from "../texturas";
 import { Chispas, type ModoChispas } from "./Chispas";
 import { RuedasCastillo } from "./RuedasCastillo";
@@ -183,6 +183,7 @@ export function Figura({ actor, arte, reducido }: Props) {
     if (!visible) {
       intensidad.current = 0;
       foco.current = 0;
+      if (actor.id === "vaca-loca") vaca.fuerza = 0;
       return;
     }
     const t = clock.elapsedTime;
@@ -222,6 +223,12 @@ export function Figura({ actor, arte, reducido }: Props) {
     }
     const [px, pz] = aLado(actor.s, actor.lado * lateral);
     g.position.set(px, 0, pz);
+    if (actor.tipo === "elemento" && actor.id === "vaca-loca") {
+      // El público se aparta de su camino (ver Publico).
+      vaca.x = px;
+      vaca.z = pz;
+      vaca.fuerza = c;
+    }
     g.rotation.y = giroHacia(px, pz, camera.position.x, camera.position.z) + giroExtra * actor.lado;
     // Crece al salir a bailar: la figura llena el encuadre mientras la cámara la mira.
     const crece = 1 + (baila ? 0.28 : 0.1) * c;
