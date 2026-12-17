@@ -1665,7 +1665,7 @@ mapas independientes:
 > Orden del reverso según la V3: **Sacha Runa 1, Curiquingue 2, Mama Negra 3** (4–6: Rey Moro, Capitán, Ángel); colores de
 > la placa muestreados del PDF. El `hero` y los `hotspots` de esos tres siguen con el arte temporal (otra figura): al cambiar
 > el hero hay que recalibrar los pines. Fuentes del PDF en `recursos/arte-tarjetas/v3-extraido/`. El PDF trae un reverso mal
-> (Diablo Huma con la rejilla nueva y rótulo "Diablo de Lata") y la rejilla nueva repite Perro/Danzante/Payaso en los círculos 4–6. El `secreto` de cada una
+> (el del Diablo Huma lleva la rejilla nueva; el rótulo "Diablo de Lata" es del reverso V2 ya impreso, no un error) y la rejilla nueva repite Perro/Danzante/Payaso en los círculos 4–6. El `secreto` de cada una
 > cita la fuente, no un artesano. Cruces: Mama Negra ↔ pase `mama-negra-latacunga` (y sus waypoints demo de Ángel y Rey
 > Moro en `recorrido.json`), Curiquingue ↔ `instituto-tecnologico-riobamba`; Sacha Runa aún sin pase. Plan y fuentes:
 > `docs/PLAN-MAMA-NEGRA-SACHA-CURIQUINGUE.md`.
