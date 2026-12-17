@@ -2,12 +2,12 @@
 
 ---
 
-## [Sin publicar] — 2026-12-16
+## [Sin publicar] — 2026-12-16 (seguridad)
 
-### Cambiado
-- **La colección queda en 9 imanes** (los físicos que existen). Rey Moro, Capitán y Ángel de la Estrella son solo ideas: salen del total,
-  de "Pronto" y de la meta del pase final. Con los 9 guardados se alcanza el certificado de Guardián. Colección completa: 9 × $30.
-  La tarjeta de la Serie II sigue con 6 círculos (3 vacíos en su reverso).
+### Agregado
+- **Bloqueo de escáneres de vulnerabilidades** en el middleware (`lib/seguridad/escaneres.ts`, con tests): `wp-*`, `xmlrpc.php`,
+  `wlwmanifest.xml`, `phpmyadmin`, `.env`, `.git`, `cgi-bin`, `*.php`/`.asp`/`.jsp`… responden 404 directo antes de next-intl.
+  Rescatado de la rama `fix/bloqueo-bots-escaner-middleware` (jul-2026) y ampliado.
 
 ## [0.14.0] — 2026-11-17 — Recorridos de Riobamba desde los afiches oficiales
 
