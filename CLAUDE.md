@@ -13,10 +13,10 @@ Autor: Jonathan David Aucancela Maguana.
 en una placa; reverso: la colección de los 6 (círculos de línea, el del personaje iluminado) + `NUNNA-ECU.COM` +
 QR + lema **"Escanea, descubre y colecciona"**. Los nombres impresos son "Diablo Huma" (Aya Uma), "Diablo de lata"
 y "Danzante" — la web los muestra igual (ver "Nombres alineados con la tarjeta" en decisiones técnicas).
-**Una colección de 12 en 2 tarjetas impresas de 6 círculos (2026-12-11; la web no las separa en "series")** — Serie I (los 6 de la
+**Una colección de 9 imanes (2026-12-16; antes 12) en 2 tarjetas impresas de 6 círculos — la web no las separa en "series"** — Serie I (los 6 de la
 tarjeta V2 ya impresa) y Serie II (Sacha Runa, Curiquingue, Mama Negra, Rey Moro, Capitán y Ángel de la Estrella —
 publicados 9; **Rey Moro, Capitán y Ángel están como "próximamente" desde 2026-12-14** hasta tener el arte de su tarjeta:
-su ficha vive apartada en `lib/data/personajes-pendientes.json` y sale `Pronto` donde la colección los necesita). Precios: $4 · 3×$10 · 6×$20 · colección completa (12) $40. Ver "Series de la colección".
+su ficha vive apartada en `lib/data/personajes-pendientes.json` y sale `Pronto` donde la colección los necesita). Precios: $4 · 3×$10 · 6×$20 · colección completa (9) $30. Ver "Series de la colección".
 **QR en la tarjeta** → dirige a `/es/personajes/[slug]?origen=qr` (ficha completa del personaje; un QR único por personaje, sin código)
 **La ficha del personaje es el producto digital** — justifica la compra.
 
@@ -1261,6 +1261,15 @@ quichua como opción de UI** y la **feature de glosario** por completo.
 - Se eliminó: la página `app/[locale]/buscar/page.tsx`, la ruta `/buscar` (+ `/maskanakuy` qu / `/search` en) en `i18n/routing.ts`, el botón de búsqueda del `Header`, y las claves `nav.buscar` (es/qu/en).
 - **No reintroducir** un botón ni ruta de búsqueda. Si en el futuro se quiere buscar, replantear desde cero.
 - Supabase/pgvector quedan sin uso real; si no aparece otro caso de Fase 3 que los necesite, considerar retirarlos.
+
+### Colección de 9 (2026-12-16) — cierre de la Serie II
+Decisión del autor: **la colección son los 9 imanes físicos que existen**. Rey Moro, Capitán y Ángel de la Estrella solo son
+ideas: ya no cuentan en el total (`TOTAL_COLECCION = 9`), no salen como "Pronto" (`PROXIMOS = []`) y no bloquean el premio;
+con los 9 guardados se llega al certificado de Guardián y a "La comparsa está completa". Sus fichas siguen apartadas en
+`lib/data/personajes-pendientes.json`. La tarjeta impresa de la Serie II conserva sus 6 círculos: los 3 sin personaje salen
+vacíos ("?") solo en su reverso (`HUECOS_TARJETA`, `huecosDeSerie`). Colección completa: 9 × $30 (6×$20 + 3×$10).
+Para sumar un personaje nuevo: publicarlo, subir `TOTAL_COLECCION` y quitar su hueco; quien ya tenía los 9 deja de estar "completo".
+Lo que sigue describe el modelo de 12 (las cifras son históricas; el mecanismo de `serie`/`orden` no cambió).
 
 ### Series de la colección — 2 tarjetas de 6, 12 en total ★ (2026-12-11)
 Decisión del autor: en vez de ampliar la tarjeta V2, la Serie II lleva **su propia tarjeta de 6 círculos**; la V2 no se

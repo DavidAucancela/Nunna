@@ -24,7 +24,7 @@ export function ColeccionClient({ personajes }: { personajes: PersonajeLite[] })
   const fechas = useFechasColeccion();
   const [certificado, setCertificado] = useState<CertificadoLogro | null>(null);
 
-  // El tamaño de la colección: los publicados más los que llegan pronto (12 con las dos series completas).
+  // El tamaño de la colección: los publicados más los que llegan pronto (hoy 9, sin ninguno por llegar).
   const total = estadoPuerta(0, personajes.length).total;
   const guardados = new Set(personajes.filter((p) => has(p.slug)).map((p) => p.slug));
   const unlockedCount = guardados.size;
