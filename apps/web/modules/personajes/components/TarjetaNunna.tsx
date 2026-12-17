@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import type { TarjetaArte } from "@seres-del-pase/types";
-import { porSerieYOrden, proximosDeSerie, serieDe } from "@/lib/series";
+import { huecosDeSerie, porSerieYOrden, proximosDeSerie, serieDe } from "@/lib/series";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // La tarjeta impresa que acompaña a cada imán, redibujada para la web.
@@ -198,6 +198,10 @@ export function TarjetaReverso({
       .map((p) => ({ orden: p.tarjeta.orden, personaje: p as TarjetaPersonaje | null, proximo: null as string | null })),
     // Los que faltan para completar la serie salen como círculos vacíos, en su lugar del reverso.
     ...proximosDeSerie(serie).map((x) => ({ orden: x.orden, personaje: null, proximo: x.nombre })),
+    // Los lugares de la tarjeta impresa aún sin personaje: círculos vacíos, sin nombre.
+    ...huecosDeSerie(serie)
+      .filter((h) => !personajes.some((p) => serieDe(p.tarjeta) === serie && p.tarjeta.orden === h.orden))
+      .map((h) => ({ orden: h.orden, personaje: null, proximo: `hueco-${h.orden}` })),
   ].sort((a, b) => a.orden - b.orden);
   return (
     <Marco className={className} style={style}>
@@ -212,7 +216,7 @@ export function TarjetaReverso({
                 etiquetaClassName="text-[length:3.6cqw]"
               />
             ) : (
-              <CirculoProximo key={c.proximo} nombre={c.proximo!} etiquetaClassName="text-[length:3.6cqw]" />
+              <CirculoProximo key={c.proximo} nombre={c.proximo!.startsWith("hueco-") ? "" : c.proximo!} etiquetaClassName="text-[length:3.6cqw]" />
             ),
           )}
         </div>

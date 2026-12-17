@@ -22,10 +22,10 @@ describe("series", () => {
     expect(MIN_PASE_FINAL).toBeLessThan(TOTAL_COLECCION);
   });
 
-  it("la colección completa son las dos series de 6", () => {
+  it("la colección completa son los 9 imanes que existen (la Serie II imprime 6 círculos)", () => {
     expect(TAMANO_SERIE).toBe(6);
     expect(SERIES).toEqual([1, 2]);
-    expect(TOTAL_COLECCION).toBe(12);
+    expect(TOTAL_COLECCION).toBe(9);
   });
 
   it("sin campo `serie` la tarjeta es de la Serie I (la V2 ya impresa)", () => {

@@ -10,11 +10,11 @@ describe("estadoPuerta", () => {
     expect(estadoPuerta(5, 6).abierta).toBe(true);
   });
 
-  it("la colección está completa con todos los publicados, sean 6 o 12 (sin próximos por llegar)", () => {
+  it("la colección está completa con todos los publicados, sean 6 o 9 (sin próximos por llegar)", () => {
     expect(estadoPuerta(5, 6, 0).completa).toBe(false);
     expect(estadoPuerta(6, 6, 0).completa).toBe(true);
-    expect(estadoPuerta(11, 12, 0).completa).toBe(false);
-    expect(estadoPuerta(12, 12, 0).completa).toBe(true);
+    expect(estadoPuerta(8, 9, 0).completa).toBe(false);
+    expect(estadoPuerta(9, 9, 0).completa).toBe(true);
   });
 
   it("con personajes por llegar la colección no está completa, aunque tengas todos los publicados", () => {
