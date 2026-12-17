@@ -2,6 +2,13 @@
 
 ---
 
+## [Sin publicar] — 2026-12-16 (seguridad)
+
+### Agregado
+- **Bloqueo de escáneres de vulnerabilidades** en el middleware (`lib/seguridad/escaneres.ts`, con tests): `wp-*`, `xmlrpc.php`,
+  `wlwmanifest.xml`, `phpmyadmin`, `.env`, `.git`, `cgi-bin`, `*.php`/`.asp`/`.jsp`… responden 404 directo antes de next-intl.
+  Rescatado de la rama `fix/bloqueo-bots-escaner-middleware` (jul-2026) y ampliado.
+
 ## [0.14.0] — 2026-11-17 — Recorridos de Riobamba desde los afiches oficiales
 
 Rama `feat/pases-rutas-riobamba`.
