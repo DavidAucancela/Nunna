@@ -1263,7 +1263,7 @@
     "simbolismo": "El Curiquingue guarda la memoria de un ave que, para los pueblos andinos, anunciaba la buena cosecha: su danza acompañaba los momentos clave del ciclo agrícola. En el pase, ese baile ancestral sigue marcando el compás junto a los demás personajes.",
     "origen": "prehispanico",
     "imagenPortada": "/personajes/curiquingue/curiquingue-hero-figura-frontal.webp",
-    "imagenBannerPosicion": "50% 10%",
+    "imagenBannerPosicion": "45% 40%",
     "tarjeta": {
       "nombre": "Curiquingue",
       "serie": 2,
@@ -1331,7 +1331,36 @@
         "material": "Delantal bordado con flecos dorados"
       }
     ],
-    "multimedia": []
+    "multimedia": [
+      {
+        "id": "curiquingue-pase-alas-espejadas-en-la-calle",
+        "tipo": "imagen",
+        "url": "/personajes/curiquingue/curiquingue-pase-alas-espejadas-en-la-calle.webp",
+        "altText": "Danzante de curiquingue sobre una calle adoquinada, con las alas azules y plateadas abiertas, capirote celeste con flores rojas y pechera negra bordada con dos aves",
+        "titulo": "en-pase",
+        "descripcion": "Con las alas abiertas en plena calle.",
+        "orden": 1
+      },
+      {
+        "id": "curiquingue-pase-mascaras-conicas-de-colores",
+        "tipo": "imagen",
+        "url": "/personajes/curiquingue/curiquingue-pase-mascaras-conicas-de-colores.webp",
+        "altText": "Grupo de curiquingues con capirotes de escamas de colores y antifaces dorados, vistos de cerca",
+        "titulo": "en-pase",
+        "descripcion": "Los capirotes de escamas y los antifaces dorados del grupo.",
+        "orden": 2
+      },
+      {
+        "id": "curiquingue-pase-traje-rojo-con-el-nino",
+        "tipo": "imagen",
+        "url": "/personajes/curiquingue/curiquingue-pase-traje-rojo-con-el-nino.webp",
+        "altText": "Curiquingue con capirote azul y rojo, traje rojo y la figura del Niño pintada en la pechera y en el ala",
+        "titulo": "en-pase",
+        "descripcion": "El Niño, pintado en la pechera y en las alas.",
+        "orden": 3
+      }
+    ],
+    "imagenBanner": "/personajes/curiquingue/curiquingue-pase-mascaras-conicas-de-colores.webp"
   },
   {
     "id": "sacha-runa",
@@ -1424,6 +1453,25 @@
         "material": "Traje cubierto de musgo"
       }
     ],
-    "multimedia": []
+    "multimedia": [
+      {
+        "id": "sacha-runa-pase-dos-mascaras-y-musgo",
+        "tipo": "imagen",
+        "url": "/personajes/sacha-runa/sacha-runa-pase-dos-mascaras-y-musgo.webp",
+        "altText": "Dos sacha runas con máscaras verdes y negras de colmillos blancos, cubiertos de musgo gris y melenas largas",
+        "titulo": "en-pase",
+        "descripcion": "Dos sacha runas cubiertos de musgo.",
+        "orden": 1
+      },
+      {
+        "id": "sacha-runa-pase-caminando-por-la-via",
+        "tipo": "imagen",
+        "url": "/personajes/sacha-runa/sacha-runa-pase-caminando-por-la-via.webp",
+        "altText": "Sacha runa de cuerpo entero caminando por una vía, con traje de fibras marrones y máscara verde",
+        "titulo": "en-pase",
+        "descripcion": "De cuerpo entero, camino al pase.",
+        "orden": 2
+      }
+    ]
   }
 ]
