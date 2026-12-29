@@ -525,7 +525,7 @@ Modo oscuro por defecto.
 - Monorepo Turborepo + pnpm funcional
 - Frontend: todas las páginas con estilos completos (landing, personajes, detalle, pases, calendario, sobre, mapa)
 - i18n es/en con rutas localizadas (el idioma quichua `qu` se retiró — 2026-07-03)
-- Datos estáticos: 9 personajes publicados (con `narrativa`, `hotspots`, `imagenBanner`, `multimedia`), 24 pases en 7 provincias
+- Datos estáticos: 9 personajes publicados (con `narrativa`, `hotspots`, `imagenBanner`, `multimedia`), 30 pases en 7 provincias
 - Build de producción SSG sin errores
 - Eliminación completa de Directus
 - Favicons SVG
@@ -727,7 +727,14 @@ Modo oscuro por defecto.
   `build-route.mjs` con `anclas` + OSRM peatonal; máx. 10 pases por provincia. Ver `docs/CHANGELOG.md` [0.14.0] y
   `docs/AGREGAR-PROVINCIA.md` paso 3.
 
+- **Pases del 24 de diciembre + panel de gestión** (2026-12-29): 5 recorridos nuevos de Riobamba desde los afiches
+  (Germán Abdo Touma, Empresa Eléctrica, Fundador de Lourdes, CEI Alfredo Costales y Cubanito; Chimborazo llega a 15),
+  galerías de Curiquingue y Sacha Runa, y `/gestion`. Ver "Panel de gestión" en decisiones técnicas y `docs/CHANGELOG.md`.
+
 ### 🔄 Siguiente
+- **Panel de gestión**: SQL aplicado en producción el 2026-12-29 (migración `panel_gestion`) y cuenta del autor en
+  `public.admins`. Falta entrar con la cuenta real tras el despliegue y ver que los contadores suban.
+- **Fechas de enero 2027**: Rey de la Paz, Abyayala, Disck Jockey, Divinos Niños, Emmanuel e Inti Huayra siguen con las de 2026.
 - **"Escríbenos" por WhatsApp** (`feat/contacto-whatsapp`, 2026-10-26): poner `NEXT_PUBLIC_WHATSAPP_CONTACTO`
   en Railway antes del deploy; borrar la rama vieja `feat/tienda-fase-1`. Ver `docs/CHANGELOG.md` [0.13.1].
 - **Mergear PR #85** cuando el build del CI pase. Revisar en un iPhone real: la animación del logo en el
@@ -814,6 +821,17 @@ Modo oscuro por defecto.
 
 ## Decisiones técnicas clave
 
+### Panel de gestión — `/es/gestion` ★ (2026-12-29)
+Panel del autor, **solo lectura** y solo en español (`modules/gestion/`): Resumen (cuentas, guardados, actividad), Usuarios (qué
+personajes tiene cada cuenta, con búsqueda) y Sistema (servicios, contenido, precios vigentes). Sin enlaces públicos, `noindex`.
+- **Permisos en el servidor**: la página es SSG sin datos; todo llega por RPC (`admin_resumen`, `admin_usuarios`) que comprueban
+  `es_admin()` contra la tabla `admins` y fallan con 42501. Un admin se agrega solo por SQL. No usar la service role en la web.
+- **Métricas propias** (`lib/metricas.ts` → RPC `registrar_evento` → `metricas_diarias`): un contador por día · tipo · personaje
+  (`escaneo_qr`, `ficha_vista`, `compra_abierta`, `pedido_whatsapp`), sin usuario, IP ni cookie; una vez por pestaña y solo en
+  producción. La RPC es pública → cifras orientativas (cualquiera puede inflarlas; tope de 300 filas al día).
+  `/privacidad` lo declara: si se cuenta algo más, actualizarla.
+- SQL en `supabase/panel-gestion.sql` (idempotente).
+
 ### Contacto por WhatsApp — precios visibles, sin carrito ★ (2026-10-26, precios 2026-10-27)
 No hay carrito ni pago en el sitio (la rama `feat/tienda-fase-1` con carrito se descartó). Para conseguir un imán:
 **"Conseguir imanes"** (modo compra de `/personajes`) → WhatsApp con el pedido ya escrito.
@@ -870,7 +888,7 @@ archivos se borraron.
      color (`colorParaRuta`); al lado, una tarjeta por pase con fecha · ciudad · tipo (ahí se fundieron
      Calendario e Información). Pasar por una tarjeta resalta su ruta. Los pases **sin ruta trazada salen
      apagados** con "Próximamente" y no se puede entrar. Orden: primero los recorribles, luego por fecha.
-     **Máximo 10 pases por provincia** (5 desde 2026-10-19; 10 desde 2026-11-17, cuando Chimborazo llegó a 10
+     **Máximo 15 pases por provincia** (5 desde 2026-10-19; 10 desde 2026-11-17 y **15 desde 2026-12-29**, cuando Chimborazo llegó a 10 y a 15
      recorridos — `limitarPasesPorProvincia` en `provincias.service.ts`,
      aplicado en `pases/page.tsx`): ganan los que tienen más registros — ruta verificada > ruta de
      referencia > personaje > afiche; a igual peso, por fecha. El conteo de la tarjeta ya sale recortado.
@@ -1645,7 +1663,7 @@ mapas independientes:
 | cucurucho | Cucurucho | colonial | ✅ | ✅ | ✅ | ✅ |
 | danzante-yaruquies | Danzante | mixto | ✅ | ✅ | ✅ | ✅ |
 | mama-negra-latacunga | Mama Negra | mestizo | ✅ | ✅ (foto temporal) | ✅ | ✅ |
-| curiquingue | Curiquingue | prehispanico | ✅ | — | ✅ | ✅ |
+| curiquingue | Curiquingue | prehispanico | ✅ | ✅ (foto sin licencia confirmada) | ✅ | ✅ |
 | sacha-runa | Sacha Runa | prehispanico | ✅ | — | ✅ | ✅ |
 | ~~rey-moro~~ | Rey Moro | mixto | ⏸ próximamente (apartado) | — | — | — |
 | ~~capitan~~ | Capitán | colonial | ⏸ próximamente (apartado) | — | — | — |

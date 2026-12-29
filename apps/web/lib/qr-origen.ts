@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+import { registrarEvento } from "@/lib/metricas";
+
 /**
  * Llegada por QR — el QR impreso de cada imán codifica `/es/personajes/<slug>?origen=qr`.
  * Solo quien llegó así puede guardar al personaje en su colección (marca client-side,
@@ -90,9 +92,11 @@ export function useLlegadaPorQr(slug: string) {
     if (url.searchParams.get(QR_PARAM) === QR_VALOR) {
       setRecien(true);
       registrarLlegadaQr(slug);
+      registrarEvento("escaneo_qr", slug);
       url.searchParams.delete(QR_PARAM);
       window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
     }
+    registrarEvento("ficha_vista", slug);
     setPorQr(llegadaQrVigente(slug));
     setDescartada(invitacionDescartada(slug));
   }, [slug]);
@@ -105,6 +109,7 @@ export function useLlegadaPorQr(slug: string) {
   /** Escaneo hecho dentro de la ficha (lector de la cámara): cuenta como una llegada por QR nueva. */
   const marcarEscaneo = useCallback(() => {
     registrarLlegadaQr(slug);
+    registrarEvento("escaneo_qr", slug);
     setPorQr(true);
     setDescartada(false);
   }, [slug]);

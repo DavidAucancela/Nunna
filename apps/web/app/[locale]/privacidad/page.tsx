@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PrivacidadPageProps): Promise
   };
 }
 
-const ACTUALIZADA = "15 de octubre de 2026";
+const ACTUALIZADA = "29 de diciembre de 2026";
 const CONTACTO = "soporte@nunna-ecu.com";
 
 export default function PrivacidadPage() {
@@ -50,13 +50,19 @@ export default function PrivacidadPage() {
               Los <strong className="text-stone-300">personajes que guardaste</strong> y la fecha en que
               lo hiciste.
             </li>
+            <li>
+              Cuántas veces al día se abre una ficha, se escanea un QR o se inicia un pedido. Es un{" "}
+              <strong className="text-stone-300">conteo anónimo</strong>: no guarda quién fue, ni tu
+              dirección IP, ni usa cookies.
+            </li>
           </ul>
         </section>
 
         <section className="space-y-3">
           <h2 className="font-serif text-2xl text-texto-claro">Para qué los usamos</h2>
           <p>
-            Solo para mostrarte tu colección en cualquier dispositivo. No vendemos ni compartimos tus
+            Para mostrarte tu colección en cualquier dispositivo. El equipo de Nunna también puede ver las
+            cuentas y sus colecciones para dar soporte y saber cómo va el proyecto. No vendemos ni compartimos tus
             datos, no enviamos publicidad y no usamos herramientas de seguimiento ni de analítica de
             terceros.
           </p>

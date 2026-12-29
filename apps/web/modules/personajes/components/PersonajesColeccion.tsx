@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { registrarEvento } from "@/lib/metricas";
 import { useColeccion } from "@/components/auth/ColeccionProvider";
 import { getLenis } from "@/components/ui/LenisProvider";
 import { IconoWhatsApp } from "@/components/ui/IconoWhatsApp";
@@ -117,6 +118,9 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
   }, [personajes]);
 
   const comprando = modo === "comprar";
+  useEffect(() => {
+    if (comprando) registrarEvento("compra_abierta");
+  }, [comprando]);
 
   const cambiarModo = (nuevo: Modo) => {
     setModo(nuevo);
@@ -501,7 +505,10 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
           target="_blank"
           rel="noopener noreferrer"
           aria-disabled={acceso === "cargando"}
-          onClick={(e) => acceso === "cargando" && e.preventDefault()}
+          onClick={(e) => {
+            if (acceso === "cargando") e.preventDefault();
+            else registrarEvento("pedido_whatsapp");
+          }}
           className={`${BOTON_PRINCIPAL} bg-[#1FA855] text-white hover:bg-[#1B964C]`}
         >
           <IconoWhatsApp className="h-4 w-4" />

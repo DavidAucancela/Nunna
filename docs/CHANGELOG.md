@@ -2,6 +2,27 @@
 
 ---
 
+## [Sin publicar] — 2026-12-29 (pases del 24 de diciembre y panel de gestión)
+
+### Agregado
+- **5 pases de Riobamba del 24 de diciembre** con recorrido según el afiche de la Alcaldía: Divino Niño Germán Abdo Touma
+  (San Nicolás 2, 1,93 km), Empresa Eléctrica (2,17 km), Niño Jesús Fundador de Lourdes (2,14 km), CEI Alfredo Costales
+  (1,75 km) y Niño Cubanito (3,14 km).
+- **Panel de gestión** en `/es/gestion` (solo lectura) y conteo anónimo de escaneos, fichas, compras y pedidos.
+  SQL: `supabase/panel-gestion.sql` (aplicado en producción el 2026-12-29).
+- Fotos de pase en las fichas de Curiquingue (3, y portada) y Sacha Runa (2).
+
+### Cambiado
+- `/pases` muestra hasta **15** pases por provincia (antes 10). En celulares bajos caben 2 por página (antes 1) y las tarjetas
+  ya no repiten "Pase del Niño —", que cortaba el nombre.
+- La nota de Chimborazo ya no dice que los recorridos son "para el 20 de diciembre".
+- `/privacidad`: conteo anónimo y acceso del equipo a las cuentas.
+
+### Pendiente
+- Qué personaje desfila en cada parada no está verificado: los afiches no lo dicen.
+- Las fotos nuevas de Curiquingue y Sacha Runa no tienen licencia confirmada.
+- En San Nicolás 2, OSM nombra distinto varias calles del afiche; la ruta sigue la **forma** del afiche.
+
 ## [Sin publicar] — 2026-12-16 (seguridad)
 
 ### Agregado
