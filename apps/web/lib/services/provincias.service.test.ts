@@ -93,7 +93,7 @@ describe("acotarRecorridos", () => {
 });
 
 describe("limitarPasesPorProvincia", () => {
-  it("deja como máximo 5 pases por provincia y prioriza los que tienen recorrido", async () => {
+  it("deja como máximo MAX_PASES_POR_PROVINCIA pases por provincia y prioriza los que tienen recorrido", async () => {
     const [pases, recorridos] = await Promise.all([getPases({}), getRecorridos()]);
     const rutas = new Map(recorridos.pases.map((r) => [r.paseSlug, r.esDemo]));
     const completas = await getProvinciasConPases(pases);
@@ -107,7 +107,7 @@ describe("limitarPasesPorProvincia", () => {
       // Ningún pase recorrible se queda fuera mientras quepa.
       expect(conRutaQuedan).toBe(Math.min(conRutaTotal, MAX_PASES_POR_PROVINCIA));
     }
-    // Chimborazo tiene más de 5 en el calendario: el recorte sí aplica ahí.
+    // Chimborazo tiene más que el máximo en el calendario: el recorte sí aplica ahí.
     expect(completas.find((p) => p.slug === "chimborazo")!.pases.length).toBeGreaterThan(
       MAX_PASES_POR_PROVINCIA,
     );

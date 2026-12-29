@@ -44,6 +44,14 @@ function fechaCorta(pase: PaseListItem, locale: string): string | null {
 }
 
 /**
+ * Nombre para la tarjeta angosta: sin el "Pase del Niño —" que repiten casi todos los de Riobamba y que en el
+ * celular dejaba cortada la parte que los distingue.
+ */
+export function nombreCorto(nombre: string): string {
+  return nombre.replace(/^Pase del (?:[^—]*— )?/, "");
+}
+
+/**
  * El pase de la lista que viene después de `hoy` en el calendario (los pases
  * se repiten cada año: pasado diciembre, el siguiente es el primero de enero).
  */
@@ -381,7 +389,7 @@ export function PasesExplorador({
                   <span aria-hidden="true">‹</span>
                   {t("ecuador")}
                 </button>
-                <p className="text-xs uppercase tracking-[0.25em] text-acento-dorado md:mt-4 md:text-sm">
+                <p className="text-xs uppercase tracking-[0.25em] text-acento-dorado max-md:[@media(max-height:700px)]:hidden md:mt-4 md:text-sm">
                   {regionLabel[provincia.region]} ·{" "}
                   {t("pases_count", { count: provincia.pases.length })}
                 </p>
@@ -393,7 +401,7 @@ export function PasesExplorador({
                   <ListaPaginada
                     items={pasesOrdenados}
                     getKey={(p) => p.slug}
-                    itemHeight={esEscritorio ? 82 : 60}
+                    itemHeight={esEscritorio ? 82 : 52}
                     maxItemHeight={esEscritorio ? 230 : 130}
                     gap={esEscritorio ? 12 : 8}
                     {...paginacion}
@@ -446,7 +454,7 @@ export function PasesExplorador({
                             <span
                               className={`text-texto-claro ${amplia ? "line-clamp-2 font-serif text-2xl font-bold leading-tight md:text-3xl" : "block truncate text-base font-medium md:text-xl"}`}
                             >
-                              {pase.nombre}
+                              {amplia ? pase.nombre : nombreCorto(pase.nombre)}
                             </span>
                             <span
                               className={`block truncate text-stone-400 ${amplia ? "mt-1.5 text-base" : "text-xs md:text-base"}`}
@@ -502,7 +510,7 @@ export function PasesExplorador({
                 </div>
 
                 {provincia.slug === "chimborazo" && (
-                  <p className="mt-2 line-clamp-1 flex-shrink-0 text-[11px] leading-snug text-stone-500 md:line-clamp-2 md:text-xs">
+                  <p className="mt-2 line-clamp-1 flex-shrink-0 max-md:[@media(max-height:700px)]:hidden text-[11px] leading-snug text-stone-500 md:line-clamp-2 md:text-xs">
                     {tPases("nota")}
                   </p>
                 )}

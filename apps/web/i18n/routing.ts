@@ -34,6 +34,8 @@ export const routing = defineRouting({
       es: "/mis-personajes/pase-final",
       en: "/my-characters/final-pase",
     },
+    // Panel del autor (solo en español, sin enlaces públicos).
+    "/gestion": "/gestion",
     "/login": {
       es: "/login",
       en: "/login",
