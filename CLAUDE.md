@@ -39,9 +39,9 @@ Implicaciones técnicas:
 
 | Capa | Tecnología | Ubicación |
 |------|-----------|-----------|
-| Frontend | Next.js 15.5.29 (App Router) + TypeScript | `apps/web/` |
+| Frontend | Next.js 15.5.31 (App Router) + TypeScript | `apps/web/` |
 | Estilos | Tailwind CSS v3 + PostCSS | `apps/web/tailwind.config.js` |
-| i18n | next-intl v3 (es / en) | `apps/web/i18n/` + `apps/web/messages/` |
+| i18n | next-intl v4 (es / en) | `apps/web/i18n/` + `apps/web/messages/` |
 | Datos | JSON estático en repo | `apps/web/lib/data/` |
 | Auth + colección | Supabase (Postgres) | `supabase/schema.sql` |
 | Monorepo | Turborepo + pnpm workspaces | `turbo.json`, `pnpm-workspace.yaml` |
@@ -1495,6 +1495,15 @@ Mientras la sesión se lee no se muestra ni el candado ni el ícono.
 
 ### next-intl
 - `i18n/request.ts` usa `.default` en dynamic import — sin esto React tira error de serialización
+- **v4 (2026-12-29)**: el idioma elegido se recuerda en la cookie `NEXT_LOCALE`. `localeCookie.maxAge` (1 año, `i18n/routing.ts`) la
+  hace persistente (por defecto es de sesión), y solo se escribe al cargar una página o con el router de `@/i18n/navigation`: cambiar de
+  idioma con el router de Next no la guarda (`switchLocale` en `Header`).
+
+### Dependencias — `pnpm audit` en cero (2026-12-29)
+- `pnpm.overrides` (package.json raíz) fuerza dos indirectas que sus dueños fijan en una versión vulnerable: `next>postcss` y
+  `@tailwindcss/typography>postcss-selector-parser`. Quitarlas cuando Next y typography las actualicen.
+- El proyecto usa pnpm 9.12 (`packageManager`). Con un pnpm 11 global sale el aviso de que el campo `pnpm` "is no longer read": es
+  inofensivo, porque delega en la 9.12. Al subir a pnpm 10+ hay que mover los overrides a `pnpm-workspace.yaml`.
 
 ### QR — contrato de URL permanente ⚠
 El QR de cada imán físico codifica `/[locale]/personajes/<slug>`. Una vez impreso, **esa URL es inmutable** — si cambia, el imán ya vendido da 404 y no hay forma de arreglarlo desde la web.
@@ -1645,7 +1654,7 @@ mapas independientes:
   usuario no llega hasta ahí. `MapaEcuador` es la excepción: se inicializa eager porque siempre está
   sobre el pliegue en `/pases`.
 - **prefers-reduced-motion**: controla la duración de `fitBounds` (`0` si está activo) en ambos mapas.
-- MapLibre versión: `^4.7.1`
+- MapLibre versión: `^5.24.2` (no pasar a la 6 sin revisar: ya no tiene `export default`, y los tres mapas lo usan)
 
 ### Infraestructura
 - **Todo en Railway** — no Vercel

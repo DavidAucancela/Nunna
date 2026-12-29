@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useParams, usePathname as useRawPathname, useRouter as useNextRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -345,8 +345,6 @@ function CuentaMenu({
 export function Header() {
   const t = useTranslations("nav");
   const pathname = usePathname();
-  const rawPathname = useRawPathname();
-  const nextRouter = useNextRouter();
   const params = useParams();
   const locale = (params?.locale as string) ?? "es";
   const [menuOpen, setMenuOpen] = useState(false);
@@ -361,10 +359,10 @@ export function Header() {
   const nombreCuenta = meta?.full_name ?? meta?.name ?? null;
   const correoCuenta = user?.email ?? session?.user?.email ?? null;
 
+  // Con el router de next-intl (no el de Next): es el que guarda el idioma elegido en la cookie NEXT_LOCALE.
   const switchLocale = (code: string) => {
-    const segments = rawPathname.split("/");
-    segments[1] = code;
-    nextRouter.push(segments.join("/"));
+    // @ts-expect-error — `pathname` y `params` salen de la misma ruta, pero TypeScript no puede emparejarlos.
+    router.push({ pathname, params }, { locale: code });
   };
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.includes(href));

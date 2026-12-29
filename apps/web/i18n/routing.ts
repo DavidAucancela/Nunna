@@ -4,6 +4,8 @@ export const routing = defineRouting({
   locales: ["es", "en"],
   defaultLocale: "es",
   localePrefix: "always",
+  // next-intl 4 usa por defecto una cookie de sesión: sin esto, el idioma elegido se olvida al cerrar el navegador.
+  localeCookie: { maxAge: 60 * 60 * 24 * 365 },
   pathnames: {
     "/": "/",
     "/personajes": {
