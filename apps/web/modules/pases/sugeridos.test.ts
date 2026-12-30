@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diasHasta } from "./PasesExplorador";
+import { diasHasta } from "./sugeridos";
 
 describe("diasHasta", () => {
   const hoy = new Date(2026, 11, 30);
