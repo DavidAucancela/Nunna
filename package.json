@@ -24,5 +24,11 @@
     "node": ">=20",
     "pnpm": ">=9"
   },
-  "packageManager": "pnpm@9.12.0"
+  "packageManager": "pnpm@9.12.0",
+  "pnpm": {
+    "overrides": {
+      "next>postcss": "^8.5.35",
+      "@tailwindcss/typography>postcss-selector-parser": "^6.1.6"
+    }
+  }
 }

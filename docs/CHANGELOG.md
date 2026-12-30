@@ -2,6 +2,16 @@
 
 ---
 
+## [Sin publicar] — 2026-12-29 (seguridad de dependencias)
+
+### Seguridad
+- `pnpm audit` pasa de 76 alertas (3 críticas, 32 altas) a **0**. MapLibre 4 → 5.24, next-intl 3 → 4.17, Next 15.5.31, sharp 0.35,
+  Vite 8.1.7+, Vitest 4.1.12 y las indirectas de ESLint, jsdom y PostCSS.
+
+### Cambiado
+- El selector de idioma usa el router de next-intl: con la versión 4, el anterior dejaba de recordar el idioma elegido.
+- `NEXT_LOCALE` sigue durando un año (la versión 4 la borra al cerrar el navegador si no se indica).
+
 ## [Sin publicar] — 2026-12-29 (pases del 24 de diciembre y panel de gestión)
 
 ### Agregado
