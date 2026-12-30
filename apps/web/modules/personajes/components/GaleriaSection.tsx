@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { EnBody } from "@/components/ui/EnBody";
 import type { Media } from "@seres-del-pase/types";
 
 interface GaleriaSectionProps {
@@ -92,7 +93,7 @@ export function GaleriaSection({ multimedia, accentColor, nombre, embedded = fal
   return (
     <Wrapper className={embedded ? "" : "border-y border-borde-sutil bg-stone-950 py-20 sm:py-28"}>
       <div className="mx-auto max-w-4xl px-5 sm:px-6">
-        <div className="mb-6 sm:mb-8">
+        <div className="mb-6 secciones:mb-4 sm:mb-8">
           <h3 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-none text-texto-claro">
             {t("titulo")}
           </h3>
@@ -111,7 +112,7 @@ export function GaleriaSection({ multimedia, accentColor, nombre, embedded = fal
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.4 }}
                   className={`group relative block w-full overflow-hidden rounded-md bg-stone-900 focus:outline-none focus-visible:ring-2 ${
-                    grande ? "aspect-[4/3] sm:aspect-[2/1]" : "aspect-[4/3] sm:aspect-[3/2]"
+                    grande ? "aspect-[4/3] secciones:aspect-[8/5] sm:aspect-[2/1]" : "aspect-[4/3] sm:aspect-[3/2]"
                   }`}
                   style={{ ["--tw-ring-color" as string]: accentColor }}
                   aria-label={t("abrir", { titulo: m.altText })}
@@ -140,7 +141,8 @@ export function GaleriaSection({ multimedia, accentColor, nombre, embedded = fal
         )}
       </div>
 
-      {/* ── Visor ── */}
+      {/* ── Visor (en <body>: dentro de una sección quedaría bajo el header) ── */}
+      <EnBody>
       <AnimatePresence>
         {activa && abierta != null && (
           <motion.div
@@ -208,6 +210,7 @@ export function GaleriaSection({ multimedia, accentColor, nombre, embedded = fal
           </motion.div>
         )}
       </AnimatePresence>
+      </EnBody>
     </Wrapper>
   );
 }

@@ -24,7 +24,8 @@
       "cta_principal": "Awaken a character",
       "activar_sonido": "Turn on sound",
       "silenciar": "Mute",
-      "cta_login": "Already saved a character? Sign in"
+      "cta_login": "Already saved a character? Sign in",
+      "cta_coleccion": "See my characters"
     },
     "intro": {
       "titulo": "A world of living symbols",
@@ -183,6 +184,13 @@
     "visual_titulo": "See it up close",
     "leer_mas": "Read more",
     "leer_menos": "Read less"
+  },
+  "secciones": {
+    "nav": "Page sections",
+    "desliza": "Swipe to continue",
+    "anterior": "Previous section",
+    "siguiente": "Next section",
+    "ir_a": "Go to section {n} of {total}"
   },
   "presentacion": {
     "contador": "{n} of {total}",

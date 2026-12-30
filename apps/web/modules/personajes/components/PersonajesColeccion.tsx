@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { registrarEvento } from "@/lib/metricas";
 import { useColeccion } from "@/components/auth/ColeccionProvider";
+import { Footer } from "@/components/layout/Footer";
 import { getLenis } from "@/components/ui/LenisProvider";
+import { SeccionesMovil, useSeccionMovil } from "@/components/ui/SeccionesMovil";
 import { IconoWhatsApp } from "@/components/ui/IconoWhatsApp";
 import { PRECIOS, TAMANO_COLECCION, TAMANO_TRIO, cotizar } from "@/lib/contacto/precios";
 import {
@@ -64,11 +66,44 @@ function Check({ className = "h-4 w-4" }: { className?: string }) {
 }
 
 const SELLO =
-  "absolute -right-1 -top-1 z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-fondo-oscuro shadow-lg shadow-black/40";
+  "absolute -right-1 -top-1 z-10 flex h-9 w-9 secciones:h-7 secciones:w-7 items-center justify-center rounded-full border-2 border-fondo-oscuro shadow-lg shadow-black/40";
 const BOTON_SECUNDARIO =
   "flex h-12 flex-none items-center gap-1 rounded-full border border-borde-sutil bg-fondo-oscuro px-4 text-sm font-medium text-stone-300 transition-colors hover:border-acento-dorado hover:text-acento-dorado";
 const BOTON_PRINCIPAL =
   "flex h-12 flex-1 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold shadow-lg shadow-black/40 transition-opacity disabled:cursor-not-allowed disabled:bg-stone-800 disabled:text-stone-500";
+
+/** Círculos por pantalla en el celular: los mismos que el reverso de una tarjeta. */
+const POR_PANTALLA = 6;
+
+/**
+ * Los círculos: todos juntos en escritorio y de a 6 por pantalla en el celular. Los grupos comparten
+ * la misma celda, así la cabecera no se mueve al pasar a uno con menos círculos.
+ */
+function Rejilla({ items }: { items: ReactNode[] }) {
+  const movil = useSeccionMovil();
+  if (!movil) {
+    return (
+      <ul className="mx-auto grid max-w-md grid-cols-2 gap-x-5 gap-y-8 sm:max-w-2xl sm:grid-cols-3 lg:max-w-none lg:grid-cols-6 lg:gap-x-6">
+        {items}
+      </ul>
+    );
+  }
+  const grupos = Array.from({ length: Math.ceil(items.length / POR_PANTALLA) }, (_, g) =>
+    items.slice(g * POR_PANTALLA, (g + 1) * POR_PANTALLA),
+  );
+  return (
+    <div className="mx-auto grid max-w-md">
+      {grupos.map((grupo, g) => (
+        <ul
+          key={g}
+          className={`grid grid-cols-3 content-start gap-x-4 gap-y-4 [grid-area:1/1] ${g === movil.paso ? "" : "invisible"}`}
+        >
+          {grupo}
+        </ul>
+      ))}
+    </div>
+  );
+}
 
 /** Desplazamiento suave que respeta Lenis (si está activo) y `prefers-reduced-motion`. */
 function irA(el: HTMLElement | null, reducir: boolean | null) {
@@ -239,7 +274,7 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
                 src={(p.icono ?? p.imagen)!}
                 alt=""
                 fill
-                sizes="(max-width: 640px) 42vw, (max-width: 1024px) 200px, 150px"
+                sizes="(max-width: 640px) 30vw, (max-width: 1024px) 200px, 150px"
                 className={`transition-opacity duration-300 ${
                   p.icono ? "object-cover mix-blend-multiply" : "object-cover object-top"
                 } ${apagado ? "opacity-45" : "opacity-100"}`}
@@ -249,15 +284,21 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
         );
 
         const texto = (
-          <span className={`${comprando ? "mt-5" : "mt-3"} flex flex-col items-center gap-0.5 text-center`}>
+          <span className={`${comprando ? "mt-5 secciones:mt-4" : "mt-3"} flex flex-col items-center gap-0.5 text-center`}>
             <span
-              className={`font-serif text-lg font-bold leading-tight transition-colors ${
+              className={`font-serif text-lg font-bold leading-tight transition-colors secciones:text-[15px] ${
                 elegido ? "text-acento-dorado" : "text-texto-claro"
               }`}
             >
               {p.nombre}
             </span>
-            {p.origen && <span className="text-[10px] uppercase tracking-[0.18em] text-stone-500">{p.origen}</span>}
+            {p.origen && (
+              <span
+                className={`text-[10px] uppercase tracking-[0.18em] text-stone-500 ${comprando ? "secciones:hidden" : ""}`}
+              >
+                {p.origen}
+              </span>
+            )}
           </span>
         );
 
@@ -357,7 +398,7 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
   const circulos = (
     <>
       {comprando && slugsTodos.length > 0 && (
-        <div className="mb-6 flex justify-center">
+        <div className="mb-6 flex justify-center secciones:mb-3">
           <button
             type="button"
             onClick={() => setElegidos(completo ? [] : slugsTodos)}
@@ -369,10 +410,7 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
           </button>
         </div>
       )}
-      <ul className="mx-auto grid max-w-md grid-cols-2 gap-x-5 gap-y-8 sm:max-w-2xl sm:grid-cols-3 lg:max-w-none lg:grid-cols-6 lg:gap-x-6">
-        {publicados.map(itemCirculo)}
-        {PROXIMOS.map(itemProximo)}
-      </ul>
+      <Rejilla items={[...publicados.map(itemCirculo), ...PROXIMOS.map(itemProximo)]} />
     </>
   );
 
@@ -524,15 +562,21 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
     );
   }
 
-  return (
-    <div className="mx-auto max-w-5xl px-4 pb-16 pt-6 sm:px-6 sm:pb-20 sm:pt-10">
+  const ventana = (
+    <div className="mx-auto max-w-5xl px-4 pb-16 pt-6 sm:px-6 sm:pb-20 sm:pt-10 secciones:pb-1 secciones:pt-3">
       <div ref={inicioRef} className="scroll-mt-24">
         {/* Cabecera: cambia con el modo y el paso; el resto de la ventana se queda. */}
-        <header className="mx-auto mb-6 flex max-w-xl flex-col items-center text-center sm:mb-8">
+        <header className="mx-auto mb-6 flex max-w-xl flex-col items-center text-center sm:mb-8 secciones:mb-3">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={comprando ? `paso-${paso}` : "explorar"} {...fade} className="flex flex-col items-center gap-2">
-              <p className="text-xs uppercase tracking-[0.22em] text-acento-dorado">{encabezado.eyebrow}</p>
-              <h1 className="font-serif text-3xl font-bold text-texto-claro sm:text-4xl">{encabezado.titulo}</h1>
+              <p
+                className={`text-xs uppercase tracking-[0.22em] text-acento-dorado ${
+                  comprando ? "secciones:hidden" : ""
+                }`}
+              >
+                {encabezado.eyebrow}
+              </p>
+              <h1 className="font-serif text-3xl font-bold leading-tight text-texto-claro secciones:text-[26px] sm:text-4xl">{encabezado.titulo}</h1>
               <p className={comprando ? "text-sm text-stone-400" : "font-serif text-base italic text-stone-300"}>
                 {encabezado.texto}
               </p>
@@ -542,7 +586,7 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
 
         {/* Indicador de pasos: el actual resaltado; los alcanzables se pueden tocar. */}
         {comprando && (
-          <ol aria-label={t("pasos_aria")} className="mx-auto mb-8 flex max-w-lg items-center justify-center gap-1.5 text-[11px] sm:gap-2 sm:text-xs">
+          <ol aria-label={t("pasos_aria")} className="mx-auto mb-8 flex max-w-lg items-center secciones:mb-3 justify-center gap-1.5 text-[11px] sm:gap-2 sm:text-xs">
             {pasos.map((s, i) => {
               const actual = s.n === paso;
               const hecho = s.n < paso;
@@ -585,16 +629,29 @@ export function PersonajesColeccion({ personajes }: { personajes: PersonajeColec
         </AnimatePresence>
 
         {/* Barra de abajo: siempre a mano mientras se recorre la página. */}
-        <div className="pointer-events-none sticky bottom-0 z-20 -mx-4 mt-8 bg-gradient-to-t from-fondo-oscuro via-fondo-oscuro/90 to-transparent px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-6 sm:-mx-6 sm:px-6">
+        <div className="pointer-events-none sticky bottom-0 secciones:hidden z-20 -mx-4 mt-8 bg-gradient-to-t from-fondo-oscuro via-fondo-oscuro/90 to-transparent px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-6 sm:-mx-6 sm:px-6">
           <div className="pointer-events-auto mx-auto flex max-w-md items-center gap-2">{accion}</div>
         </div>
       </div>
+    </div>
+  );
+
+  // En el celular: la colección (y elegir) pasa de 6 en 6; los demás pasos son una sola pantalla.
+  const grupos = Math.ceil((personajes.length + PROXIMOS.length) / POR_PANTALLA);
+  return (
+    <>
+      <SeccionesMovil
+        clave={comprando ? `paso-${paso}` : "explorar"}
+        secciones={[{ id: "coleccion", pasos: comprando && paso > 1 ? 1 : grupos, contenido: ventana }]}
+        pie={comprando ? undefined : <Footer />}
+        barra={accion}
+      />
 
       <AnimatePresence>
         {loginAbierto && acceso === "login" && (
           <LoginModal onClose={() => setLoginAbierto(false)} redirectPath={redirectPath} subtitulo={tc("acceso_texto")} />
         )}
       </AnimatePresence>
-    </div>
+    </>
   );
 }

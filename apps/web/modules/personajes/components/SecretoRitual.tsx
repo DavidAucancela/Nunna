@@ -53,7 +53,8 @@ export function SecretoRitual({ secreto, accentColor, artesanoFirma }: SecretoRi
   const revelado = fase === "revelado";
 
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-20 pt-2 sm:px-6">
+    // overflow-x-clip: las chispas y el destello sobresalen de la tarjeta y ensanchaban la página en el celular.
+    <div className="mx-auto w-full max-w-3xl overflow-x-clip px-5 pb-20 pt-2 secciones:py-8 sm:px-6">
       <motion.div
         initial={reduced ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}

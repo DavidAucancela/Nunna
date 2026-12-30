@@ -24,7 +24,8 @@
       "cta_principal": "Despierta a un personaje",
       "activar_sonido": "Activar sonido",
       "silenciar": "Silenciar",
-      "cta_login": "¿Ya guardaste un personaje? Inicia sesión"
+      "cta_login": "¿Ya guardaste un personaje? Inicia sesión",
+      "cta_coleccion": "Ver mis personajes"
     },
     "intro": {
       "titulo": "Un mundo de símbolos vivos",
@@ -183,6 +184,13 @@
     "visual_titulo": "Míralo de cerca",
     "leer_mas": "Leer más",
     "leer_menos": "Leer menos"
+  },
+  "secciones": {
+    "nav": "Secciones de la página",
+    "desliza": "Desliza para seguir",
+    "anterior": "Sección anterior",
+    "siguiente": "Sección siguiente",
+    "ir_a": "Ir a la sección {n} de {total}"
   },
   "presentacion": {
     "contador": "{n} de {total}",

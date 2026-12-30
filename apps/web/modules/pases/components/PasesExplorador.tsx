@@ -69,6 +69,15 @@ function proximoPase(
   );
 }
 
+/** Orden de un pase contado desde `hoy`: lo que ya pasó este año va al final. Sin fecha, último. */
+export function diasHasta(pase: Pick<PaseListItem, "mes" | "dia">, hoy: Date): number {
+  if (pase.mes == null) return Number.MAX_SAFE_INTEGER;
+  const ahora = (hoy.getMonth() + 1) * 31 + hoy.getDate();
+  // Sin día (solo el mes) cuenta hasta fin de mes, como en `proximoPase`.
+  const suyo = pase.mes * 31 + (pase.dia ?? 31);
+  return suyo >= ahora ? suyo - ahora : suyo - ahora + 12 * 31;
+}
+
 /** Día y mes por separado, para el sello de fecha de la tarjeta de pase. */
 function partesFecha(
   pase: PaseListItem,
@@ -180,7 +189,8 @@ export function PasesExplorador({
   }, [provincia, colorPorPase]);
 
   // Al terminar un recorrido se sugieren 2 pases más: primero los de la misma
-  // provincia; si no alcanzan, los de otras (elegirlos cambia de provincia).
+  // provincia; si no alcanzan, los de otras (elegirlos cambia de provincia). A
+  // igualdad, los que vienen antes a partir de hoy: no se sugiere uno que ya pasó.
   const sugeridos = useMemo<PaseSugerido[]>(() => {
     if (!paseSlug) return [];
     const candidatos = recorridos.pases
@@ -189,14 +199,15 @@ export function PasesExplorador({
       .sort(
         (a, b) =>
           Number(b.provincia === provinciaSlug) -
-          Number(a.provincia === provinciaSlug),
+            Number(a.provincia === provinciaSlug) ||
+          (hoy ? diasHasta(a, hoy) - diasHasta(b, hoy) : 0),
       );
     return candidatos.slice(0, 2).map((p) => ({
       slug: p.slug,
       nombre: p.nombre,
       meta: [fechaCorta(p, locale), p.ciudad].filter(Boolean).join(" · "),
     }));
-  }, [paseSlug, provinciaSlug, recorridos.pases, infoPorSlug, locale]);
+  }, [paseSlug, provinciaSlug, recorridos.pases, infoPorSlug, locale, hoy]);
 
   // Ventana fija: mientras no se esté recorriendo un pase, la página no se
   // desplaza. `data-lenis-prevent` en la ventana evita que Lenis mueva el

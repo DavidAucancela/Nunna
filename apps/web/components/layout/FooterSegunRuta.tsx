@@ -10,5 +10,6 @@ const SIN_FOOTER = new Set<string>(["/pases", "/mis-personajes/pase-final", "/ge
 
 export function FooterSegunRuta({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  return SIN_FOOTER.has(pathname) ? null : <>{children}</>;
+  // Por secciones (celular) el pie es la última sección: este se oculta.
+  return SIN_FOOTER.has(pathname) ? null : <div className="secciones:hidden">{children}</div>;
 }

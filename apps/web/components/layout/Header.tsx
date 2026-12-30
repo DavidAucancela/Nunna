@@ -24,7 +24,10 @@ const LOCALES = [
   { code: "en", label: "EN", nombre: "English" },
 ] as const;
 
-type NavKey = (typeof MOBILE_NAV_LINKS)[number]["key"];
+/** Solo con sesión: en el celular la cuenta vive dentro del menú ☰. */
+const MIS_PERSONAJES = { key: "mis_personajes", href: "/mis-personajes" } as const;
+
+type NavKey = (typeof MOBILE_NAV_LINKS)[number]["key"] | typeof MIS_PERSONAJES.key;
 
 function NavIcon({ name, className }: { name: NavKey; className?: string }) {
   const paths: Record<NavKey, string> = {
@@ -34,6 +37,8 @@ function NavIcon({ name, className }: { name: NavKey; className?: string }) {
       "M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z",
     pases:
       "M3 4.5l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.711l3.114-.733a48.524 48.524 0 01-.005 10.499l-3.109.732a9 9 0 01-6.086-.711l-.108-.054a9 9 0 00-6.208-.682L3 15m0-10.5v18",
+    mis_personajes:
+      "M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z",
   };
 
   return (
@@ -230,7 +235,7 @@ function DatosCuenta({ nombre, correo }: { nombre: string | null; correo: string
 }
 
 /**
- * Con sesión (escritorio y móvil): el ícono de persona abre con un clic la cuenta — nombre/correo,
+ * Con sesión (escritorio; en el celular va dentro del menú ☰): el ícono de persona abre con un clic la cuenta — nombre/correo,
  * "Mis personajes" y "Cerrar sesión". Se cierra al tocar fuera, con Escape o al elegir una opción.
  */
 function CuentaMenu({
@@ -240,8 +245,6 @@ function CuentaMenu({
   labelCuenta,
   labelColeccion,
   labelCerrar,
-  className,
-  iconSize,
   onNavegar,
   onCerrarSesion,
 }: {
@@ -251,9 +254,6 @@ function CuentaMenu({
   labelCuenta: string;
   labelColeccion: string;
   labelCerrar: string;
-  /** Forma del botón (redondo en escritorio, cuadrado redondeado en móvil, como el candado). */
-  className: string;
-  iconSize: number;
   onNavegar: () => void;
   onCerrarSesion: () => void;
 }) {
@@ -285,13 +285,13 @@ function CuentaMenu({
         aria-haspopup="menu"
         aria-expanded={open}
         title={nombre ?? correo ?? labelCuenta}
-        className={`flex h-9 w-9 items-center justify-center border text-acento-dorado transition-colors ${className} ${
+        className={`flex h-9 w-9 items-center justify-center rounded-full border text-acento-dorado transition-colors ${
           activo || open
             ? "border-acento-dorado bg-acento-dorado/20"
             : "border-acento-dorado/40 bg-acento-dorado/10 hover:bg-acento-dorado/20"
         }`}
       >
-        <UserIcon size={iconSize} />
+        <UserIcon size={16} />
       </button>
 
       <AnimatePresence>
@@ -469,8 +469,6 @@ export function Header() {
                 labelCuenta={t("cuenta")}
                 labelColeccion={t("mis_personajes")}
                 labelCerrar={t("cerrar_sesion")}
-                className="rounded-full"
-                iconSize={16}
                 onNavegar={goTop}
                 onCerrarSesion={cerrarSesion}
               />
@@ -491,28 +489,7 @@ export function Header() {
             </button>
           )}
 
-          {/* Móvil — con sesión, la cuenta en el lugar del candado */}
-          {conCuenta && (
-            <div className="md:hidden">
-              <CuentaMenu
-                activo={isActive("/mis-personajes")}
-                nombre={nombreCuenta}
-                correo={correoCuenta}
-                labelCuenta={t("cuenta")}
-                labelColeccion={t("mis_personajes")}
-                labelCerrar={t("cerrar_sesion")}
-                className="rounded-xl"
-                iconSize={18}
-                onNavegar={() => {
-                  closeMenu();
-                  goTop();
-                }}
-                onCerrarSesion={cerrarSesion}
-              />
-            </div>
-          )}
-
-          {/* Móvil — botón único que unifica navegación + idioma */}
+          {/* Móvil — menú único: navegación, cuenta (solo con sesión) e idioma */}
           <div ref={menuRef} className="relative md:hidden">
             <button
               onClick={() => setMenuOpen((o) => !o)}
@@ -549,7 +526,7 @@ export function Header() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96, y: -6 }}
                   transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute right-0 top-full mt-3 w-72 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-borde-sutil bg-fondo-oscuro/95 shadow-2xl shadow-black/50 backdrop-blur-xl"
+                  className="absolute right-0 top-full mt-3 w-72 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-borde-sutil bg-fondo-oscuro shadow-2xl shadow-black/50"
                 >
                   <motion.nav
                     variants={{ hidden: {}, show: { transition: { staggerChildren: 0.045, delayChildren: 0.04 } } }}
@@ -557,7 +534,7 @@ export function Header() {
                     animate="show"
                     className="flex flex-col gap-0.5 p-2"
                   >
-                    {MOBILE_NAV_LINKS.map(({ key, href }) => {
+                    {[...MOBILE_NAV_LINKS, ...(conCuenta ? [MIS_PERSONAJES] : [])].map(({ key, href }) => {
                       const active = isActive(href);
                       return (
                         <motion.div
@@ -590,6 +567,23 @@ export function Header() {
                       );
                     })}
                   </motion.nav>
+
+                  {conCuenta && (
+                    <>
+                      <div className="mx-3 border-t border-borde-sutil" />
+                      <div role="group" aria-label={t("cuenta")} className="p-2">
+                        <DatosCuenta nombre={nombreCuenta} correo={correoCuenta} />
+                        <button
+                          type="button"
+                          onClick={cerrarSesion}
+                          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-stone-300 transition-colors hover:bg-acento-rojo/15 hover:text-red-300"
+                        >
+                          <LogoutIcon size={20} />
+                          {t("cerrar_sesion")}
+                        </button>
+                      </div>
+                    </>
+                  )}
 
                   <div className="mx-3 border-t border-borde-sutil" />
                   <div className="flex items-center gap-2 p-3" role="group" aria-label={t("idioma")}>

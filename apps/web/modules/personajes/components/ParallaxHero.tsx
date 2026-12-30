@@ -99,7 +99,7 @@ export function ParallaxHero({
       {/* Contenido del hero: sube y desaparece al hacer scroll */}
       <motion.div
         style={{ y: contentY, opacity: contentOp }}
-        className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-14 sm:px-6 sm:pb-20"
+        className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-14 secciones:pb-24 sm:px-6 sm:pb-20"
       >
         {nombreKichwa && (
           <motion.p

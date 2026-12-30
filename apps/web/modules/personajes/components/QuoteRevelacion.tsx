@@ -2,13 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
+  animate,
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
 } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useSeccionMovil } from "@/components/ui/SeccionesMovil";
 import type { TipoOrigen } from "@seres-del-pase/types";
 
 interface QuoteRevelacionProps {
@@ -52,7 +55,7 @@ export function QuoteRevelacion({ hook, resto, accentColor, origen, children }: 
     setAbierto(false);
   }, [resto]);
 
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress: scrollCita } = useScroll({
     target: ref,
     offset: ["start 0.85", "start 0.5"],
   });
@@ -64,7 +67,32 @@ export function QuoteRevelacion({ hook, resto, accentColor, origen, children }: 
     target: mundosRef,
     offset: ["start 0.95", "start 0.55"],
   });
-  const mundosLine = useTransform(mundosProgress, [0, 1], [0, 1]);
+
+  // Lo que pinta la cita: el scroll o, en el celular por secciones, una animación al abrirse.
+  const seccion = useSeccionMovil();
+  const enSecciones = seccion !== null;
+  const activa = seccion?.activa ?? false;
+  const scrollYProgress = useMotionValue(0);
+  const mundosLine = useMotionValue(0);
+  useEffect(() => {
+    if (enSecciones) {
+      if (!activa) return;
+      scrollYProgress.set(0);
+      mundosLine.set(0);
+      const pintar = [
+        animate(scrollYProgress, 1, { duration: 1.6, delay: 0.25, ease: "easeInOut" }),
+        animate(mundosLine, 1, { duration: 1.2, delay: 1, ease: "easeInOut" }),
+      ];
+      return () => pintar.forEach((a) => a.stop());
+    }
+    scrollYProgress.set(scrollCita.get());
+    mundosLine.set(mundosProgress.get());
+    const soltar = [
+      scrollCita.on("change", (v) => scrollYProgress.set(v)),
+      mundosProgress.on("change", (v) => mundosLine.set(v)),
+    ];
+    return () => soltar.forEach((f) => f());
+  }, [enSecciones, activa, scrollCita, mundosProgress, scrollYProgress, mundosLine]);
 
   const palabras = useMemo(() => hook.split(/\s+/).filter(Boolean), [hook]);
   // El resumen en personajes.json puede traer varios párrafos separados por
@@ -84,7 +112,7 @@ export function QuoteRevelacion({ hook, resto, accentColor, origen, children }: 
   const sweepScaleX = useTransform(scrollYProgress, [0.15, 1], [0, 1]);
 
   return (
-    <section ref={ref} className="relative mx-auto max-w-4xl px-5 pb-8 pt-16 sm:px-6 sm:pt-24">
+    <section ref={ref} className="relative mx-auto max-w-4xl px-5 pb-8 pt-16 secciones:pb-2 secciones:pt-10 sm:px-6 sm:pt-24">
       <div className="relative">
         <motion.span
           className="pointer-events-none absolute -top-10 -left-2 select-none font-serif text-[7rem] leading-none sm:-left-6 sm:-top-16 sm:text-[11rem]"
@@ -172,7 +200,7 @@ export function QuoteRevelacion({ hook, resto, accentColor, origen, children }: 
 
       {/* ── Línea de los tres mundos — solo cosmovisión prehispánica ── */}
       {origen === "prehispanico" && (
-        <div ref={mundosRef} className="mt-12 sm:mt-16">
+        <div ref={mundosRef} className="mt-12 secciones:mt-7 sm:mt-16">
           <div className="relative">
             <svg
               className="w-full"
@@ -227,7 +255,7 @@ export function QuoteRevelacion({ hook, resto, accentColor, origen, children }: 
         </div>
       )}
 
-      {children && <div className="mt-8">{children}</div>}
+      {children && <div className="mt-8 secciones:mt-5">{children}</div>}
     </section>
   );
 }

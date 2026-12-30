@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion, useSpring } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useSeccionMovil } from "@/components/ui/SeccionesMovil";
 import { anclasDeEscenas, usePasosAnclados } from "@/lib/scroll-por-pasos";
 import { serieDe } from "@/lib/series";
 import {
@@ -247,14 +248,17 @@ function EscenasScroll({ tarjetas }: VisualProps) {
     };
   }, []);
 
-  const paso = active > 0 ? PASOS[active - 1] : null;
+  // Celular por secciones: el paso lo da `SeccionesMovil`, no el scroll.
+  const seccion = useSeccionMovil();
+  const escena = seccion ? Math.min(seccion.paso, ESCENAS - 1) : active;
+  const paso = escena > 0 ? PASOS[escena - 1] : null;
 
   return (
-    <div ref={trackRef} style={{ height: `${ESCENAS * 100}vh` }}>
+    <div ref={trackRef} style={seccion ? undefined : { height: `${ESCENAS * 100}vh` }}>
       <div className="sticky top-16 flex h-[calc(100dvh-4rem)] items-center px-5 sm:px-6">
         <AnimatePresence mode="wait">
           <motion.div
-            key={active}
+            key={escena}
             className="mx-auto w-full max-w-6xl"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -298,12 +302,12 @@ function EscenasScroll({ tarjetas }: VisualProps) {
         </AnimatePresence>
 
         {/* Progreso: un punto por escena */}
-        <div aria-hidden className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">
+        <div aria-hidden className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2 secciones:hidden">
           {Array.from({ length: ESCENAS }, (_, i) => (
             <span
               key={i}
               className={`h-1.5 rounded-full transition-all duration-500 ${
-                i === active ? "w-6 bg-acento-dorado" : "w-1.5 bg-stone-600"
+                i === escena ? "w-6 bg-acento-dorado" : "w-1.5 bg-stone-600"
               }`}
             />
           ))}
