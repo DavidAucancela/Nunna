@@ -18,6 +18,8 @@ import { QuoteRevelacion } from "@/modules/personajes/components/QuoteRevelacion
 import { GuardarPersonaje, CentinelaGuardar } from "@/modules/coleccion/components/GuardarPersonaje";
 import { RevealText } from "@/components/ui/RevealText";
 import { WhatsAppShare } from "@/components/ui/WhatsAppShare";
+import { Footer } from "@/components/layout/Footer";
+import { SeccionesMovil, type SeccionMovil } from "@/components/ui/SeccionesMovil";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 
 interface PersonajePageProps {
@@ -101,7 +103,8 @@ export default async function PersonajePage({ params }: PersonajePageProps) {
   const heroProps = {
     nombre: personaje.nombre,
     nombreKichwa: personaje.nombreKichwa,
-    nombresAlt: personaje.nombresAlt,
+    // El nombre kichwa ya va sobre el título: no se repite entre los otros nombres.
+    nombresAlt: personaje.nombresAlt.filter((n) => n !== personaje.nombreKichwa),
     origen: personaje.origen,
     imagen: imagenPortada,
     imagenBanner,
@@ -155,38 +158,42 @@ export default async function PersonajePage({ params }: PersonajePageProps) {
         };
       });
 
-  return (
-    <article>
-      <ScrollToTop />
+  // En escritorio van una debajo de otra; en el celular, una a la vez (ver `SeccionesMovil`).
+  const secciones: SeccionMovil[] = [
+    // ── 1. Hero — Despertar inmersivo si el personaje tiene experiencia v2 ──
+    {
+      id: "hero",
+      completa: true,
+      contenido: personaje.experiencia ? <HeroDespertar {...heroProps} /> : <ParallaxHero {...heroProps} />,
+    },
+    // ── 2. La Voz del Espíritu — gancho pintado por scroll + resto plegado ──
+    {
+      id: "cita",
+      contenido: (
+        <QuoteRevelacion hook={hook} resto={resto} accentColor={style.accentColor} origen={personaje.origen}>
+          <WhatsAppShare nombre={personaje.nombre} />
+          <ColeccionCounter slug={personaje.slug} nombre={personaje.nombre} />
+          <GuardarPersonaje
+            slug={personaje.slug}
+            nombre={personaje.nombre}
+            origen={personaje.origen ?? null}
+            imagenPortada={imagenPortada?.url ?? null}
+            accentColor={style.accentColor}
+            personajes={coleccionLookup}
+          />
+        </QuoteRevelacion>
+      ),
+    },
+  ];
 
-      {/* ── 1. Hero — Despertar inmersivo si el personaje tiene experiencia v2 ── */}
-      {personaje.experiencia ? (
-        <HeroDespertar {...heroProps} />
-      ) : (
-        <ParallaxHero {...heroProps} />
-      )}
-
-      {/* ── 2. La Voz del Espíritu — gancho pintado por scroll + resto plegado ── */}
-      <QuoteRevelacion
-        hook={hook}
-        resto={resto}
-        accentColor={style.accentColor}
-        origen={personaje.origen}
-      >
-        <WhatsAppShare nombre={personaje.nombre} />
-        <ColeccionCounter slug={personaje.slug} nombre={personaje.nombre} />
-        <GuardarPersonaje
-          slug={personaje.slug}
-          nombre={personaje.nombre}
-          origen={personaje.origen ?? null}
-          imagenPortada={imagenPortada?.url ?? null}
-          accentColor={style.accentColor}
-          personajes={coleccionLookup}
-        />
-      </QuoteRevelacion>
-
-      {/* ── 4. Modo presentación (visuales + frases breves; leyenda + secreto) ── */}
-      {personaje.narrativa && presentacionBeats.length > 0 && (
+  // ── 3. Modo presentación (visuales + frases breves; leyenda + secreto) ──
+  if (personaje.narrativa && presentacionBeats.length > 0) {
+    secciones.push({
+      id: "historia",
+      pasos: presentacionBeats.length + 1, // + el secreto del artesano
+      completa: true,
+      fundidoPropio: true,
+      contenido: (
         <HistoriaPresentacion
           beats={presentacionBeats}
           secreto={personaje.narrativa.secreto}
@@ -196,19 +203,30 @@ export default async function PersonajePage({ params }: PersonajePageProps) {
           artesanoFirma={personaje.artesanoFirma}
           palabrasClave={personaje.narrativa.palabrasClave}
         />
-      )}
+      ),
+    });
+  }
 
-      {/* ── 4b. Artesano (si el campo existe en el JSON) ── */}
-      {personaje.artesano && (
+  // ── 4. Artesano (si el campo existe en el JSON) ──
+  if (personaje.artesano) {
+    secciones.push({
+      id: "artesano",
+      contenido: (
         <ArtesanoSection
           artesano={personaje.artesano}
           nombre={personaje.nombre}
           {...(personaje.origen ? { origen: personaje.origen } : {})}
           accentColor={style.accentColor}
         />
-      )}
+      ),
+    });
+  }
 
-      {/* ── 5. El personaje — Anatomía + Galería fusionadas ── */}
+  // ── 5. El personaje — Anatomía + Galería fusionadas (dos pasos en el celular) ──
+  secciones.push({
+    id: "personaje",
+    pasos: personaje.experiencia && personaje.hotspots?.length && imagenPortada ? 2 : 1,
+    contenido: (
       <PersonajeVisualSection
         slug={personaje.slug}
         nombre={personaje.nombre}
@@ -220,32 +238,44 @@ export default async function PersonajePage({ params }: PersonajePageProps) {
         eyebrow={t("visual_eyebrow")}
         titulo={t("visual_titulo")}
       />
+    ),
+  });
 
-      {/* Al llegar aquí (fin de la ficha) se invita a guardar al personaje si llegó por QR. */}
-      <CentinelaGuardar slug={personaje.slug} />
-
-      {/* ── 6. Cross-sell ── */}
-      {otrosPersonajes.length > 0 && (
-        <section className="border-t border-borde-sutil py-24 sm:py-32">
-          <div className="mx-auto max-w-7xl px-5 sm:px-6">
-            <div className="mb-12 text-center">
-              <p
-                className="mb-3 text-[11px] uppercase tracking-[0.3em]"
-                style={{ color: `${style.accentColor}80` }}
-              >
-                {t("coleccion_eyebrow")}
-              </p>
-              <RevealText
-                as="h2"
-                by="word"
-                text={t("coleccion_titulo")}
-                className="font-display block text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.98] text-texto-claro"
-              />
+  // ── 6. Cross-sell. Al llegar aquí (fin de la ficha) se invita a guardar al personaje si llegó por QR. ──
+  secciones.push({
+    id: "otros",
+    contenido: (
+      <div>
+        <CentinelaGuardar slug={personaje.slug} />
+        {otrosPersonajes.length > 0 && (
+          <section className="border-t border-borde-sutil py-24 secciones:border-t-0 secciones:py-4 sm:py-32">
+            <div className="mx-auto max-w-7xl px-5 sm:px-6">
+              <div className="mb-12 text-center secciones:mb-8">
+                <p
+                  className="mb-3 text-[11px] uppercase tracking-[0.3em]"
+                  style={{ color: `${style.accentColor}80` }}
+                >
+                  {t("coleccion_eyebrow")}
+                </p>
+                <RevealText
+                  as="h2"
+                  by="word"
+                  text={t("coleccion_titulo")}
+                  className="font-display block text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.98] text-texto-claro"
+                />
+              </div>
+              <PersonajesLibro personajes={otrosPersonajes} />
             </div>
-            <PersonajesLibro personajes={otrosPersonajes} />
-          </div>
-        </section>
-      )}
+          </section>
+        )}
+      </div>
+    ),
+  });
+
+  return (
+    <article>
+      <ScrollToTop />
+      <SeccionesMovil secciones={secciones} pie={<Footer />} color={style.accentColor} />
     </article>
   );
 }

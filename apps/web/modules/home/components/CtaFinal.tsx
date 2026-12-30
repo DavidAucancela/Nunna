@@ -42,13 +42,13 @@ export function CtaFinal() {
   const t = useTranslations("home.proyecto");
 
   return (
-    <section className="relative overflow-hidden px-6 py-24 sm:py-32">
+    <section className="relative overflow-hidden px-6 py-24 secciones:py-6 sm:py-32">
       {/* Fondo gradiente */}
       <div className="absolute inset-0 bg-gradient-to-br from-acento-dorado/8 via-transparent to-acento-jade/8" />
       <div className="absolute inset-0 bg-gradient-to-t from-fondo-oscuro/40 to-transparent" />
 
       {/* Línea superior decorativa */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-acento-dorado/30 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px secciones:hidden bg-gradient-to-r from-transparent via-acento-dorado/30 to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-3xl text-center">
 

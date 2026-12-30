@@ -11,6 +11,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useColeccion } from "@/components/auth/ColeccionProvider";
 
 /* ─── Letra con parallax 3D ─── */
 interface NunnaLetterProps {
@@ -140,6 +141,7 @@ function MagneticButton({
 /* ─── Hero principal ─── */
 export function HeroSection() {
   const t = useTranslations("home");
+  const { session } = useColeccion();
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -179,7 +181,7 @@ export function HeroSection() {
       ref={sectionRef}
       // El hero es un video oscuro: se mantiene en tema oscuro en ambos modos
       // (la clase `dark` fuerza los tokens oscuros aquí) para conservar el contraste.
-      className="dark relative -mt-16 flex min-h-screen items-center justify-center overflow-hidden bg-fondo-oscuro"
+      className="dark relative -mt-16 flex min-h-[100svh] items-center justify-center overflow-hidden bg-fondo-oscuro"
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
     >
@@ -206,7 +208,7 @@ export function HeroSection() {
         onClick={toggleSound}
         aria-pressed={soundOn}
         aria-label={soundOn ? t("hero.silenciar") : t("hero.activar_sonido")}
-        className="absolute bottom-6 right-5 z-20 flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-black/40 text-white backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acento-dorado/70 sm:bottom-8 sm:right-8 sm:h-16 sm:w-16"
+        className="absolute bottom-6 right-5 z-20 secciones:bottom-24 flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-black/40 text-white backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acento-dorado/70 sm:bottom-8 sm:right-8 sm:h-16 sm:w-16"
       >
         {soundOn ? (
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -260,11 +262,12 @@ export function HeroSection() {
           transition={{ duration: 0.6, delay: 1.4 }}
           className="mt-5"
         >
+          {/* Con sesión no se invita a iniciarla: lleva a la colección. */}
           <Link
-            href="/login"
+            href={session ? "/mis-personajes" : "/login"}
             className="text-sm text-stone-400 underline underline-offset-4 decoration-stone-600 transition-colors hover:text-acento-dorado"
           >
-            {t("hero.cta_login")}
+            {t(session ? "hero.cta_coleccion" : "hero.cta_login")}
           </Link>
         </motion.div>
       </div>

@@ -76,5 +76,9 @@ module.exports = {
       },
     },
   },
-  plugins: [require("@tailwindcss/typography")],
+  plugins: [
+    require("@tailwindcss/typography"),
+    // `secciones:` = solo cuando la página va por secciones en el celular (SeccionesMovil).
+    ({ addVariant }) => addVariant("secciones", "html[data-secciones] &"),
+  ],
 };

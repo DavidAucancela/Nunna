@@ -956,6 +956,18 @@ archivos se borraron.
 - **`/pases/[slug]` se retiró** (redirect 308 a `/pases` en `next.config.ts`, es y en). No hay URL por
   provincia ni por pase: el estado vive en `useState`.
 
+### Celular por secciones, sin scroll — `SeccionesMovil` ★ (2026-12-30)
+Decisión del autor: en el celular (< 768 px) el **inicio** y la **ficha** no se desplazan; se ve una sección a la vez y cada gesto
+funde a la siguiente, como los pasos de "Cómo funciona". En escritorio todo sigue igual (los `div` quedan sin estilos).
+- `components/ui/SeccionesMovil.tsx` (lógica pura y tests en `lib/secciones-movil.ts`): recibe `secciones[]` (`pasos` si la sección trae
+  varios, `completa` si llena la pantalla, `fundidoPropio` si ya anima sus pasos) y `pie`. El HTML del servidor es el de escritorio,
+  completo (SEO); el modo se activa al montar.
+- Una sección que necesita saber en qué paso está usa `useSeccionMovil()` (`null` con scroll normal). Lo que dependía del scroll
+  (la cita, la historia) se anima al abrirse. Estilos solo para este modo: variante de Tailwind `secciones:`.
+- Si algo no cabe, se desplaza por dentro y en el borde el gesto siguiente cambia de sección. "Atrás" retoma la sección (`history.state`).
+- ⚠ Las secciones inactivas van con `display: none`: toda ventana o aviso que nazca dentro de una debe pintarse con `EnBody`.
+- `/personajes`, `/mis-personajes`, `/sobre` y `/privacidad` siguen con scroll; `/pases` ya era una ventana fija.
+
 ### Escenas ancladas al scroll — "un gesto = un paso" ★ (2026-10-22)
 `lib/scroll-por-pasos.ts` (`usePasosAnclados`). Las escenas que cambian según el progreso de una pista alta con
 escena `sticky` — **Historia** de la ficha (`HistoriaPresentacion`), **"Cómo funciona"** del inicio (escritorio,
@@ -1731,6 +1743,8 @@ Para agregar imágenes: copiar a `public/personajes/[slug]/` con el nombre
 ## Ética y contenido
 
 - **Nombre originario primero** (en el CONTENIDO, no en la UI): "Aya Uma" antes que "Diablo Huma".
+  **Excepción (decisión del autor, 2026-12-30):** la ficha se titula "Diablo Huma", como la tarjeta impresa, con "Aya Uma" encima como
+  nombre kichwa. El slug sigue siendo `aya-uma`. Falta decidir la cita de `/sobre`, que dice lo contrario.
   Aplica a los nombres de los personajes (`nombreKichwa` y equivalentes de cada lengua/región del
   Ecuador). Nota: el idioma quichua como **opción de UI** (locale `qu`) y el glosario kichwa se
   retiraron (2026-07-03, ver decisión abajo) — eso no afecta este principio de contenido.

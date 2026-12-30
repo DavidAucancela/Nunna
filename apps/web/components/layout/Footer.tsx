@@ -6,7 +6,7 @@ export function Footer() {
   const t = useTranslations("nav");
 
   return (
-    <footer className="border-t border-borde-sutil bg-fondo-oscuro px-6 py-12">
+    <footer className="border-t border-borde-sutil bg-fondo-oscuro px-6 py-12 secciones:border-t-0 secciones:py-4">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 md:grid-cols-3">
           <div>

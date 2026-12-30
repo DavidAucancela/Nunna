@@ -23,6 +23,16 @@
 - Las fotos nuevas de Curiquingue y Sacha Runa no tienen licencia confirmada.
 - En San Nicolás 2, OSM nombra distinto varias calles del afiche; la ruta sigue la **forma** del afiche.
 
+## 2026-12-30 — Celular por secciones y arreglos del video de revisión
+- En el celular, el inicio y la ficha se ven una sección a la vez (`SeccionesMovil`); escritorio sin cambios.
+- "Diablo Huma" es el nombre principal de `aya-uma`; "Aya Uma" queda como nombre kichwa.
+- La ficha ya no es más ancha que la pantalla (chispas del secreto y globito kichwa).
+- Con sesión iniciada, el inicio ofrece "Ver mis personajes" en vez de iniciar sesión.
+- Los pases sugeridos al terminar un recorrido son los próximos desde hoy.
+- La Mama Negra sale con sus fotos en su recorrido; el nombre kichwa ya no se repite en el hero.
+- Fechas 2027: los seis pases de enero de Riobamba son **estimadas** (mismo día de la semana que en 2026, dadas por el autor;
+  sin afiche todavía). Carnaval de Guaranda (8 feb) y Procesión de Jesús del Gran Poder (26 mar) salen de la Pascua.
+
 ## [Sin publicar] — 2026-12-16 (seguridad)
 
 ### Agregado

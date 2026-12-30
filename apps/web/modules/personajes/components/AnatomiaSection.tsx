@@ -152,8 +152,8 @@ export function AnatomiaSection({ slug, imagen, hotspots, accentColor, nombre, e
           <h3 className="mt-1 font-display text-[clamp(1.5rem,4.5vw,2.5rem)] leading-[1.05] text-texto-claro">
             {nombre}
           </h3>
-          <div className="mt-4 h-px w-10 sm:mt-5" style={{ backgroundColor: accentColor }} />
-          <p className="mt-4 text-base leading-relaxed text-stone-300 sm:mt-5 sm:text-lg">
+          <div className="mt-4 h-px w-10 secciones:mt-3 sm:mt-5" style={{ backgroundColor: accentColor }} />
+          <p className="mt-4 text-base leading-relaxed text-stone-300 secciones:mt-3 secciones:text-sm secciones:leading-relaxed sm:mt-5 sm:text-lg">
             {t("inicio_texto", { nombre, total })}
           </p>
         </>
@@ -183,10 +183,10 @@ export function AnatomiaSection({ slug, imagen, hotspots, accentColor, nombre, e
             </h3>
           </div>
         </div>
-        <div className="mt-4 h-px w-10 sm:mt-5" style={{ backgroundColor: accentColor }} />
-        <p className="mt-4 text-base leading-relaxed text-stone-300 sm:mt-5 sm:text-lg">{h.cuerpo}</p>
+        <div className="mt-4 h-px w-10 secciones:mt-3 sm:mt-5" style={{ backgroundColor: accentColor }} />
+        <p className="mt-4 text-base leading-relaxed text-stone-300 secciones:mt-3 secciones:text-sm secciones:leading-relaxed sm:mt-5 sm:text-lg">{h.cuerpo}</p>
         {(h.material || h.artesano) && (
-          <dl className="mt-5 space-y-3 border-t border-borde-sutil pt-4 sm:mt-6 sm:space-y-4 sm:pt-5">
+          <dl className="mt-5 space-y-3 border-t border-borde-sutil pt-4 secciones:mt-3 secciones:space-y-2 secciones:pt-3 sm:mt-6 sm:space-y-4 sm:pt-5">
             {h.material && (
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.22em] text-stone-500">{t("material")}</dt>
@@ -225,16 +225,16 @@ export function AnatomiaSection({ slug, imagen, hotspots, accentColor, nombre, e
 
   return (
     <Wrapper className={embedded ? "" : "border-t border-borde-sutil py-16 sm:py-24"}>
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-6xl px-5 secciones:min-h-[calc(100dvh-10rem)] sm:px-6">
         {/* Encabezado */}
-        <div className="mb-8 sm:mb-12">
-          <span className="block text-[11px] uppercase tracking-[0.32em]" style={{ color: accentColor }}>
+        <div className="mb-8 secciones:mb-3 sm:mb-12">
+          <span className="block text-[11px] uppercase tracking-[0.32em] secciones:hidden" style={{ color: accentColor }}>
             {t("eyebrow")}
           </span>
-          <h2 className="mt-3 font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.05] text-texto-claro">
+          <h2 className="mt-3 font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.05] text-texto-claro secciones:mt-1">
             {t("titulo")}
           </h2>
-          <p className="mt-3 text-base text-stone-400">{t("hint")}</p>
+          <p className="mt-3 text-base text-stone-400 secciones:hidden">{t("hint")}</p>
           <div className="mt-3 flex items-center gap-2.5">
             <ProgressRing value={visited.size} total={total} accentColor={accentColor} />
             <p className="text-sm text-stone-400">{t("descubiertos", { n: visited.size, total })}</p>
@@ -250,7 +250,7 @@ export function AnatomiaSection({ slug, imagen, hotspots, accentColor, nombre, e
         >
           {/* ── Visual con pines ── */}
           <div>
-            <div className="relative mx-auto flex h-[36vh] w-full items-center justify-center sm:h-[42vh] lg:h-[60vh]">
+            <div className="relative mx-auto flex h-[36vh] w-full secciones:h-[31dvh] items-center justify-center sm:h-[42vh] lg:h-[60vh]">
               {/* Móvil: flechas a los lados de la foto — siempre a mano mientras se mira la figura */}
               <div className="absolute left-0 top-1/2 z-20 -translate-y-1/2 lg:hidden">
                 <BotonPaso onClick={anterior} disabled={activeIdx === -1} etiqueta={t("anterior")} accentColor={accentColor}>
@@ -361,7 +361,7 @@ export function AnatomiaSection({ slug, imagen, hotspots, accentColor, nombre, e
             {/* Chips de elementos — fila con scroll horizontal en móvil */}
             <div
               ref={chipsRef}
-              className="mt-3 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] lg:mt-5 lg:flex-wrap lg:justify-center lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden"
+              className="mt-3 flex gap-2 overflow-x-auto pb-1 secciones:hidden [-ms-overflow-style:none] [scrollbar-width:none] lg:mt-5 lg:flex-wrap lg:justify-center lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden"
             >
               {hotspots.map((h, i) => (
                 <button
@@ -397,9 +397,9 @@ export function AnatomiaSection({ slug, imagen, hotspots, accentColor, nombre, e
               className="relative grid touch-pan-y overflow-hidden rounded-2xl border border-borde-sutil bg-fondo-oscuro/60"
               aria-live="polite"
             >
-              {/* Molde invisible: todas las tarjetas en la misma celda → alto de la más alta, sin saltos */}
+              {/* Por secciones no hace falta (nada debajo que salte). Molde invisible: todas las tarjetas en la misma celda → alto de la más alta, sin saltos */}
               {[-1, ...hotspots.map((_, i) => i)].map((i) => (
-                <div key={`molde-${i}`} aria-hidden="true" className="invisible col-start-1 row-start-1 p-5 sm:p-7">
+                <div key={`molde-${i}`} aria-hidden="true" className="invisible col-start-1 row-start-1 p-5 secciones:hidden sm:p-7">
                   {contenido(i)}
                 </div>
               ))}
@@ -416,7 +416,7 @@ export function AnatomiaSection({ slug, imagen, hotspots, accentColor, nombre, e
                   animate="centro"
                   exit="sale"
                   transition={{ duration: reduced ? 0 : 0.4, ease: EASE }}
-                  className="col-start-1 row-start-1 p-5 sm:p-7"
+                  className="col-start-1 row-start-1 p-5 secciones:p-4 sm:p-7"
                 >
                   {contenido(activeIdx)}
                 </motion.div>

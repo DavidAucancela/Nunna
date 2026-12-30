@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 /**
  * Significados kichwa de los términos que aparecen en las narrativas.
@@ -69,8 +69,19 @@ export function TerminoKichwa({
   significado: string;
   accentColor: string;
 }) {
+  // El globito va centrado sobre la palabra: cerca del borde se corre lo justo para no salirse.
+  const globoRef = useRef<HTMLSpanElement>(null);
+  const [corrimiento, setCorrimiento] = useState(0);
+  const acomodar = () => {
+    const caja = globoRef.current?.getBoundingClientRect();
+    if (!caja) return;
+    const izq = caja.left - corrimiento;
+    const der = caja.right - corrimiento;
+    const ancho = document.documentElement.clientWidth;
+    setCorrimiento(der > ancho - 8 ? ancho - 8 - der : izq < 8 ? 8 - izq : 0);
+  };
   return (
-    <span className="group relative inline-block">
+    <span className="group relative inline-block" onPointerEnter={acomodar} onFocus={acomodar}>
       <span
         tabIndex={0}
         className="cursor-help font-medium underline decoration-dotted underline-offset-4 focus-visible:outline-none"
@@ -79,7 +90,9 @@ export function TerminoKichwa({
         {termino}
       </span>
       <span
+        ref={globoRef}
         role="tooltip"
+        style={{ marginLeft: corrimiento }}
         className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-max max-w-[220px] -translate-x-1/2 rounded-lg border border-borde-sutil bg-stone-900 px-3 py-2 text-xs not-italic leading-snug text-stone-300 opacity-0 shadow-xl transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
       >
         <span className="mb-0.5 block text-[9px] uppercase tracking-[0.25em]" style={{ color: accentColor }}>

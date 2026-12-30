@@ -4371,8 +4371,8 @@
           "personajeSlug": "mama-negra-latacunga",
           "calle": "Calle Quito",
           "dato": "Personaje central: recuerda a la Virgen de las Mercedes y a las cuadrillas de esclavos liberados.",
-          "imagen": "",
-          "imagenesExtra": [],
+          "imagen": "/personajes/mama-negra-latacunga/mama-negra-latacunga-pase-capa-roja-y-guagua-en-el-hombro.webp",
+          "imagenesExtra": ["/personajes/mama-negra-latacunga/mama-negra-latacunga-pase-brazos-en-alto-caballo-blanco.webp", "/personajes/mama-negra-latacunga/mama-negra-latacunga-pase-primer-plano-encaje-y-collares.webp", "/personajes/mama-negra-latacunga/mama-negra-latacunga-pase-comparsa-morada-en-la-calle.webp"],
           "label": "Mama Negra"
         },
         {

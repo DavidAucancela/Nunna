@@ -237,6 +237,13 @@
   }
 }
 
+/* Página por secciones en el celular (components/ui/SeccionesMovil.tsx): la ventana queda fija. */
+html[data-secciones],
+html[data-secciones] body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 @layer utilities {
   /* ── Titular display ──────────────────────────────────────────────────────
      Fraunces a tamaño grande: activa el eje óptico (corte de alto contraste),

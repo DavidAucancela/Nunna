@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import type { Hotspot, Media } from "@seres-del-pase/types";
+import { useSeccionMovil } from "@/components/ui/SeccionesMovil";
 import { RevealText } from "@/components/ui/RevealText";
 import { AnatomiaSection } from "./AnatomiaSection";
 import { GaleriaSection } from "./GaleriaSection";
@@ -41,11 +42,15 @@ export function PersonajeVisualSection({
 }: PersonajeVisualSectionProps) {
   const reduced = useReducedMotion();
   const mostrarAnatomia = !!(experiencia && hotspots?.length && imagen);
+  // Celular por secciones: primero la anatomía y después la galería, cada una en su pantalla.
+  const seccion = useSeccionMovil();
+  const verAnatomia = !seccion || seccion.paso === 0;
+  const verGaleria = !seccion || !mostrarAnatomia || seccion.paso === 1;
 
   return (
-    <section className="border-y border-borde-sutil bg-stone-950 py-20 sm:py-28">
+    <section className="border-y border-borde-sutil bg-stone-950 py-20 secciones:border-y-0 secciones:bg-transparent secciones:py-3 sm:py-28">
       {/* ── Cabecera paraguas ── */}
-      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 secciones:hidden sm:px-6">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -71,7 +76,7 @@ export function PersonajeVisualSection({
       {/* ── Movimiento I: sus partes. El divisor vive dentro de la anatomía
              embedded, así no queda huérfano si no se renderiza. ── */}
       {mostrarAnatomia && imagen && (
-        <div className="mt-12 sm:mt-16">
+        <div className={`mt-12 secciones:mt-0 sm:mt-16 ${verAnatomia ? "" : "hidden"}`}>
           <AnatomiaSection
             slug={slug}
             imagen={imagen}
@@ -84,11 +89,13 @@ export function PersonajeVisualSection({
       )}
 
       {/* Tarjeta "¿Tienes el imán?" — la pinta GuardarPersonaje solo si puede escanear. */}
-      <RanuraEscanear className="mx-auto mt-12 max-w-3xl px-5 sm:mt-16 sm:px-6" />
+      <div className={verGaleria ? undefined : "hidden"}>
+        <RanuraEscanear className="mx-auto mt-12 max-w-3xl px-5 secciones:mb-5 secciones:mt-0 sm:mt-16 sm:px-6" />
 
       {/* ── Movimiento II: galería ── */}
-      <div className="mt-12 sm:mt-16">
-        <GaleriaSection multimedia={multimedia} accentColor={accentColor} nombre={nombre} embedded />
+        <div className="mt-12 secciones:mt-0 sm:mt-16">
+          <GaleriaSection multimedia={multimedia} accentColor={accentColor} nombre={nombre} embedded />
+        </div>
       </div>
     </section>
   );

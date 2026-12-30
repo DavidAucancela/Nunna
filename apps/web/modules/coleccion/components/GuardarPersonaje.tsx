@@ -13,6 +13,7 @@ import type { Origen } from "@/lib/origen-styles";
 import { AuthOpciones } from "@/modules/auth/components/AuthOpciones";
 import { CertificadoColeccion, type CertificadoLogro } from "./CertificadoColeccion";
 import { DespertarAnimation } from "./DespertarAnimation";
+import { EnBody } from "@/components/ui/EnBody";
 import { EscanerQr, type QrPersonaje } from "./EscanerQr";
 import type { PersonajeLite } from "../types";
 
@@ -256,28 +257,28 @@ export function GuardarPersonaje({
         ranura &&
         createPortal(
           <div
-            className="rounded-2xl border px-5 py-6 sm:px-6"
+            className="rounded-2xl border px-5 py-6 secciones:px-4 secciones:py-3 sm:px-6"
             style={{ borderColor: `${accentColor}40`, backgroundColor: `${accentColor}0D` }}
           >
             {puedeEscanear && (
-              <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:gap-5 sm:text-left">
+              <div className="flex flex-col items-center gap-4 text-center secciones:flex-row secciones:gap-3 secciones:text-left sm:flex-row sm:gap-5 sm:text-left">
                 <span
-                  className="flex h-12 w-12 flex-none items-center justify-center rounded-full"
+                  className="flex h-12 w-12 flex-none items-center justify-center rounded-full secciones:hidden"
                   style={{ color: accentColor, backgroundColor: `${accentColor}1A` }}
                   aria-hidden="true"
                 >
                   <IconoQr />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-serif text-lg font-bold text-texto-claro">
+                  <span className="block font-serif text-lg font-bold text-texto-claro secciones:text-base secciones:leading-snug">
                     {t("escanear_titulo", { nombre })}
                   </span>
-                  <span className="mt-1 block text-sm text-stone-400">{t("escanear_texto")}</span>
+                  <span className="mt-1 block text-sm text-stone-400 secciones:hidden">{t("escanear_texto")}</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => setEscaneando(true)}
-                  className="w-full flex-none rounded-full px-5 py-2.5 text-sm font-semibold text-fondo-oscuro transition-transform hover:scale-[1.02] sm:w-auto"
+                  className="w-full flex-none rounded-full px-5 py-2.5 text-sm font-semibold text-fondo-oscuro transition-transform hover:scale-[1.02] secciones:w-auto sm:w-auto"
                   style={{ backgroundColor: accentColor }}
                 >
                   {t("escanear_boton")}
@@ -287,7 +288,7 @@ export function GuardarPersonaje({
             {/* Quien aún no tiene el imán: invitación a escribir (lleva a /contacto con el personaje marcado). */}
             <p
               className={`flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-stone-400 sm:justify-start sm:text-left ${
-                puedeEscanear ? "mt-5 border-t pt-4" : ""
+                puedeEscanear ? "mt-5 border-t pt-4 secciones:mt-3 secciones:pt-2.5" : ""
               }`}
               style={puedeEscanear ? { borderColor: `${accentColor}26` } : undefined}
             >
@@ -306,6 +307,8 @@ export function GuardarPersonaje({
 
       {escaneando && <EscanerQr open onClose={cerrarEscaner} onDetectado={onQrDetectado} />}
 
+      {/* En <body>: en el celular esta sección se oculta al pasar a otra y se llevaría sus ventanas. */}
+      <EnBody>
       {/* Aviso fijo: al volver del login la persona está arriba de la ficha y no vería el sello. */}
       <AnimatePresence>
         {avisoFallo && !enColeccion && (
@@ -373,6 +376,7 @@ export function GuardarPersonaje({
       )}
 
       {certificado && <CertificadoColeccion logro={certificado} onClose={() => setCertificado(null)} />}
+      </EnBody>
     </>
   );
 }

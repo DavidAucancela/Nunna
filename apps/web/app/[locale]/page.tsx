@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import { HeroSection }         from "@/modules/home/components/HeroSection";
 import { ProductoSection }     from "@/modules/home/components/ProductoSection";
 import { CtaFinal }            from "@/modules/home/components/CtaFinal";
+import { Footer } from "@/components/layout/Footer";
+import { SeccionesMovil } from "@/components/ui/SeccionesMovil";
 import { localeAlternates } from "@/lib/seo";
 import { getPersonajes } from "@/lib/data";
 import type { TarjetaPersonaje } from "@/modules/personajes/components/TarjetaNunna";
+
+/** Introducción + Escanea · Descubre · Colecciona (escenas de `ProductoSection`). */
+const ESCENAS_PRODUCTO = 4;
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
@@ -23,15 +28,22 @@ export default async function HomePage(_props: HomePageProps) {
   );
 
   return (
-    <>
-      {/* 1. Hero — mosaico de personajes */}
-      <HeroSection />
-
-      {/* 2. Producto — qué es Nunna y cómo funciona */}
-      <ProductoSection tarjetas={tarjetas} />
-
-      {/* 3. CTA — ¿Tienes un imán? Escanea tu QR */}
-      <CtaFinal />
-    </>
+    <SeccionesMovil
+      pie={<Footer />}
+      secciones={[
+        // 1. Hero — video de los pases
+        { id: "hero", completa: true, contenido: <HeroSection /> },
+        // 2. Producto — qué es Nunna y cómo funciona
+        {
+          id: "producto",
+          pasos: ESCENAS_PRODUCTO,
+          completa: true,
+          fundidoPropio: true,
+          contenido: <ProductoSection tarjetas={tarjetas} />,
+        },
+        // 3. Conoce el proyecto
+        { id: "proyecto", contenido: <CtaFinal /> },
+      ]}
+    />
   );
 }
