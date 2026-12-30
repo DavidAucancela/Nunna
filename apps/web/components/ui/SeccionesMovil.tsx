@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { crearLectorRueda, totalPasos, ubicarPaso } from "@/lib/secciones-movil";
@@ -31,6 +22,10 @@ interface SeccionesMovilProps {
   pie?: ReactNode;
   /** Color de los puntos (el dorado del sitio si falta). */
   color?: string;
+  /** Acción siempre a mano, sobre los puntos (solo en el celular). */
+  barra?: ReactNode;
+  /** Al cambiar, la página vuelve a su primera sección (p. ej. otro paso de la compra). */
+  clave?: string;
 }
 
 const Contexto = createContext<{ paso: number; activa: boolean } | null>(null);
@@ -58,13 +53,19 @@ const CLAVE_HISTORIAL = "nunnaSeccion";
  * Desde 768 px no hace nada: los `div` quedan sin estilos y la página se desplaza como siempre. El HTML
  * del servidor es ese mismo, con todo el contenido (SEO), y el modo se activa al montar.
  */
-export function SeccionesMovil({ secciones, pie, color = "#C89B3C" }: SeccionesMovilProps) {
+export function SeccionesMovil({ secciones, pie, color = "#C89B3C", barra, clave }: SeccionesMovilProps) {
   const t = useTranslations("secciones");
   const reducido = useReducedMotion();
   const raizRef = useRef<HTMLDivElement>(null);
   const [activo, setActivo] = useState(false);
-  const [indice, setIndice] = useState(0);
+  const [indiceGuardado, setIndice] = useState(0);
   const [oculta, setOculta] = useState(false);
+  const [claveVista, setClaveVista] = useState(clave);
+  if (clave !== claveVista) {
+    setClaveVista(clave);
+    setIndice(0);
+    setOculta(false);
+  }
 
   const todas = useMemo<SeccionMovil[]>(
     () => (activo && pie ? [...secciones, { id: "pie", contenido: pie }] : secciones),
@@ -72,6 +73,7 @@ export function SeccionesMovil({ secciones, pie, color = "#C89B3C" }: SeccionesM
   );
   const pasos = useMemo(() => todas.map((s) => s.pasos ?? 1), [todas]);
   const total = totalPasos(pasos);
+  const indice = Math.min(indiceGuardado, total - 1);
   const { seccion, paso } = ubicarPaso(pasos, indice);
 
   // Lo que leen los listeners nativos sin volver a suscribirse en cada paso.
@@ -102,7 +104,8 @@ export function SeccionesMovil({ secciones, pie, color = "#C89B3C" }: SeccionesM
     };
   }, [activo]);
 
-  useEffect(() => () => clearTimeout(temporizador.current), []);
+  // Un cambio a medio fundir no debe caer sobre la vista nueva.
+  useEffect(() => () => clearTimeout(temporizador.current), [clave]);
 
   const irA = useCallback((destino: number) => {
     const { indice: actual, pasos: p, todas: s, reducido: sinFundido } = estado.current;
@@ -135,7 +138,7 @@ export function SeccionesMovil({ secciones, pie, color = "#C89B3C" }: SeccionesM
       if (visible?.contains(v)) void v.play().catch(() => undefined);
       else v.pause();
     });
-  }, [activo, seccion, paso]);
+  }, [activo, clave, seccion, paso]);
 
   useEffect(() => {
     const raiz = raizRef.current;
@@ -143,12 +146,19 @@ export function SeccionesMovil({ secciones, pie, color = "#C89B3C" }: SeccionesM
 
     const caja = () => raiz.querySelector<HTMLElement>("[data-seccion-activa]");
     const enBorde = (el: HTMLElement | null, dir: 1 | -1) =>
-      !el || (dir === 1 ? el.scrollTop + el.clientHeight >= el.scrollHeight - MARGEN_BORDE : el.scrollTop <= MARGEN_BORDE);
+      !el ||
+      (dir === 1 ? el.scrollTop + el.clientHeight >= el.scrollHeight - MARGEN_BORDE : el.scrollTop <= MARGEN_BORDE);
     const mover = (dir: 1 | -1) => irA(estado.current.indice + dir);
 
     // ── Dedo ──
-    let toque: { x: number; y: number; abajo: boolean; arriba: boolean; eje: "x" | "y" | null; dir: 0 | 1 | -1 } | null =
-      null;
+    let toque: {
+      x: number;
+      y: number;
+      abajo: boolean;
+      arriba: boolean;
+      eje: "x" | "y" | null;
+      dir: 0 | 1 | -1;
+    } | null = null;
     const onTouchStart = (e: TouchEvent) => {
       const dedo = e.touches[0];
       if (e.touches.length !== 1 || !dedo) {
@@ -248,7 +258,9 @@ export function SeccionesMovil({ secciones, pie, color = "#C89B3C" }: SeccionesM
       <div
         className={activo ? "h-full transition-opacity ease-in-out" : undefined}
         style={
-          activo ? { opacity: oculta ? 0 : 1, transitionDuration: `${reducido ? 0 : oculta ? FUNDIDO_MS : 350}ms` } : undefined
+          activo
+            ? { opacity: oculta ? 0 : 1, transitionDuration: `${reducido ? 0 : oculta ? FUNDIDO_MS : 350}ms` }
+            : undefined
         }
       >
         {todas.map((s, i) => {
@@ -267,7 +279,7 @@ export function SeccionesMovil({ secciones, pie, color = "#C89B3C" }: SeccionesM
               <div
                 className={
                   activo
-                    ? `flex min-h-full flex-col justify-center pt-16 [&>*]:w-full ${s.completa ? "" : "pb-16"}`
+                    ? `flex min-h-full flex-col justify-center pt-16 [&>*]:w-full ${s.completa ? "" : barra ? (total > 1 ? "pb-32" : "pb-20") : "pb-16"}`
                     : undefined
                 }
               >
@@ -280,44 +292,53 @@ export function SeccionesMovil({ secciones, pie, color = "#C89B3C" }: SeccionesM
         })}
       </div>
 
-      {activo && (
-        <nav
-          aria-label={t("nav")}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-fondo-oscuro via-fondo-oscuro/85 to-transparent pb-3 pt-4"
-        >
-          {indice === 0 && (
-            <p className="mb-1 text-center text-[10px] uppercase tracking-[0.25em] text-stone-400 motion-safe:animate-pulse">
-              {t("desliza")}
-            </p>
+      {activo && (barra || total > 1) && (
+        <div className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-fondo-oscuro to-transparent pb-3 pt-4 ${
+            barra ? "via-fondo-oscuro via-85%" : "via-fondo-oscuro/85"
+          }`}>
+          {barra && <div className="pointer-events-auto mx-auto flex max-w-md items-center gap-2 px-4">{barra}</div>}
+          {total > 1 && (
+            <nav aria-label={t("nav")} className={barra ? "mt-1" : undefined}>
+              {indice === 0 && !barra && (
+                <p className="mb-1 text-center text-[10px] uppercase tracking-[0.25em] text-stone-400 motion-safe:animate-pulse">
+                  {t("desliza")}
+                </p>
+              )}
+              <div className="flex items-center justify-center">
+                <Flecha
+                  etiqueta={t("anterior")}
+                  disabled={indice === 0}
+                  onClick={() => irA(indice - 1)}
+                  d="M5 15l7-7 7 7"
+                />
+                <ul className="flex items-center">
+                  {Array.from({ length: total }, (_, i) => (
+                    <li key={i}>
+                      <button
+                        type="button"
+                        onClick={() => irA(i)}
+                        aria-label={t("ir_a", { n: i + 1, total })}
+                        aria-current={i === indice ? "step" : undefined}
+                        className="pointer-events-auto flex h-10 items-center px-[5px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-acento-dorado"
+                      >
+                        <span
+                          className="block h-1.5 rounded-full transition-all duration-500"
+                          style={{ width: i === indice ? 24 : 6, backgroundColor: i === indice ? color : "#78716c" }}
+                        />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <Flecha
+                  etiqueta={t("siguiente")}
+                  disabled={indice >= total - 1}
+                  onClick={() => irA(indice + 1)}
+                  d="M19 9l-7 7-7-7"
+                />
+              </div>
+            </nav>
           )}
-          <div className="flex items-center justify-center">
-            <Flecha etiqueta={t("anterior")} disabled={indice === 0} onClick={() => irA(indice - 1)} d="M5 15l7-7 7 7" />
-            <ul className="flex items-center">
-              {Array.from({ length: total }, (_, i) => (
-                <li key={i}>
-                  <button
-                    type="button"
-                    onClick={() => irA(i)}
-                    aria-label={t("ir_a", { n: i + 1, total })}
-                    aria-current={i === indice ? "step" : undefined}
-                    className="pointer-events-auto flex h-10 items-center px-[5px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-acento-dorado"
-                  >
-                    <span
-                      className="block h-1.5 rounded-full transition-all duration-500"
-                      style={{ width: i === indice ? 24 : 6, backgroundColor: i === indice ? color : "#78716c" }}
-                    />
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <Flecha
-              etiqueta={t("siguiente")}
-              disabled={indice >= total - 1}
-              onClick={() => irA(indice + 1)}
-              d="M19 9l-7 7-7-7"
-            />
-          </div>
-        </nav>
+        </div>
       )}
     </div>
   );
@@ -357,7 +378,15 @@ function Flecha({
       onClick={onClick}
       className="pointer-events-auto flex h-10 w-11 items-center justify-center text-stone-300 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-acento-dorado disabled:opacity-20"
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        aria-hidden="true"
+      >
         <path strokeLinecap="round" strokeLinejoin="round" d={d} />
       </svg>
     </button>

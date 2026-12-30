@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { AnimatePresence } from "framer-motion";
 import type { Origen } from "@/lib/origen-styles";
 import { useColeccion } from "@/components/auth/ColeccionProvider";
+import { EnBody } from "@/components/ui/EnBody";
 import { estadoPuerta } from "@/lib/pase-final/puerta";
 import { TAMANO_SERIE, serieDe } from "@/lib/series";
 import { ColeccionSerpentina } from "./ColeccionSerpentina";
@@ -76,18 +77,23 @@ export function ColeccionClient({ personajes }: { personajes: PersonajeLite[] })
     );
   }
 
-  return (
-    <section className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14">
-      <header className="mb-6 text-center">
+  const cabecera = (
+      <header className="mb-6 text-center secciones:mb-3">
         <p className="text-xs uppercase tracking-[0.22em] text-acento-dorado">{t("eyebrow")}</p>
-        <h1 className="mt-1.5 font-serif text-4xl font-bold text-texto-claro sm:text-5xl">{t("titulo")}</h1>
-        <p className="mx-auto mt-3 max-w-md text-sm text-stone-400 sm:text-base">
+        <h1 className="mt-1.5 font-serif text-4xl font-bold text-texto-claro secciones:text-3xl sm:text-5xl">{t("titulo")}</h1>
+        <p className="mx-auto mt-3 max-w-md text-sm secciones:mt-1.5 text-stone-400 sm:text-base">
           {empty ? t("vacio_texto") : fullCollection ? t("progreso_completo") : t("progreso", { n: unlockedCount, total })}
         </p>
       </header>
+  );
 
-      {personajes.length > 0 && (
+  return (
+    <section className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14">
+      {personajes.length === 0 ? (
+        cabecera
+      ) : (
         <ColeccionSerpentina
+          cabecera={cabecera}
           personajes={personajes}
           guardados={guardados}
           fechas={fechas}
@@ -99,9 +105,11 @@ export function ColeccionClient({ personajes }: { personajes: PersonajeLite[] })
         />
       )}
 
-      <AnimatePresence>
-        {certificado && <CertificadoColeccion logro={certificado} onClose={() => setCertificado(null)} />}
-      </AnimatePresence>
+      <EnBody>
+        <AnimatePresence>
+          {certificado && <CertificadoColeccion logro={certificado} onClose={() => setCertificado(null)} />}
+        </AnimatePresence>
+      </EnBody>
     </section>
   );
 }

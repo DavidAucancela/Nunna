@@ -24,6 +24,10 @@
 - En San Nicolás 2, OSM nombra distinto varias calles del afiche; la ruta sigue la **forma** del afiche.
 
 ## 2026-12-30 — Celular por secciones y arreglos del video de revisión
+
+- `/personajes`, `/mis-personajes` y `/sobre` también van por secciones en el celular; la compra pone un paso por pantalla.
+- Menú ☰ único en el celular: la cuenta y "Mis personajes" viven dentro y solo aparecen con sesión.
+- Nueva cita en `/sobre`: nombra a Diablo Huma y a Aya Uma como el mismo ser.
 - En el celular, el inicio y la ficha se ven una sección a la vez (`SeccionesMovil`); escritorio sin cambios.
 - "Diablo Huma" es el nombre principal de `aya-uma`; "Aya Uma" queda como nombre kichwa.
 - La ficha ya no es más ancha que la pantalla (chispas del secreto y globito kichwa).
